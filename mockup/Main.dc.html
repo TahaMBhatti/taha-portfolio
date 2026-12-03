@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@700;900&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:var(--navy,#08163A)}
-a{color:#fff}a:hover{color:#fff}
+a{color:#fff}a:hover{color:#fff}.cl{color:#fff;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.18em;text-decoration-thickness:.08em;overflow-wrap:anywhere;transition:text-decoration-color .15s,color .15s}.cl:hover,.cl:focus-visible{color:var(--acc);text-decoration-color:var(--acc);outline:none}
 .dots{background-image:radial-gradient(var(--dot) 1.6px,transparent 1.8px);background-size:14px 14px}
 .mi{display:flex;align-items:center;gap:18px;width:max-content;max-width:100%;padding:0 34px 0 18px;color:#fff;background:transparent;border:0;font-family:inherit;cursor:pointer;text-decoration:none;transform:skewX(-10deg) rotate(-4deg);transition:transform .18s cubic-bezier(.3,1.7,.5,1),background .08s,color .08s,box-shadow .12s}
 .mi:hover,.mi:focus-visible{color:var(--navy,#08163A);transform:skewX(-10deg) rotate(-8deg) scale(1.1);outline:none}
@@ -74,7 +74,7 @@ a{color:#fff}a:hover{color:#fff}
 @keyframes cam{0%{transform:none;filter:none}30%{transform:scale(.94) rotate(-1.5deg);filter:blur(2px)}70%{transform:scale(.94) rotate(-1.5deg);filter:blur(2px)}100%{transform:none;filter:none}}.cam #sec-top,.cam section{animation:cam .9s cubic-bezier(.45,0,.25,1) both}
 @keyframes stH{0%{transform:scale(2.2) rotate(-12deg);opacity:0}60%{transform:scale(.95) rotate(-2deg);opacity:1}100%{transform:rotate(-3deg);opacity:1}}.stH{animation:stH .45s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes stS{0%{scale:1.35;rotate:-5deg;opacity:0}60%{scale:.97;rotate:1deg;opacity:1}100%{scale:1;rotate:0deg;opacity:1}}.stS > *{animation:stS .45s cubic-bezier(.3,1.4,.5,1) both}
-@keyframes lxIn{from{filter:blur(8px);opacity:0}to{filter:none;opacity:1}}.lxIn{animation:lxIn .38s ease-out both}@keyframes lxOut{to{filter:blur(8px);opacity:0}}.lxOut{animation:lxOut .22s ease-in forwards}
+@keyframes lxIn{from{filter:blur(8px);opacity:0}to{filter:none;opacity:1}}.lxIn{animation:lxIn .38s ease-out both}section[id^="sec-"]{transform:translateZ(0)}@keyframes lxOut{to{filter:blur(8px);opacity:0}}.lxOut{animation:lxOut .22s ease-in forwards}
 @keyframes tkOut{to{transform:translateY(-.6em);opacity:0}}.tkOut{animation:tkOut .18s ease-in forwards}@keyframes tkIn{from{transform:translateY(.6em);opacity:0}to{transform:none;opacity:1}}.tkIn{animation:tkIn .26s cubic-bezier(.22,1,.36,1) both}
 @keyframes fpOut{to{transform:perspective(600px) rotateX(90deg)}}.fpOut{animation:fpOut .18s ease-in forwards}@keyframes fpIn{from{transform:perspective(600px) rotateX(-90deg)}to{transform:perspective(600px) rotateX(0)}}.fpIn{animation:fpIn .26s cubic-bezier(.22,1,.36,1) both}
 span[data-k]{display:inline-block}@keyframes rplR{from{transform:scale(0);opacity:1}80%{opacity:.7}to{transform:scale(1);opacity:0}}@keyframes bcv{from{transform:scale(0)}to{transform:scale(1)}}
@@ -123,7 +123,7 @@ h2[data-box]{white-space:nowrap}.boxAnim [data-k="tag1"]{white-space:nowrap}@med
 .msel-tiles .mi:hover,.msel-tiles .mi:focus-visible{transform:skewX(-10deg) rotate(-6deg) scale(1.14);color:var(--navy,#08163A)}
 .msel-cloud .mi::before{clip-path:none!important;border-radius:46% 54% 42% 58% / 62% 44% 56% 38%}.msel-cloud .mi::after{clip-path:none!important;border-radius:52% 48% 58% 42% / 40% 60% 42% 58%;background:var(--acc)!important}.msel-cloud .mi:hover,.msel-cloud .mi:focus-visible{transform:skewX(-10deg) rotate(-6deg) scale(1.12)}
 .streak{position:absolute;top:100%;width:2px;background:linear-gradient(to bottom,transparent,rgba(var(--lrgb,127,227,255),.85),transparent);animation:streak .45s linear infinite}@keyframes streak{from{transform:translateY(0)}to{transform:translateY(-160vh)}}
-@keyframes cutIn{0%{translate:-120% 0;animation-timing-function:cubic-bezier(.2,.9,.3,1)}28%{translate:0 0}68%{translate:0 0;animation-timing-function:cubic-bezier(.7,0,.8,.2)}100%{translate:120% 0}}.cutin{animation:cutIn .8s both}
+@keyframes cutIn{0%{translate:-120% 0;animation-timing-function:cubic-bezier(.2,.9,.3,1)}28%{translate:0 0}68%{translate:0 0;animation-timing-function:cubic-bezier(.7,0,.8,.2)}100%{translate:120% 0}}.cutin{animation:cutIn .62s both}
 @keyframes calTear{0%{transform:rotateX(0);opacity:1}100%{transform:rotateX(-115deg) translateY(30px);opacity:0}}.calTear{animation:calTear .55s cubic-bezier(.55,0,.75,.3) both}
 @keyframes depC{0%{translate:0 0}35%{translate:0 90px}100%{translate:0 0}}@keyframes depB{0%{scale:1}35%{scale:.97}100%{scale:1}}.dep section > *{animation:depC 1s cubic-bezier(.22,1,.36,1) both}.dep section,.dep #sec-top{animation:depB 1s cubic-bezier(.22,1,.36,1) both}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
@@ -186,8 +186,8 @@ h2[data-box]{white-space:nowrap}.boxAnim [data-k="tag1"]{white-space:nowrap}@med
 </h1>
 <div class="fl fl-k {{niKana}}" aria-hidden="true" onMouseEnter="{{nameHover}}" onClick="{{nameHover}}" style="font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-size: clamp(56px, 6.5vw, 96px); line-height: 1; color: transparent; -webkit-text-stroke: 2px #fff; letter-spacing: 0.1em; transform: rotate(-4deg); height: 1.15em; display: flex; align-items: center"><span style="border-bottom: 0.06em {{kUl}} {{kUlCol}}; padding-bottom: 0.04em; line-height: 1">{{kanaText}}</span><sc-if value="{{kCaret}}" hint-placeholder-val="{{ false }}"><span class="caret" style="background: #fff; height: 0.85em"></span></sc-if></div>
 <div data-box="1" class="fl fl-tg {{niTag}}" style="align-self: flex-start; background: #fff; color: var(--navy,#08163A); padding: 12px 24px; transform: skewX(-10deg) rotate(-2deg); outline: {{outlineW}} solid {{inkCol}}; box-shadow: 8px 8px 0 {{shadowCol}}; max-width: 100%">
-<div data-k="tag1" class="{{tag1Cls}}" style="font-size: clamp(20px, 2.2vw, 30px); letter-spacing: 0.02em; min-height: 1.2em">{{tag1}}</div>
-<div data-k="tag2" class="{{tag2Cls}}" style="font-family: 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 15px; margin-top: 4px; min-height: 2.8em; max-width: 34ch">{{tag2}}</div>
+<div data-k="tag1" class="{{tag1Cls}}" style="display: grid; font-size: clamp(20px, 2.2vw, 30px); letter-spacing: 0.02em; min-height: 1.2em"><span style="grid-area: 1 / 1">{{tag1}}</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden">{{sz.enT1}}</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden">{{sz.jpT1}}</span></div>
+<div data-k="tag2" class="{{tag2Cls}}" style="display: grid; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 15px; margin-top: 4px; min-height: 2.8em; max-width: 34ch"><span style="grid-area: 1 / 1">{{tag2}}</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden">{{sz.enT2}}</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden">{{sz.jpT2}}</span></div>
 </div>
 </div>
 <nav aria-label="Main menu" style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: {{navDir}}; align-items: flex-start; gap: 14px">
@@ -336,9 +336,21 @@ h2[data-box]{white-space:nowrap}.boxAnim [data-k="tag1"]{white-space:nowrap}@med
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 48px 6vw; align-items: flex-start">
 <div style="flex: 1 1 420px; min-width: 0; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 19px; line-height: 1.75; color: var(--soft2,#C4D6EE); max-width: 62ch">
-<p style="margin: 0 0 18px">I'm a third-year Computer Science and Japanese student at the University of North Texas, graduating in 2028.</p>
-<p style="margin: 0 0 18px">I spent a year studying at Ritsumeikan University in Japan, and my goal is clear: build software in Japan, working in Japanese.</p>
-<p style="margin: 0">Outside of code, I compete in Rocket League esports. I represent Pakistan internationally, and I've played on a fully Japanese team that finished top 4 in Asia.</p>
+<div data-k="ab0" class="{{ab0Cls}}" style="display: grid; margin: 0 0 18px">
+<p style="grid-area: 1 / 1; margin: 0">{{ab0}}</p>
+<p aria-hidden="true" style="grid-area: 1 / 1; margin: 0; visibility: hidden; pointer-events: none; user-select: none">{{sz.en0}}</p>
+<p aria-hidden="true" style="grid-area: 1 / 1; margin: 0; visibility: hidden; pointer-events: none; user-select: none">{{sz.jp0}}</p>
+</div>
+<div data-k="ab1" class="{{ab1Cls}}" style="display: grid; margin: 0 0 18px">
+<p style="grid-area: 1 / 1; margin: 0">{{ab1a}}<strong style="color: #fff">{{ab1b}}</strong>{{ab1c}}</p>
+<p aria-hidden="true" style="grid-area: 1 / 1; margin: 0; visibility: hidden; pointer-events: none; user-select: none">{{sz.en1a}}<strong>{{sz.en1b}}</strong>{{sz.en1c}}</p>
+<p aria-hidden="true" style="grid-area: 1 / 1; margin: 0; visibility: hidden; pointer-events: none; user-select: none">{{sz.jp1a}}<strong>{{sz.jp1b}}</strong>{{sz.jp1c}}</p>
+</div>
+<div data-k="ab2" class="{{ab2Cls}}" style="display: grid; margin: 0">
+<p style="grid-area: 1 / 1; margin: 0">{{ab2}}</p>
+<p aria-hidden="true" style="grid-area: 1 / 1; margin: 0; visibility: hidden; pointer-events: none; user-select: none">{{sz.en2}}</p>
+<p aria-hidden="true" style="grid-area: 1 / 1; margin: 0; visibility: hidden; pointer-events: none; user-select: none">{{sz.jp2}}</p>
+</div>
 </div>
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
 <span style="display: inline-block; padding: 8px 16px; font-size: 18px; letter-spacing: 0.06em; transform: skewX(-10deg); background: #fff; color: var(--navy,#08163A)">UNT · CS &amp; JAPANESE · 2028</span>
@@ -373,9 +385,9 @@ h2[data-box]{white-space:nowrap}.boxAnim [data-k="tag1"]{white-space:nowrap}@med
 <span style="font-family: 'Noto Sans JP', 'Anton', sans-serif; font-weight: 900; font-size: clamp(20px, 2.4vw, 32px)" data-k="ssmall3" class="{{sSmallCls3}}">{{secSmall3}}</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 18px; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: 0.04em">
-<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline"><span style="width: 150px; color: {{accent}}">EMAIL</span><span>[YOUR EMAIL]</span></div>
-<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline"><span style="width: 150px; color: {{accent}}">GITHUB</span><span>[GITHUB LINK]</span></div>
-<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline"><span style="width: 150px; color: {{accent}}">LINKEDIN</span><span>[LINKEDIN LINK]</span></div>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline"><span style="width: 150px; color: {{accent}}">EMAIL</span><a class="cl" href="mailto:tahabhatti1000@gmail.com">tahabhatti1000@gmail.com</a></div>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline"><span style="width: 150px; color: {{accent}}">GITHUB</span><a class="cl" href="https://github.com/TahaMBhatti" target="_blank" rel="noopener noreferrer">github.com/TahaMBhatti</a></div>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline"><span style="width: 150px; color: {{accent}}">LINKEDIN</span><a class="cl" href="https://www.linkedin.com/in/tahambhatti" target="_blank" rel="noopener noreferrer">linkedin.com/in/tahambhatti</a></div>
 </div>
 <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center; margin-top: 56px">
 <a class="rb" href="#resume" style="background: #fff; color: var(--navy,#08163A); text-decoration: none; display: inline-grid; justify-items: center; align-items: center; font-size: 26px; letter-spacing: 0.06em; padding: 14px 34px; clip-path: {{btnClip}}"><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden">RÉSUMÉ ↓</span><span aria-hidden="true" style="grid-area: 1 / 1; visibility: hidden; font-family: 'Noto Sans JP', 'Anton', sans-serif; font-weight: 900; font-size: 1.15em">履歴書 ↓</span><span data-k="resume2" class="{{resume2Cls}}" style="grid-area: 1 / 1; font-family: {{rs2F}}; font-weight: {{rs2W}}; font-size: {{rs2S}}">{{resumeLabelStatic}}</span></a>
@@ -418,6 +430,16 @@ const HIRA = SEGS.map((s) => s.map((x) => x[1]).join(''));
 const SCR = 'アイカキサシタチナハマヤラワンガザダバパ#%&/<>=+*01漢字作品';
 const FLAP = 'ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコサシスセソタチツテト0123456789';
 const SHOW_CANDS = false; // suggestion box under IME labels: off for now
+Object.assign(TXT.en, {
+  ab0: 'Third-year Computer Science & Japanese student at the University of North Texas (Class of 2028). I spent a year studying abroad at Ritsumeikan University in Osaka.',
+  ab1: '', ab1a: 'My goal is to work in Japan as a software engineer who can ', ab1b: 'work fully in both English and Japanese', ab1c: ', bridging Japanese teams and the global side of the business.',
+  ab2: 'Outside of class, I compete in Rocket League. I currently represent Pakistan, and while in Japan I played on an all-Japanese team. We communicated entirely in Japanese and finished top 4 in Asia.'
+});
+Object.assign(TXT.jp, {
+  ab0: 'ノーステキサス大学（UNT）でコンピュータサイエンスと日本語を専攻する3年生（28卒）です。立命館大学（大阪いばらきキャンパス）に1年間留学していました。',
+  ab1: '', ab1a: '目標は、日本で', ab1b: '日本語と英語の両方を使える', ab1c: 'ソフトウェアエンジニアとして働き、チームと海外をつなぐ架け橋になることです。',
+  ab2: '大学以外では、ロケットリーグの選手としても活動しています。現在はパキスタン代表で、日本にいた時は日本人チームに所属し、日本語でコミュニケーションを取りながらアジアのトップ4に入りました。'
+});
 ['en', 'jp'].forEach((l) => {
   for (let k = 0; k < 4; k++) { TXT[l]['sbig' + k] = TXT[l]['big' + k]; TXT[l]['ssmall' + k] = TXT[l]['small' + k]; }
   TXT[l].resume2 = TXT[l].resume; TXT[l].toplab = l === 'jp' ? 'メニューへ戻る' : 'BACK TO MENU';
@@ -496,13 +518,15 @@ class Component extends DCLogic {
   startIntro() {
     this.introPending = false;
     this.intro = performance.now();
+    this.introProg = 0; this.introLast = this.intro;
     window.__log && window.__log('startIntro');
     this.startName(true);
     this.exitAt = null;
     clearInterval(this.ivI);
     this.ivI = setInterval(() => {
       const now = performance.now();
-      if (this.exitAt == null && now - this.intro >= 2050) { this.exitAt = now; this.startReveal(); }
+      this.introProg += Math.min(now - this.introLast, 40); this.introLast = now;
+      if (this.exitAt == null && this.introProg >= 2050) { this.exitAt = now; this.startReveal(); }
       if (this.revealDone) { window.__log && window.__log('intro end'); clearInterval(this.ivI); this.intro = null; this.exitAt = null; this.revealDone = false; }
       this.forceUpdate();
     }, 30);
@@ -553,8 +577,14 @@ class Component extends DCLogic {
       requestAnimationFrame(() => requestAnimationFrame(() => this.startIntro()));
     };
     document.addEventListener('visibilitychange', go);
-    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1500))]).then(go);
+    const t0 = performance.now();
+    const need = () => {
+      if (!document.fonts || !document.fonts.load) return Promise.resolve();
+      return Promise.all([document.fonts.load("900 120px 'Noto Sans JP'", 'たはタハ'), document.fonts.load("400 22px 'Anton'", 'TAHA BHATTI')])
+        .then((r) => (r[0].length && r[1].length) || performance.now() - t0 > 3000 ? null : new Promise((ok) => setTimeout(ok, 100)).then(need));
+    };
+    const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((ok) => window.addEventListener('load', ok, { once: true }));
+    Promise.race([Promise.all([need(), loaded]).catch(() => {}), new Promise((r) => setTimeout(r, 3500))]).then(() => setTimeout(go, 120));
   }
   swipeJump(i) {
     if (this.jump || this.anim) return;
@@ -585,18 +615,24 @@ class Component extends DCLogic {
     if (fx === '1-floor' || fx === '2-speed' || fx === '3-depth' || fx === '7-combo') {
       const o = { kind: fx, cam: fx !== '3-depth', dep: fx === '3-depth' || fx === '7-combo', speed: fx === '2-speed', floor: fx === '1-floor' || fx === '7-combo', flY: -fromIdx * 120, flTr: 'none', flOp: 1 };
       this.setState({ nav: o });
-      raf2(() => merge({ flY: -toIdx * 120, flTr: 'transform .75s cubic-bezier(.65,0,.25,1)' }));
-      later(120, smooth);
+      raf2(() => merge({ flY: -toIdx * 120, flTr: 'transform .5s cubic-bezier(.65,0,.25,1)' }));
+      smooth();
+      if (fx === '7-combo') {
+        raf2(() => merge({ cut: true, cutName: secName, cutSmall: secSmall, cutFont: nameFont, cutW: nameW }));
+        later(480, () => merge({ flOp: 0 }));
+        done(640);
+        return;
+      }
       this.whenLanded(target, () => {
-        if (fx === '7-combo') merge({ cut: true, cutName: secName, cutSmall: secSmall, cutFont: nameFont, cutW: nameW });
-        later(fx === '7-combo' ? 450 : 250, () => merge({ flOp: 0 }));
-        done(fx === '7-combo' ? 900 : 600);
+        later(250, () => merge({ flOp: 0 }));
+        done(600);
       });
       return;
     }
     if (fx === '4-cutin') {
       smooth();
-      this.whenLanded(target, () => { this.setState({ nav: { kind: fx, cut: true, cutName: secName, cutSmall: secSmall, cutFont: nameFont, cutW: nameW } }); done(850); });
+      raf2(() => this.setState({ nav: { kind: fx, cut: true, cutName: secName, cutSmall: secSmall, cutFont: nameFont, cutW: nameW } }));
+      done(640);
       return;
     }
     if (fx === '5-calendar') {
@@ -646,14 +682,14 @@ class Component extends DCLogic {
       done(880);
     }
   }
-  whenLanded(el, cb) {
+  whenLanded(el, cb, early) {
     let last = null, still = 0;
-    const t0 = performance.now();
+    const t0 = performance.now(), near = window.innerHeight * 0.12;
     const tick = () => {
       const top = el.getBoundingClientRect().top;
       if (last !== null && Math.abs(top - last) < 0.5) still++; else still = 0;
       last = top;
-      if ((still >= 3 && Math.abs(top) < 4) || still >= 8 || performance.now() - t0 > 2500) { cb(); return; }
+      if ((early && Math.abs(top) < near) || (still >= 3 && Math.abs(top) < 4) || still >= 6 || performance.now() - t0 > 1800) { cb(); return; }
       this.rafL = requestAnimationFrame(tick);
     };
     cancelAnimationFrame(this.rafL);
@@ -725,16 +761,17 @@ class Component extends DCLogic {
       const nw = el.offsetWidth, prev = el._w;
       if (prev != null && Math.abs(prev - nw) > 1) {
         el._anim = true; el.classList.add('boxAnim');
+        const sv = [el.style.overflow, el.style.boxSizing];
         el.style.overflow = 'hidden'; el.style.boxSizing = 'border-box';
         el.style.width = prev + 'px';
         void el.offsetWidth;
         el.style.transition = 'width .65s cubic-bezier(.45,0,.2,1)';
         el.style.width = nw + 'px';
-        setTimeout(() => { el.style.transition = ''; el.style.width = ''; el.style.overflow = ''; el.style.boxSizing = ''; el.classList.remove('boxAnim'); el._anim = false; el._w = el.offsetWidth; }, 690);
+        setTimeout(() => { el.style.transition = ''; el.style.width = ''; el.style.overflow = sv[0]; el.style.boxSizing = sv[1]; el.classList.remove('boxAnim'); el._anim = false; el._w = el.offsetWidth; }, 690);
       } else el._w = nw;
     });
   }
-  componentWillUnmount() { window.__log && window.__log('UNMOUNT'); clearInterval(this.ivK); cancelAnimationFrame(this.rafL); (this.navT || []).forEach(clearTimeout); document.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onScroll); cancelAnimationFrame(this.rafS); if (this.ioH) this.ioH.disconnect(); if (this.ioS) this.ioS.disconnect(); clearInterval(this.iv); clearInterval(this.ivI); clearInterval(this.ivJ); clearTimeout(this.toJ); }
+  componentWillUnmount() { window.__log && window.__log('UNMOUNT'); clearInterval(this.ivK); cancelAnimationFrame(this.rafL); (this.navT || []).forEach(clearTimeout); document.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onScroll); cancelAnimationFrame(this.rafS); if (this.ioH) this.ioH.disconnect(); if (this.ioS) this.ioS.disconnect(); clearInterval(this.iv); clearInterval(this.ivI); clearInterval(this.ivJ); clearTimeout(this.toJ); this.unfreezeSecs(); }
   switchLang(l, ev) {
     if (this.anim || l === this.state.lang) return;
     const tgEl = ev && ev.currentTarget ? ev.currentTarget : document.querySelector('.lsw');
@@ -753,6 +790,7 @@ class Component extends DCLogic {
     const W = window.innerWidth, H = window.innerHeight;
     const cov = [[0, 0], [-0.3, 0.25], [-0.6, 0.55], [-0.2, 0.8], [-0.85, 0.15]].map(([dx, dy], idx) => ({ l: Math.round(cx + dx * W), t: Math.round(cy + dy * H), d: (idx * 0.06).toFixed(2) + 's' }));
     this.geo = { cx, cy, R, dist, rank, cov };
+    this.freezeSecs();
     this.anim = { t0: performance.now(), from: this.state.lang, to: l };
     clearInterval(this.iv);
     this.iv = setInterval(() => this.forceUpdate(), 30);
@@ -770,11 +808,24 @@ class Component extends DCLogic {
     }
     return el < 560 ? { text: A } : { text: B, done: el >= 1750 };
   }
+  freezeSecs() {
+    this.unfreezeSecs();
+    this.frozenSecs = [];
+    document.querySelectorAll('#sec-top, section[id^="sec-"]').forEach((el) => {
+      const h = el.getBoundingClientRect().height;
+      this.frozenSecs.push([el, el.style.height, el.style.boxSizing, el.style.overflowAnchor]);
+      el.style.boxSizing = 'border-box'; el.style.height = h + 'px'; el.style.overflowAnchor = 'none';
+    });
+  }
+  unfreezeSecs() {
+    (this.frozenSecs || []).forEach(([el, h, b, o]) => { el.style.height = h; el.style.boxSizing = b; el.style.overflowAnchor = o; });
+    this.frozenSecs = null;
+  }
   finish() {
     if (!this.anim || this.finishing) return;
     this.finishing = true;
     const to = this.anim.to;
-    setTimeout(() => { clearInterval(this.iv); this.anim = null; this.finishing = false; this.setState({ lang: to }); }, 0);
+    setTimeout(() => { clearInterval(this.iv); this.anim = null; this.finishing = false; this.setState({ lang: to }); requestAnimationFrame(() => requestAnimationFrame(() => this.unfreezeSecs())); }, 0);
   }
   ime(A, B, k, el, kind, idx, toJp) {
     const big = kind === 'big';
@@ -880,6 +931,19 @@ class Component extends DCLogic {
     const t1 = D('tag1', 0, 'other'), t2 = D('tag2', 1, 'other'), rs = D('resume', 2, 'other'), hn = D('hint', 3, 'other');
     const tlD = D('toplab', 3, 'other'), r2D = D('resume2', 2, 'other');
     const isJ = (t) => /[^\u0000-\u00ff]/.test(t || '');
+    const abVals = {};
+    const abFx = ['ripple', 'blur', 'ticker', 'flip', 'bubbles'].indexOf(fx) >= 0 ? fx : 'ripple';
+    const abD = (geoKey, key) => {
+      if (!a) return { text: cur[key] };
+      const r = this.lx(abFx, geoKey, TXT[a.from][key], TXT[a.to][key], el);
+      if (!r.done && el < 4000) allDone = false;
+      return r;
+    };
+    [['ab0', ['ab0']], ['ab1', ['ab1a', 'ab1b', 'ab1c']], ['ab2', ['ab2']]].forEach(([g, keys]) => {
+      let cls = '';
+      keys.forEach((k) => { const r = abD(g, k); abVals[k] = r.text ?? ''; if (r.cls) cls = r.cls; });
+      abVals[g + 'Cls'] = cls;
+    });
     const secVals = {};
     [0, 1, 2, 3].forEach((i) => {
       const bD = D('sbig' + i, i, 'other'), sD = D('ssmall' + i, i, 'other');
@@ -891,7 +955,7 @@ class Component extends DCLogic {
       secVals['secSmall' + i] = sD.text ?? ''; secVals['sSmallCls' + i] = sD.cls || '';
     });
     const nm = NAME_IN[['slamdown', 'aggro', 'stamp', 'smooth', 'slide', 'none'].indexOf(this.props.nameIn) >= 0 ? this.props.nameIn : 'stamp'];
-    const itN = this.intro != null ? performance.now() - this.intro : null;
+    const itN = this.intro != null ? (this.introProg || 0) : null;
     const nT = this.nameAt ? (this.nameProg || 0) : null;
     const slateOp = '1';
     const nOn = !!nm && nT != null && nT >= 0 && nT < 1250;
@@ -922,7 +986,7 @@ class Component extends DCLogic {
     const jpT = target === 'jp';
     const open = this.state.open;
     const nv = this.state.nav;
-    const it = this.intro != null ? performance.now() - this.intro : null;
+    const it = this.intro != null ? (this.introProg || 0) : null;
     let introText = '';
     if (it != null) {
       [[350, 't'], [460, 'た'], [570, 'たh'], [680, 'たは']].forEach(([t, v]) => { if (it >= t) introText = v; });
@@ -1015,6 +1079,9 @@ class Component extends DCLogic {
       panelBig: open === null ? '' : cur['big' + open], panelSmall: open === null ? '' : cur['small' + open],
       close: () => this.setState({ open: null }),
       backLabel: this.state.lang === 'jp' ? '◀ 戻る' : '◀ BACK',
+      ...abVals,
+      sz: { en0: TXT.en.ab0, jp0: TXT.jp.ab0, en1a: TXT.en.ab1a, en1b: TXT.en.ab1b, en1c: TXT.en.ab1c, jp1a: TXT.jp.ab1a, jp1b: TXT.jp.ab1b, jp1c: TXT.jp.ab1c, en2: TXT.en.ab2, jp2: TXT.jp.ab2,
+        enT1: TXT.en.tag1, jpT1: TXT.jp.tag1, enT2: TXT.en.tag2, jpT2: TXT.jp.tag2 },
       cards: ['01', '02', '03'].map((num, i) => ({ num, delay: (0.66 + i * 0.1) + 's' }))
     };
   }
