@@ -1,0 +1,90 @@
+// Scrolling: progress bar, top bar slide-in, active section, and the
+// "7-combo" nav banner (depth bump + floor counter + cut-in) on nav clicks.
+import { TXT, isJ } from './data.js';
+import { state, $, $$, raf2 } from './state.js';
+
+let rafS = null;
+
+function onScroll() {
+  if (rafS) return;
+  rafS = requestAnimationFrame(() => {
+    rafS = null;
+    const pg = $('#page');
+    const r = pg.getBoundingClientRect();
+    const tot = Math.max(1, r.height - innerHeight);
+    $('#progress').style.transform = 'scaleX(' + Math.min(1, Math.max(0, -r.top / tot)).toFixed(4) + ')';
+
+    // The top bar slides down as the first menu item scrolls off the top.
+    const h = $('#sec-top').getBoundingClientRect(), w = $('.menu .mi').getBoundingClientRect();
+    const dist = Math.max(1, w.bottom - h.top);
+    const p = Math.min(1, Math.max(0, -h.top / dist));
+    $('#topbar').style.transform = 'translateY(' + (-130 * (1 - p)).toFixed(2) + '%)';
+    const on = p >= 0.999;
+    if (on !== state.barOn) { state.barOn = on; updateBarActive(); }
+  });
+}
+
+function updateBarActive() {
+  $$('.nb').forEach((b, i) => {
+    const act = state.barOn && state.activeSec === i;
+    b.classList.toggle('act', act);
+    if (act) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+}
+
+export function initScroll() {
+  document.addEventListener('scroll', onScroll, true);
+  addEventListener('resize', onScroll);
+  onScroll();
+  // A section is "active" when it crosses the middle of the screen.
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { state.activeSec = +e.target.id.slice(4); updateBarActive(); }
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  [0, 1, 2, 3].forEach((i) => io.observe($('#sec-' + i)));
+}
+
+let timers = [];
+const later = (ms, f) => timers.push(setTimeout(f, ms));
+
+// i = section index 0..3, or -1 for the top (main menu).
+export function jumpTo(i) {
+  if (state.navBusy || state.anim) return;
+  const target = document.getElementById(i < 0 ? 'sec-top' : 'sec-' + i);
+  if (!target) return;
+  state.navBusy = true;
+  timers.forEach(clearTimeout); timers = [];
+
+  const fromIdx = state.barOn && state.activeSec != null ? state.activeSec + 1 : 0, toIdx = i + 1;
+  const L = state.lang;
+  const name = i < 0 ? TXT[L].menu : TXT[L]['big' + i];
+  const small = i < 0 ? TXT[L === 'jp' ? 'en' : 'jp'].menu : TXT[L]['small' + i];
+
+  const page = $('#page'), floor = $('#navFloor'), reel = $('.nv-floor-reel'), cut = $('#navCut');
+
+  // 1. depth bump on every section
+  page.classList.add('dep');
+  // 2. floor counter rolls from the current section number to the new one
+  reel.style.transition = 'none';
+  reel.style.transform = `translateY(${-fromIdx * 120}px)`;
+  floor.style.opacity = '1';
+  floor.hidden = false;
+  raf2(() => {
+    reel.style.transition = 'transform .5s cubic-bezier(.65,0,.25,1)';
+    reel.style.transform = `translateY(${-toIdx * 120}px)`;
+  });
+  // 3. scroll starts right away, alongside the banner (fix #6)
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // 4. cut-in banner with the section name
+  raf2(() => {
+    const n = $('.cut-name', cut);
+    n.textContent = name; n.classList.toggle('is-jp', isJ(name));
+    $('.cut-small', cut).textContent = small;
+    cut.hidden = false; // un-hiding restarts the CSS animation
+  });
+  later(480, () => { floor.style.opacity = '0'; });
+  later(640, () => {
+    state.navBusy = false;
+    floor.hidden = true; cut.hidden = true;
+    page.classList.remove('dep');
+  });
+}

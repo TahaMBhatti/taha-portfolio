@@ -21,6 +21,7 @@ Context for Claude Code working in this repo. Read it fully before starting.
 - `mockup/Main.dc.html`: snapshot of the design mockup (a Claude Design canvas, https://claude.ai/artifact/JtCvA9HUJEKQTyu8Gii5DV). **Reference only. It doesn't run on its own** (it needs the canvas runtime `support.js`, which isn't in the repo). Treat it as the spec and source to port from. Don't edit it.
 - `mockup/canvas.json`, `mockup/README.md`: canvas metadata.
 - `README.md`: placeholder.
+- `index.html`, `css/style.css`, `js/*.js`: the real static site (step 3). JS modules: `data.js` (EN/JP text), `state.js` (shared state + helpers), `menu.js` (hover tiles + watermark), `lang.js` (ripple language switch, freeze/animBoxes fixes), `nav.js` (progress, top bar, 7-combo nav), `intro.js` (intro, slamdown name, タハ retype), `main.js` (wires it up).
 
 ## How the mockup file works (to read it when porting)
 
