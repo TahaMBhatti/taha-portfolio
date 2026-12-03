@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taha Bhatti — Portfolio</title>
+<meta name="description" content="Taha Bhatti — Computer Science &amp; Japanese student at UNT, building toward a software career in Japan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- Tells the CSS that JS is running, so the intro cover shows before main.js loads (no flash of the page). -->
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="page" class="sm msel-tiles">
+  <div id="progress" aria-hidden="true"></div>
+
+  <!-- ===== HERO / MAIN MENU ===== -->
+  <div id="sec-top" class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+    </div>
+    <div class="hero-acc slant" aria-hidden="true"></div>
+    <div class="dots slant" aria-hidden="true"></div>
+    <div class="slant clip-layer" aria-hidden="true"><div class="shim"></div></div>
+    <div class="slant clip-layer wm-wrap" id="wmWrap" aria-hidden="true" hidden>
+      <div class="wm" id="wm" data-k="bgw">
+        <span class="wm-big"></span>
+        <span class="wm-big wm-outline"></span>
+        <span class="wm-small"></span>
+      </div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-top">
+        <span class="badge">PORTFOLIO // 2026</span>
+        <div class="top-ctrls">
+          <button type="button" class="lsw" role="switch" aria-checked="false" aria-label="Japanese">
+            <span class="lsw-knob" aria-hidden="true"></span>
+            <span class="lsw-opt lsw-en">EN</span>
+            <span class="lsw-opt lsw-jp">日本語</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div id="slate" data-slate="1">
+          <div id="shard" class="fl" aria-hidden="true">
+            <div class="shard-edge"></div>
+            <div class="shard-fill"></div>
+          </div>
+          <h1 id="name" aria-label="Taha">
+            <span class="fl fl-l0 nL nL0">T</span>
+            <span class="fl fl-l1 nL nL1">A</span>
+            <span class="fl fl-l2 nL nL2">H</span>
+            <span class="fl fl-l3 nL nL3">A</span>
+          </h1>
+          <div id="kana" class="fl kana" aria-hidden="true"><span class="kana-t">タハ</span><span class="caret" hidden></span></div>
+          <div id="tagbox" class="fl tagbox" data-box="1">
+            <div class="stack tag1" data-k="tag1"><span class="vis">CS × JAPANESE. BUILDING TOWARD JAPAN.</span><span class="ghost" aria-hidden="true">CS × JAPANESE. BUILDING TOWARD JAPAN.</span><span class="ghost" aria-hidden="true">日本でのキャリアを目指して開発中</span></div>
+            <div class="stack tag2" data-k="tag2"><span class="vis">UNT Computer Science &amp; Japanese · Year abroad at Ritsumeikan</span><span class="ghost" aria-hidden="true">UNT Computer Science &amp; Japanese · Year abroad at Ritsumeikan</span><span class="ghost" aria-hidden="true">UNT コンピュータサイエンス・日本語専攻／立命館大学に1年留学</span></div>
+          </div>
+        </div>
+
+        <nav class="menu" aria-label="Main menu">
+          <!-- Menu items are identical in shape; JS fills the hover tiles (.selT). -->
+          <button type="button" class="mi" data-i="0">
+            <svg class="ar" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"></path></svg>
+            <span class="mi-num">01</span>
+            <span class="mi-text">
+              <span class="mlab" data-lbl="1" data-k="big0"><span class="selN">WORK</span><span class="selT" aria-hidden="true"></span></span>
+              <span class="msub jp" data-k="small0">作品</span>
+            </span>
+          </button>
+          <button type="button" class="mi" data-i="1">
+            <svg class="ar" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"></path></svg>
+            <span class="mi-num">02</span>
+            <span class="mi-text">
+              <span class="mlab" data-lbl="1" data-k="big1"><span class="selN">ABOUT</span><span class="selT" aria-hidden="true"></span></span>
+              <span class="msub jp" data-k="small1">自己紹介</span>
+            </span>
+          </button>
+          <button type="button" class="mi" data-i="2">
+            <svg class="ar" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"></path></svg>
+            <span class="mi-num">03</span>
+            <span class="mi-text">
+              <span class="mlab" data-lbl="1" data-k="big2"><span class="selN">SKILLS</span><span class="selT" aria-hidden="true"></span></span>
+              <span class="msub jp" data-k="small2">スキル</span>
+            </span>
+          </button>
+          <button type="button" class="mi" data-i="3">
+            <svg class="ar" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"></path></svg>
+            <span class="mi-num">04</span>
+            <span class="mi-text">
+              <span class="mlab" data-lbl="1" data-k="big3"><span class="selN">CONTACT</span><span class="selT" aria-hidden="true"></span></span>
+              <span class="msub jp" data-k="small3">連絡先</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="hero-foot">
+        <a class="rb resume" href="#resume"><span class="ghost" aria-hidden="true">RÉSUMÉ ↓</span><span class="ghost ghost-jp" aria-hidden="true">履歴書 ↓</span><span class="rs is-jp" data-k="resume">RÉSUMÉ ↓</span></a>
+        <span class="hint" data-k="hint">▶ HOVER TO SELECT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOP BAR (slides in once the menu scrolls away) ===== -->
+  <div id="topbar" class="bar" role="navigation" aria-label="Sections">
+    <div class="bar-inner">
+      <button type="button" class="bar-home" data-go="-1" aria-label="Back to top"><span class="bh0">T</span><span>A</span><span class="bh2">H</span><span class="bh3">A</span></button>
+      <div class="bar-items">
+        <button type="button" class="nb" data-go="0"><span class="nbn">01</span><span class="nbl" data-lbl="1">WORK</span><span class="nbs">作品</span></button>
+        <button type="button" class="nb" data-go="1"><span class="nbn">02</span><span class="nbl" data-lbl="1">ABOUT</span><span class="nbs">自己紹介</span></button>
+        <button type="button" class="nb" data-go="2"><span class="nbn">03</span><span class="nbl" data-lbl="1">SKILLS</span><span class="nbs">スキル</span></button>
+        <button type="button" class="nb" data-go="3"><span class="nbn">04</span><span class="nbl" data-lbl="1">CONTACT</span><span class="nbs">連絡先</span></button>
+      </div>
+      <button type="button" class="lsw" role="switch" aria-checked="false" aria-label="Japanese">
+        <span class="lsw-knob" aria-hidden="true"></span>
+        <span class="lsw-opt lsw-en">EN</span>
+        <span class="lsw-opt lsw-jp">日本語</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== 01 WORK ===== -->
+  <section id="sec-0" class="sec sec-light">
+    <div id="sechd-0" class="sechd">
+      <span class="secnum">01</span>
+      <h2 id="sech-0" class="sech" data-box="1" data-k="sbig0">WORK</h2>
+      <span class="secsm" data-k="ssmall0">作品</span>
+    </div>
+    <div class="cards">
+      <div class="pc card">
+        <span class="card-num">01</span>
+        <span class="card-title">[PROJECT NAME]</span>
+        <span class="card-desc">[One-line description of what it does]</span>
+        <div class="card-tags"><span>[TECH]</span><span>[TECH]</span></div>
+      </div>
+      <div class="pc card">
+        <span class="card-num">02</span>
+        <span class="card-title">[PROJECT NAME]</span>
+        <span class="card-desc">[One-line description of what it does]</span>
+        <div class="card-tags"><span>[TECH]</span><span>[TECH]</span></div>
+      </div>
+      <div class="pc card">
+        <span class="card-num">03</span>
+        <span class="card-title">[PROJECT NAME]</span>
+        <span class="card-desc">[One-line description of what it does]</span>
+        <div class="card-tags"><span>[TECH]</span><span>[TECH]</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 ABOUT ===== -->
+  <section id="sec-1" class="sec sec-dark">
+    <div id="sechd-1" class="sechd">
+      <span class="secnum">02</span>
+      <h2 id="sech-1" class="sech" data-box="1" data-k="sbig1">ABOUT</h2>
+      <span class="secsm" data-k="ssmall1">自己紹介</span>
+    </div>
+    <div class="about">
+      <div class="about-text">
+        <div class="stack ab" data-k="ab0">
+          <p class="vis">Third-year Computer Science &amp; Japanese student at the University of North Texas (Class of 2028). I spent a year studying abroad at Ritsumeikan University in Osaka.</p>
+          <p class="ghost" aria-hidden="true">Third-year Computer Science &amp; Japanese student at the University of North Texas (Class of 2028). I spent a year studying abroad at Ritsumeikan University in Osaka.</p>
+          <p class="ghost" aria-hidden="true">ノーステキサス大学（UNT）でコンピュータサイエンスと日本語を専攻する3年生（28卒）です。立命館大学（大阪いばらきキャンパス）に1年間留学していました。</p>
+        </div>
+        <div class="stack ab" data-k="ab1">
+          <p class="vis"><span class="p-a">My goal is to work in Japan as a software engineer who can </span><strong class="p-b">work fully in both English and Japanese</strong><span class="p-c">, bridging Japanese teams and the global side of the business.</span></p>
+          <p class="ghost" aria-hidden="true">My goal is to work in Japan as a software engineer who can <strong>work fully in both English and Japanese</strong>, bridging Japanese teams and the global side of the business.</p>
+          <p class="ghost" aria-hidden="true">目標は、日本で<strong>日本語と英語の両方を使える</strong>ソフトウェアエンジニアとして働き、チームと海外をつなぐ架け橋になることです。</p>
+        </div>
+        <div class="stack ab" data-k="ab2">
+          <p class="vis">Outside of class, I compete in Rocket League. I currently represent Pakistan, and while in Japan I played on an all-Japanese team. We communicated entirely in Japanese and finished top 4 in Asia.</p>
+          <p class="ghost" aria-hidden="true">Outside of class, I compete in Rocket League. I currently represent Pakistan, and while in Japan I played on an all-Japanese team. We communicated entirely in Japanese and finished top 4 in Asia.</p>
+          <p class="ghost" aria-hidden="true">大学以外では、ロケットリーグの選手としても活動しています。現在はパキスタン代表で、日本にいた時は日本人チームに所属し、日本語でコミュニケーションを取りながらアジアのトップ4に入りました。</p>
+        </div>
+      </div>
+      <div class="about-chips">
+        <span class="chip chip-white">UNT · CS &amp; JAPANESE · 2028</span>
+        <span class="chip chip-acc">1 YEAR AT 立命館大学</span>
+        <span class="chip chip-line">JLPT · STUDYING FOR N2</span>
+        <span class="chip chip-line-acc">ROCKET LEAGUE · TEAM PAKISTAN</span>
+        <span class="chip chip-line-acc">TOP 4 IN ASIA · JAPANESE TEAM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 SKILLS ===== -->
+  <section id="sec-2" class="sec sec-light">
+    <div id="sechd-2" class="sechd">
+      <span class="secnum">03</span>
+      <h2 id="sech-2" class="sech" data-box="1" data-k="sbig2">SKILLS</h2>
+      <span class="secsm" data-k="ssmall2">スキル</span>
+    </div>
+    <div class="skills">
+      <div class="skills-lang">
+        <h3>LANGUAGES / 言語</h3>
+        <div class="chips"><span class="chip chip-navy">ENGLISH</span><span class="chip chip-navy chip-jp">日本語 · N3 → N2</span></div>
+      </div>
+      <div class="skills-tech">
+        <h3>TECH / 技術</h3>
+        <div class="chips"><span class="chip chip-line-navy">[SKILL]</span><span class="chip chip-line-navy">[SKILL]</span><span class="chip chip-line-navy">[SKILL]</span><span class="chip chip-line-navy">[SKILL]</span><span class="chip chip-line-navy">[SKILL]</span><span class="chip chip-line-navy">[SKILL]</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 CONTACT ===== -->
+  <section id="sec-3" class="sec sec-dark">
+    <div id="sechd-3" class="sechd">
+      <span class="secnum">04</span>
+      <h2 id="sech-3" class="sech" data-box="1" data-k="sbig3">CONTACT</h2>
+      <span class="secsm" data-k="ssmall3">連絡先</span>
+    </div>
+    <div class="contact">
+      <div class="contact-row"><span class="contact-lab">EMAIL</span><a class="cl" href="mailto:tahabhatti1000@gmail.com">tahabhatti1000@gmail.com</a></div>
+      <div class="contact-row"><span class="contact-lab">GITHUB</span><a class="cl" href="https://github.com/TahaMBhatti" target="_blank" rel="noopener noreferrer">github.com/TahaMBhatti</a></div>
+      <div class="contact-row"><span class="contact-lab">LINKEDIN</span><a class="cl" href="https://www.linkedin.com/in/tahambhatti" target="_blank" rel="noopener noreferrer">linkedin.com/in/tahambhatti</a></div>
+    </div>
+    <div class="contact-btns">
+      <a class="rb resume resume2" href="#resume"><span class="ghost" aria-hidden="true">RÉSUMÉ ↓</span><span class="ghost ghost-jp" aria-hidden="true">履歴書 ↓</span><span class="rs is-jp" data-k="resume2">RÉSUMÉ ↓</span></a>
+      <button type="button" class="rb back-top" data-go="-1">▲ <span data-k="toplab">BACK TO MENU</span></button>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Fixed overlays (outside #page so section transforms never move them) ===== -->
+<div id="introLayer" class="intro" role="presentation">
+  <div class="intro-text"><span class="intro-word"></span><span class="caret" aria-hidden="true" hidden></span></div>
+  <div class="intro-sub">TAHA BHATTI — PORTFOLIO</div>
+</div>
+
+<div id="navFloor" class="nv-floor" aria-hidden="true" hidden>
+  <span class="nv-floor-lab">SECTION</span>
+  <div class="nv-floor-box"><div class="nv-floor-reel"><span>00</span><span>01</span><span>02</span><span>03</span><span>04</span></div></div>
+</div>
+<div id="navCut" class="nv-cut" aria-hidden="true" hidden>
+  <div class="cutin"><span class="cut-name"></span><span class="cut-small"></span></div>
+</div>
+<div id="lxRing" class="lx-ring" aria-hidden="true" hidden></div>
+</body>
+</html>
