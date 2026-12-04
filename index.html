@@ -9,8 +9,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@700;900&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<!-- Tells the CSS that JS is running, so the intro cover shows before main.js loads (no flash of the page). -->
-<script>document.documentElement.classList.add('js');</script>
+<!-- Runs before first paint. "js": JS is on, so the navy intro cover shows right away (no flash of the page).
+     "no-intro": skip the intro for reduced motion, or on a repeat visit (add ?intro=1 to the URL to replay it). -->
+<script>
+(function () {
+  var d = document.documentElement, play = true;
+  d.classList.add('js');
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) play = false;
+    else if (!/[?&]intro=1(&|$)/.test(location.search) && localStorage.getItem('taha-intro-seen')) play = false;
+  } catch (e) { /* localStorage can throw in private mode: just play the intro */ }
+  if (!play) d.classList.add('no-intro');
+})();
+</script>
 <script type="module" src="js/main.js"></script>
 </head>
 <body>

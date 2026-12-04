@@ -2,19 +2,68 @@
 // the "slamdown" name entrance, and the タハ retype on hover.
 import { $, raf2, reduceMotion } from './state.js';
 
+// Intro timeline, in ms of the intro clock. Tune by hand here.
+export const INTRO_T = {
+  typeStart: 150,  // blank navy screen before the first key
+  keyGap: 110,     // between typed keys: t, た, たh, たは
+  convertAt: 850,  // たは → タハ; underline turns solid accent
+  subAt: 1150,     // caret + underline off, subtitle fades in
+  exitAt: 1550     // holes start opening (the reveal itself takes 1130 ms)
+};
+const TYPED = ['t', 'た', 'たh', 'たは'];
+
+// localStorage flag: set once the intro has played, so repeat visits skip it.
+// index.html's head script reads the same key and adds .no-intro to <html>.
+const SEEN_KEY = 'taha-intro-seen';
+
 const layer = () => $('#introLayer');
 
 // ---------- Intro ----------
 
+// The intro that is waiting or playing: { alive, iv, rafR }. null once over.
+let intro = null;
+
+const SKIP_EVENTS = ['pointerdown', 'keydown'];
+function onSkip(ev) {
+  // The key that skips shouldn't also act on the page (Space would scroll it).
+  // Browser shortcuts (Ctrl/Cmd/Alt combos, F-keys) still work as normal.
+  if (ev.type === 'keydown' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/^F\d+$/.test(ev.key)) ev.preventDefault();
+  skipIntro();
+}
+function stopListening() { SKIP_EVENTS.forEach((t) => removeEventListener(t, onSkip, true)); }
+
+// Click, tap or key during the intro: jump straight to the end state.
+function skipIntro() {
+  if (!intro) return;
+  intro.alive = false;
+  clearInterval(intro.iv);
+  cancelAnimationFrame(intro.rafR);
+  intro = null;
+  stopListening();
+  finishName();
+  layer().classList.add('done');
+}
+
+// Natural end: the holes are fully open. The name may still be landing.
+function endIntro() {
+  intro = null;
+  stopListening();
+  layer().classList.add('done');
+}
+
 // Fix #5: wait for the real fonts (Noto Sans JP + Anton glyphs) and page
 // load, capped at 3.5 s, and only start while the tab is visible.
+// The navy intro layer is already on screen during this wait (CSS).
 function queueIntro() {
+  intro = { alive: true, iv: null, rafR: null };
+  const run = intro;
+  SKIP_EVENTS.forEach((t) => addEventListener(t, onSkip, true));
   let started = false;
   const go = () => {
-    if (started || document.visibilityState !== 'visible') return;
+    if (!run.alive || started || document.visibilityState !== 'visible') return;
     started = true;
     document.removeEventListener('visibilitychange', go);
-    raf2(startIntro);
+    raf2(() => { if (run.alive) startIntro(run); });
   };
   document.addEventListener('visibilitychange', go);
   const t0 = performance.now();
@@ -36,36 +85,37 @@ function queueIntro() {
 }
 
 function renderIntro(it) {
+  const T = INTRO_T;
   const word = $('.intro-word'), caret = $('.intro-text .caret'), sub = $('.intro-sub');
   let txt = '';
-  [[350, 't'], [460, 'た'], [570, 'たh'], [680, 'たは'], [1050, 'タハ']].forEach(([t, v]) => { if (it >= t) txt = v; });
+  TYPED.forEach((v, n) => { if (it >= T.typeStart + n * T.keyGap) txt = v; });
+  if (it >= T.convertAt) txt = 'タハ';
   if (word.textContent !== txt) word.textContent = txt;
-  word.classList.toggle('ul-solid', it >= 1050 && it < 1350);
-  word.classList.toggle('ul-none', it >= 1350);
-  caret.hidden = !(it < 1350);
-  sub.classList.toggle('show', it >= 1350);
+  word.classList.toggle('ul-solid', it >= T.convertAt && it < T.subAt);
+  word.classList.toggle('ul-none', it >= T.subAt);
+  caret.hidden = !(it < T.subAt);
+  sub.classList.toggle('show', it >= T.subAt);
 }
 
-let revealDone = false;
-
-function startIntro() {
+function startIntro(run) {
+  try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* private mode */ }
   // The typing timeline runs on a stall-capped clock: a slow frame adds at
   // most 40 ms, so letters are never skipped.
   let prog = 0, last = performance.now(), exited = false;
-  revealDone = false;
+  run.revealDone = false;
   startName(true);
   renderIntro(0);
-  const iv = setInterval(() => {
+  run.iv = setInterval(() => {
     const now = performance.now();
     prog += Math.min(now - last, 40); last = now;
-    if (!exited && prog >= 2050) { exited = true; startReveal(); }
-    if (revealDone) { clearInterval(iv); layer().classList.add('done'); return; }
+    if (!exited && prog >= INTRO_T.exitAt) { exited = true; startReveal(run); }
+    if (run.revealDone) { clearInterval(run.iv); endIntro(); return; }
     renderIntro(prog);
   }, 30);
 }
 
 // "smooth" reveal: six circles grow one after another (staggered).
-function startReveal() {
+function startReveal(run) {
   const el = layer();
   const vmax = Math.max(innerWidth, innerHeight) / 100;
   const io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -73,6 +123,7 @@ function startReveal() {
   const total = 1130, delays = [0, 90, 170, 240, 310, 380], dur = 750;
   let prog = 0, last = null, named = false;
   const step = (now) => {
+    if (!run.alive) return;
     if (last == null) last = now;
     prog += Math.min(now - last, 34);
     last = now;
@@ -82,22 +133,33 @@ function startReveal() {
       const r = io(cl((prog - delays[k]) / dur)) * 120;
       el.style.setProperty('--r' + (k + 1), (r * vmax).toFixed(1) + 'px');
     }
-    if (prog < total) requestAnimationFrame(step); else revealDone = true;
+    if (prog < total) run.rafR = requestAnimationFrame(step); else run.revealDone = true;
   };
-  requestAnimationFrame(step);
+  run.rafR = requestAnimationFrame(step);
 }
 
 // ---------- Name entrance: slamdown ----------
 
 let nameHold = false;
+let nameRun = null; // { raf, parts } while the name animation is running
+
+// Stop the name animation and leave everything in its final, settled place.
+function finishName() {
+  if (!nameRun) return;
+  cancelAnimationFrame(nameRun.raf);
+  nameRun.parts.forEach(([n, c]) => n.classList.remove(...c));
+  nameRun = null;
+}
 
 function startName(hold) {
+  finishName();
   nameHold = !!hold;
   const slate = $('#slate'), parts = [
     [slate, ['nsd-c']], [$('#shard'), ['nsd-s']], [$('#kana'), ['nsd-k']], [$('#tagbox'), ['nsd-t']],
     ...[0, 1, 2, 3].map((i) => [$('.nL' + i), ['nsd-l', 'nl' + i]])
   ];
   parts.forEach(([n, c]) => n.classList.add(...c));
+  const run = nameRun = { raf: null, parts };
   let prog = 0, last = null;
   // Each CSS animation is paused and scrubbed to our own clock, so it waits
   // (frame 0, off-screen) while the intro holds, then plays without skipping.
@@ -109,10 +171,10 @@ function startName(hold) {
       if (!a.animationName || !/ni[A-Z]/.test(a.animationName)) return;
       try { a.pause(); a.currentTime = prog; } catch (e) { /* ignore */ }
     });
-    if (prog >= 1250) { parts.forEach(([n, c]) => n.classList.remove(...c)); return; }
-    requestAnimationFrame(step);
+    if (prog >= 1250) { finishName(); return; }
+    run.raf = requestAnimationFrame(step);
   };
-  requestAnimationFrame(step);
+  run.raf = requestAnimationFrame(step);
 }
 
 // ---------- タハ retype on hover / tap ----------
@@ -156,6 +218,11 @@ export function initIntro() {
   kana.addEventListener('mouseenter', kanaRetype);
   kana.addEventListener('click', kanaRetype);
 
-  if (reduceMotion()) { layer().classList.add('done'); return; }
+  // No intro for reduced motion, or on a repeat visit (unless ?intro=1).
+  // The head script in index.html already decided this before first paint.
+  if (reduceMotion() || document.documentElement.classList.contains('no-intro')) {
+    layer().classList.add('done');
+    return;
+  }
   queueIntro();
 }
