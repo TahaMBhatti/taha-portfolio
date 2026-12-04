@@ -3,8 +3,8 @@
 import { TXT } from './data.js';
 import { state, $$ } from './state.js';
 import { setMenuLabel, setHover } from './menu.js';
-import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js';
-import { initScroll, jumpTo } from './nav.js';
+import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=30e2239';
+import { initScroll, jumpTo } from './nav.js?v=30e2239';
 import { initIntro } from './intro.js';
 
 // Build the hover tiles for the menu labels.
