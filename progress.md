@@ -20,10 +20,10 @@ How to update: tick a box by changing `[ ]` to `[x]`. When a step is done, add o
 
 Only fix bugs a real visitor would hit: broken, unreadable, stuck, or layout jumps. Cosmetic nitpicks go to the ideas list.
 
-- [ ] Phone layout (compact styles implemented, browser verification pending)
+- [x] Phone layout verified in browser at 320, 390 and 430px, including bilingual sticky navigation
 - [x] Skippable intro (click/tap/key): full on first visit, short on a new session, none within a session (`?intro=1` replays the full one)
 - [ ] Respect prefers-reduced-motion (implemented, logic checks passed, browser verification pending)
-- [ ] Check at 1366, 1440 and 1920 widths, plus short laptop screens
+- [x] Checked browser layout at 1366, 1440 and 1920px, including 1366 × 600
 - [x] Confirm `section[id^="sec-"]{transform:translateZ(0)}` made it into the real site
 
 ## Step 6 — Work section
