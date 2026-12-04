@@ -54,7 +54,7 @@ function setSwitches(lang) {
 }
 
 function setBarLabels(lang) {
-  $('.nb[data-go]').forEach((b, i) => {
+  $$('.nb[data-go]').forEach((b, i) => {
     const lab = TXT[lang]['big' + i];
     const l = b.querySelector('.nbl');
     l.textContent = lab;
