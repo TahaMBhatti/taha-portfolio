@@ -571,10 +571,10 @@ section[id^="sec-"] { transform: translateZ(0); }
 
 /* Travel one grid cell per cycle so the pattern loops seamlessly. */
 @media (prefers-reduced-motion: no-preference) {
-  .dots { animation: heroDots 14s linear infinite; }
+  .dots { animation: heroDots 10s linear infinite; }
   @keyframes heroDots { to { background-position: 14px 14px; } }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  #slate::before { animation: mobileHeroDots 12s linear infinite; }
+  #slate::before { animation: mobileHeroDots 9s linear infinite; }
   @keyframes mobileHeroDots { to { background-position: 12px 12px; } }
 }
