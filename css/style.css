@@ -596,6 +596,12 @@ section[id^="sec-"] { transform: translateZ(0); }
   .nav-collapse .bar-inner .lsw-en { font-size: 15px; }
   .nav-collapse .bar-inner .lsw-jp { font-size: 13px; }
 
+  /* EN/JP takes the same slanted shape as the résumé button. */
+  .nav-collapse .bar-inner .lsw { border: 0; background: #fff; transform: none; clip-path: var(--btn-clip); }
+  .nav-collapse .bar-inner .lsw-knob { background: var(--acc); }
+  .nav-collapse .bar-inner .lsw-opt { color: var(--navy); }
+  .nav-collapse .bar-inner .lsw:focus-visible { outline: 2px solid var(--navy); outline-offset: -5px; }
+
   /* Both labels sit hidden in one grid cell, so the button never resizes (fix #3). */
   .nav-collapse .cb-btn {
     display: inline-grid; flex: none; place-items: center; box-sizing: border-box;
@@ -606,8 +612,10 @@ section[id^="sec-"] { transform: translateZ(0); }
   .cb-btn > * { grid-area: 1 / 1; }
   .cb-btn .cb-jp, .cb-btn .is-jp { font-family: var(--f-jp); font-weight: 900; font-size: 13px; letter-spacing: 0; }
   .cb-resume, .cb-resume:hover { background: #fff; color: var(--navy); }
-  .nav-collapse .cb-menu { min-width: 44px; width: 44px; padding: 0; background: var(--acc); color: var(--navy); }
-  .nav-collapse .cb-menu[aria-expanded="true"] { background: #fff; }
+  /* Menu: three bare lines (the button around them stays 44px for tapping). */
+  .nav-collapse .cb-menu { min-width: 44px; width: 44px; padding: 0; background: transparent; color: #fff; clip-path: none; }
+  .nav-collapse .cb-menu[aria-expanded="true"] { color: var(--acc); }
+  .nav-collapse .cb-menu:focus-visible { outline-color: var(--acc); }
   /* Inset outline: clip-path would cut off an outside one. */
   .cb-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: -5px; }
 
@@ -669,7 +677,7 @@ section[id^="sec-"] { transform: translateZ(0); }
   .nav-collapse .bar-home .bh0, .nav-collapse .bar-home .bh2 { padding-inline: 4px; }
   .nav-collapse .bar-home .bh3 { padding-inline: 3px; }
   .nav-collapse .bar-home svg { margin-left: 2px; width: 11px; }
-  .nav-collapse .bar-inner .lsw-opt { width: 38px; }
+  .nav-collapse .bar-inner .lsw-opt { width: 42px; }
   .nav-collapse .bar-inner .lsw-en { font-size: 14px; }
   .nav-collapse .bar-inner .lsw-jp { font-size: 11.5px; }
   .nav-collapse .cb-btn { min-width: 48px; padding: 0 5px; font-size: 14px; }
