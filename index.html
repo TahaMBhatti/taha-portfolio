@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=hero-resume">
+<link rel="stylesheet" href="css/style.css?v=single-language">
 <!-- Runs before first paint and picks the intro mode, so the navy cover shows from the
      first frame when an intro will play (no flash of the page). "js" = JS is on.
      1. Full intro (typing たは → タハ, then the reveal): first visit ever, or ?intro=1.
@@ -32,7 +32,7 @@
   if (mode === 'short') d.classList.add('short-intro');
 })();
 </script>
-<script type="module" src="js/main.js?v=30e2239"></script>
+<script type="module" src="js/main.js?v=single-language"></script>
 </head>
 <body>
 <div id="page" class="sm msel-tiles">
@@ -51,18 +51,17 @@
       <div class="wm" id="wm" data-k="bgw">
         <span class="wm-big"></span>
         <span class="wm-big wm-outline"></span>
-        <span class="wm-small"></span>
       </div>
     </div>
 
     <div class="hero-inner">
       <div class="hero-top">
-        <span class="badge">PORTFOLIO // 2026</span>
+        <span class="badge" data-k="badge">PORTFOLIO // 2026</span>
         <div class="top-ctrls">
           <button type="button" class="lsw" role="switch" aria-checked="false" aria-label="Japanese">
             <span class="lsw-knob" aria-hidden="true"></span>
             <span class="lsw-opt lsw-en">EN</span>
-            <span class="lsw-opt lsw-jp">日本語</span>
+            <span class="lsw-opt lsw-jp">JP</span>
           </button>
         </div>
       </div>
@@ -93,7 +92,6 @@
             <span class="mi-num">01</span>
             <span class="mi-text">
               <span class="mlab" data-lbl="1" data-k="big0"><span class="selN">WORK</span><span class="selT" aria-hidden="true"></span></span>
-              <span class="msub jp" data-k="small0">作品</span>
             </span>
           </button>
           <button type="button" class="mi" data-i="1">
@@ -101,7 +99,6 @@
             <span class="mi-num">02</span>
             <span class="mi-text">
               <span class="mlab" data-lbl="1" data-k="big1"><span class="selN">ABOUT</span><span class="selT" aria-hidden="true"></span></span>
-              <span class="msub jp" data-k="small1">自己紹介</span>
             </span>
           </button>
           <button type="button" class="mi" data-i="2">
@@ -109,7 +106,6 @@
             <span class="mi-num">03</span>
             <span class="mi-text">
               <span class="mlab" data-lbl="1" data-k="big2"><span class="selN">SKILLS</span><span class="selT" aria-hidden="true"></span></span>
-              <span class="msub jp" data-k="small2">スキル</span>
             </span>
           </button>
           <button type="button" class="mi" data-i="3">
@@ -117,7 +113,6 @@
             <span class="mi-num">04</span>
             <span class="mi-text">
               <span class="mlab" data-lbl="1" data-k="big3"><span class="selN">CONTACT</span><span class="selT" aria-hidden="true"></span></span>
-              <span class="msub jp" data-k="small3">連絡先</span>
             </span>
           </button>
         </nav>
@@ -138,16 +133,16 @@
     <div class="bar-inner">
       <button type="button" class="bar-home" data-go="-1" aria-label="Back to top"><span class="bh0">T</span><span>A</span><span class="bh2">H</span><span class="bh3">A</span></button>
       <div class="bar-items">
-        <button type="button" class="nb" data-go="0"><span class="nbn">01</span><span class="nbl" data-lbl="1">WORK</span><span class="nbs">作品</span></button>
-        <button type="button" class="nb" data-go="1"><span class="nbn">02</span><span class="nbl" data-lbl="1">ABOUT</span><span class="nbs">自己紹介</span></button>
-        <button type="button" class="nb" data-go="2"><span class="nbn">03</span><span class="nbl" data-lbl="1">SKILLS</span><span class="nbs">スキル</span></button>
-        <button type="button" class="nb" data-go="3"><span class="nbn">04</span><span class="nbl" data-lbl="1">CONTACT</span><span class="nbs">連絡先</span></button>
+        <button type="button" class="nb" data-go="0"><span class="nbn">01</span><span class="nbl" data-lbl="1">WORK</span></button>
+        <button type="button" class="nb" data-go="1"><span class="nbn">02</span><span class="nbl" data-lbl="1">ABOUT</span></button>
+        <button type="button" class="nb" data-go="2"><span class="nbn">03</span><span class="nbl" data-lbl="1">SKILLS</span></button>
+        <button type="button" class="nb" data-go="3"><span class="nbn">04</span><span class="nbl" data-lbl="1">CONTACT</span></button>
         <a class="nb nb-resume" href="assets/Taha-Bhatti-Resume.pdf" target="_blank" rel="noopener"><span class="nbl" data-k="resumeNav">RÉSUMÉ</span></a>
       </div>
       <button type="button" class="lsw" role="switch" aria-checked="false" aria-label="Japanese">
         <span class="lsw-knob" aria-hidden="true"></span>
         <span class="lsw-opt lsw-en">EN</span>
-        <span class="lsw-opt lsw-jp">日本語</span>
+        <span class="lsw-opt lsw-jp">JP</span>
       </button>
     </div>
   </div>
@@ -157,7 +152,6 @@
     <div id="sechd-0" class="sechd">
       <span class="secnum">01</span>
       <h2 id="sech-0" class="sech" data-box="1" data-k="sbig0">WORK</h2>
-      <span class="secsm" data-k="ssmall0">作品</span>
     </div>
     <div class="cards">
       <article class="pc card">
@@ -188,7 +182,6 @@
     <div id="sechd-1" class="sechd">
       <span class="secnum">02</span>
       <h2 id="sech-1" class="sech" data-box="1" data-k="sbig1">ABOUT</h2>
-      <span class="secsm" data-k="ssmall1">自己紹介</span>
     </div>
     <div class="about">
       <div class="about-text">
@@ -209,11 +202,11 @@
         </div>
       </div>
       <div class="about-chips">
-        <span class="chip chip-white">UNT · CS &amp; JAPANESE · 2028</span>
-        <span class="chip chip-acc">1 YEAR AT 立命館大学</span>
-        <span class="chip chip-line">JLPT · STUDYING FOR N2</span>
-        <span class="chip chip-line-acc">ROCKET LEAGUE · TEAM PAKISTAN</span>
-        <span class="chip chip-line-acc">TOP 4 IN ASIA · JAPANESE TEAM</span>
+        <span class="chip chip-white" data-k="educationChip">UNT · CS &amp; JAPANESE · 2028</span>
+        <span class="chip chip-acc" data-k="exchangeChip">1 YEAR AT RITSUMEIKAN UNIVERSITY</span>
+        <span class="chip chip-line" data-k="jlptChip">JLPT · STUDYING FOR N2</span>
+        <span class="chip chip-line-acc" data-k="teamChip">ROCKET LEAGUE · TEAM PAKISTAN</span>
+        <span class="chip chip-line-acc" data-k="resultChip">TOP 4 IN ASIA · JAPANESE TEAM</span>
       </div>
     </div>
   </section>
@@ -223,16 +216,15 @@
     <div id="sechd-2" class="sechd">
       <span class="secnum">03</span>
       <h2 id="sech-2" class="sech" data-box="1" data-k="sbig2">SKILLS</h2>
-      <span class="secsm" data-k="ssmall2">スキル</span>
     </div>
     <div class="skills">
       <div class="skills-lang">
-        <h3>LANGUAGES / 言語</h3>
-        <div class="chips"><span class="chip chip-navy">ENGLISH</span><span class="chip chip-navy chip-jp">日本語 · N3 → N2</span></div>
+        <h3 data-k="languagesHeading">LANGUAGES</h3>
+        <div class="chips"><span class="chip chip-navy" data-k="englishSkill">ENGLISH</span><span class="chip chip-navy chip-jp" data-k="japaneseSkill">JAPANESE · N3 → N2</span></div>
       </div>
       <div class="skills-tech">
-        <h3>TECH / 技術</h3>
-        <div class="chips"><span class="chip chip-line-navy">[SKILL]</span><span class="chip chip-line-navy">[SKILL]</span><span class="chip chip-line-navy">[SKILL]</span><span class="chip chip-line-navy">[SKILL]</span><span class="chip chip-line-navy">[SKILL]</span><span class="chip chip-line-navy">[SKILL]</span></div>
+        <h3 data-k="techHeading">TECH</h3>
+        <div class="chips"><span class="chip chip-line-navy">Python</span><span class="chip chip-line-navy">C++</span><span class="chip chip-line-navy">JavaScript</span><span class="chip chip-line-navy">HTML / CSS</span><span class="chip chip-line-navy">Flask</span><span class="chip chip-line-navy">SQLite</span></div>
       </div>
     </div>
   </section>
@@ -242,10 +234,9 @@
     <div id="sechd-3" class="sechd">
       <span class="secnum">04</span>
       <h2 id="sech-3" class="sech" data-box="1" data-k="sbig3">CONTACT</h2>
-      <span class="secsm" data-k="ssmall3">連絡先</span>
     </div>
     <div class="contact">
-      <div class="contact-row"><span class="contact-lab">EMAIL</span><a class="cl" href="mailto:tahabhatti1000@gmail.com">tahabhatti1000@gmail.com</a></div>
+      <div class="contact-row"><span class="contact-lab" data-k="emailLabel">EMAIL</span><a class="cl" href="mailto:tahabhatti1000@gmail.com">tahabhatti1000@gmail.com</a></div>
       <div class="contact-row"><span class="contact-lab">GITHUB</span><a class="cl" href="https://github.com/TahaMBhatti" target="_blank" rel="noopener noreferrer">github.com/TahaMBhatti</a></div>
       <div class="contact-row"><span class="contact-lab">LINKEDIN</span><a class="cl" href="https://www.linkedin.com/in/tahambhatti" target="_blank" rel="noopener noreferrer">linkedin.com/in/tahambhatti</a></div>
     </div>
@@ -266,11 +257,11 @@
 </div>
 
 <div id="navFloor" class="nv-floor" aria-hidden="true" hidden>
-  <span class="nv-floor-lab">SECTION</span>
+  <span class="nv-floor-lab" data-k="sectionLabel">SECTION</span>
   <div class="nv-floor-box"><div class="nv-floor-reel"><span>00</span><span>01</span><span>02</span><span>03</span><span>04</span></div></div>
 </div>
 <div id="navCut" class="nv-cut" aria-hidden="true" hidden>
-  <div class="cutin"><span class="cut-name"></span><span class="cut-small"></span></div>
+  <div class="cutin"><span class="cut-name"></span></div>
 </div>
 <div id="lxRing" class="lx-ring" aria-hidden="true" hidden></div>
 </body>

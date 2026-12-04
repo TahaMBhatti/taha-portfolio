@@ -1,6 +1,6 @@
 // Scrolling: progress bar, top bar slide-in, active section, and the
 // "7-combo" nav banner (depth bump + floor counter + cut-in) on nav clicks.
-import { TXT, isJ } from './data.js';
+import { TXT, isJ } from './data.js?v=single-language';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
 
 let rafS = null;
@@ -61,7 +61,6 @@ export function jumpTo(i) {
   const fromIdx = state.barOn && state.activeSec != null ? state.activeSec + 1 : 0, toIdx = i + 1;
   const L = state.lang;
   const name = i < 0 ? TXT[L].menu : TXT[L]['big' + i];
-  const small = i < 0 ? TXT[L === 'jp' ? 'en' : 'jp'].menu : TXT[L]['small' + i];
 
   const page = $('#page'), floor = $('#navFloor'), reel = $('.nv-floor-reel'), cut = $('#navCut');
 
@@ -82,7 +81,6 @@ export function jumpTo(i) {
   raf2(() => {
     const n = $('.cut-name', cut);
     n.textContent = name; n.classList.toggle('is-jp', isJ(name));
-    $('.cut-small', cut).textContent = small;
     cut.hidden = false; // un-hiding restarts the CSS animation
   });
   later(480, () => { floor.style.opacity = '0'; });

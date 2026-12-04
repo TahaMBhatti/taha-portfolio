@@ -1,5 +1,5 @@
 // Main menu: hover tiles on each label, and the big watermark in the accent slant.
-import { TXT, isJ } from './data.js';
+import { TXT, isJ } from './data.js?v=single-language';
 import { state, $ } from './state.js';
 
 const TILE_CLS = ['tw', 'tn', 'tw', 'ta', 'tn'];
@@ -26,10 +26,9 @@ export function setMenuLabel(i, text) {
 export function renderWatermark(lang) {
   if (state.hov == null) return;
   const wm = $('#wm');
-  const [big1, big2, small] = wm.children;
+  const [big1, big2] = wm.children;
   const b = TXT[lang]['big' + state.hov];
   big1.textContent = b; big2.textContent = b;
-  small.textContent = TXT[lang]['small' + state.hov];
   big1.classList.toggle('is-jp', isJ(b));
   big2.classList.toggle('is-jp', isJ(b));
 }

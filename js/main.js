@@ -1,10 +1,10 @@
 // Entry point: wires up every module once the page has loaded.
 // (type="module" scripts run after the HTML is parsed, so the DOM is ready.)
-import { TXT } from './data.js';
+import { TXT } from './data.js?v=single-language';
 import { state, $$ } from './state.js';
-import { setMenuLabel, setHover } from './menu.js';
-import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=30e2239';
-import { initScroll, jumpTo } from './nav.js?v=30e2239';
+import { setMenuLabel, setHover } from './menu.js?v=single-language';
+import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=single-language';
+import { initScroll, jumpTo } from './nav.js?v=single-language';
 import { initIntro } from './intro.js';
 
 // Build the hover tiles for the menu labels.

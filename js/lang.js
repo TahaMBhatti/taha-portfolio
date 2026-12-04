@@ -1,9 +1,9 @@
 // Language switch (EN <-> 日本語) with the "ripple" effect:
 // a ring spreads from the toggle, and each piece of text swaps (with a short
 // blur-in) when the ring reaches it.
-import { TXT, isJ } from './data.js';
+import { TXT, isJ } from './data.js?v=single-language';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
-import { setMenuLabel, renderWatermark } from './menu.js';
+import { setMenuLabel, renderWatermark } from './menu.js?v=single-language';
 
 const RIPPLE_MS = 900;  // time for the ring to reach the farthest point
 const FADE_MS = 380;    // lxIn blur-in length
@@ -34,9 +34,13 @@ const SETTERS = {
 };
 for (let i = 0; i < 4; i++) {
   SETTERS['big' + i] = (l) => setMenuLabel(i, TXT[l]['big' + i]);
-  SETTERS['small' + i] = text('small' + i);
   SETTERS['sbig' + i] = textJ('sbig' + i);
-  SETTERS['ssmall' + i] = text('ssmall' + i);
+}
+for (const key of [
+  'badge', 'educationChip', 'exchangeChip', 'jlptChip', 'teamChip', 'resultChip',
+  'languagesHeading', 'englishSkill', 'japaneseSkill', 'techHeading', 'emailLabel', 'sectionLabel'
+]) {
+  SETTERS[key] = textJ(key);
 }
 const KEYS = Object.keys(SETTERS);
 
@@ -50,7 +54,13 @@ let geo = null, shown = {}, iv = null, frozen = null;
 export const shownLang = (key) => shown[key] || state.lang;
 
 function setSwitches(lang) {
-  $$('.lsw').forEach((b) => b.setAttribute('aria-checked', lang === 'jp' ? 'true' : 'false'));
+  const japanese = lang === 'jp';
+  $$('.lsw').forEach((button) => {
+    button.setAttribute('aria-checked', String(japanese));
+    button.setAttribute('aria-label', japanese ? '日本語' : 'Japanese');
+    button.querySelector('.lsw-en').textContent = japanese ? '英語' : 'EN';
+    button.querySelector('.lsw-jp').textContent = japanese ? '日本語' : 'JP';
+  });
 }
 
 function setBarLabels(lang) {
@@ -59,7 +69,6 @@ function setBarLabels(lang) {
     const l = b.querySelector('.nbl');
     l.textContent = lab;
     l.classList.toggle('is-jp', isJ(lab));
-    b.querySelector('.nbs').textContent = TXT[lang]['small' + i];
   });
 }
 

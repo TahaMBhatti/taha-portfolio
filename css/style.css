@@ -87,7 +87,6 @@ a:hover { color: #fff; }
 .wm-big { font-family: var(--f-en); font-weight: 400; font-size: clamp(150px, 21vw, 340px); white-space: nowrap; }
 .wm-big.is-jp { font-family: var(--f-jp); font-weight: 900; }
 .wm-outline { color: transparent; -webkit-text-stroke: 3px rgba(var(--nrgb), .28); margin-left: 8vw; }
-.wm-small { font-family: var(--f-jp); font-weight: 900; font-size: clamp(40px, 5vw, 80px); white-space: nowrap; margin: 8px 0 0 16vw; color: rgba(var(--nrgb), .3); }
 @keyframes bgA { 0% { transform: translateX(-10%) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-12deg); opacity: 1; } }
 @keyframes bgB { 0% { transform: translateX(-10%) rotate(-12deg); opacity: 0; } 100% { transform: rotate(-12deg); opacity: 1; } }
 /* Two identical keyframes so swapping the class restarts the animation. */
@@ -117,7 +116,7 @@ a:hover { color: #fff; }
 .lsw-opt { position: relative; width: 74px; display: flex; align-items: center; justify-content: center; transition: color .2s; }
 .lsw-en { font-family: 'Anton', sans-serif; font-size: 18px; letter-spacing: .08em; color: var(--navy); }
 .lsw-jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-size: 16px; color: #fff; }
-.lsw[aria-checked="true"] .lsw-en { color: #fff; }
+.lsw[aria-checked="true"] .lsw-en { font-family: var(--f-jp); color: #fff; }
 .lsw[aria-checked="true"] .lsw-jp { color: var(--navy); }
 
 .hero-main { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 4vw; }
@@ -151,6 +150,7 @@ a:hover { color: #fff; }
   line-height: 1; color: transparent; -webkit-text-stroke: 2px #fff; letter-spacing: .1em;
   transform: rotate(-4deg); height: 1.15em; display: flex; align-items: center;
 }
+html[lang="en"] #kana { display: none; }
 .kana-t { border-bottom: .06em solid transparent; padding-bottom: .04em; line-height: 1; }
 .kana-t.ul-dotted { border-bottom-style: dotted; border-bottom-color: #fff; }
 .kana-t.ul-solid { border-bottom-style: solid; border-bottom-color: var(--acc); }
@@ -232,10 +232,6 @@ a:hover { color: #fff; }
   font-family: var(--f-en); font-weight: 400;
 }
 .mlab.is-jp { font-family: var(--f-jp); font-weight: 900; }
-.msub {
-  font-family: var(--f-jp); font-weight: 900; font-size: clamp(15px, 1.7vw, 22px);
-  line-height: 1.2; margin-top: 2px; padding-left: 4px; color: var(--soft); white-space: nowrap;
-}
 /* On hover the label turns into shuffled white/navy/accent tiles */
 .selT { display: none; }
 .mi:hover .selT, .mi:focus-visible .selT { display: inline-flex; align-items: center; }
@@ -291,8 +287,7 @@ a:hover { color: #fff; }
 .nbn { font-size: 14px; opacity: .7; }
 .nbl { font-family: 'Anton', sans-serif; font-weight: 400; }
 .nbl.is-jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; }
-.nbs { font-family: var(--f-jp); font-weight: 900; font-size: 13px; opacity: .75; }
-@media (max-width: 760px) { .nbs { display: none; } .nb { font-size: 17px; padding: 4px 9px; } }
+@media (max-width: 760px) { .nb { font-size: 17px; padding: 4px 9px; } }
 
 /* ---------- 8. Sections ---------- */
 .sec { position: relative; margin-top: -70px; padding: 150px 6vw 150px; }
@@ -317,7 +312,6 @@ section[id^="sec-"] { transform: translateZ(0); }
 .sech.is-jp { padding: 4px 26px 0; }
 .sec-light .sech { background: var(--navy); color: #fff; }
 .sec-dark .sech { background: #fff; color: var(--navy); }
-.secsm { font-family: var(--f-jp); font-weight: 900; font-size: clamp(20px, 2.4vw, 32px); }
 
 /* Work */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 40px; }
@@ -453,7 +447,6 @@ section[id^="sec-"] { transform: translateZ(0); }
 @keyframes cutIn { 0% { translate: -120% 0; animation-timing-function: cubic-bezier(.2,.9,.3,1); } 28% { translate: 0 0; } 68% { translate: 0 0; animation-timing-function: cubic-bezier(.7,0,.8,.2); } 100% { translate: 120% 0; } }
 .cut-name { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 110px; line-height: 1; color: #fff; }
 .cut-name.is-jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; }
-.cut-small { font-family: var(--f-jp); font-weight: 900; font-size: 30px; color: var(--acc); }
 
 /* ---------- 12. Language switch: ripple ---------- */
 .lx-ring {
@@ -507,13 +500,11 @@ section[id^="sec-"] { transform: translateZ(0); }
   .sec { padding: 125px 7vw 90px; }
   .sechd { display: grid; grid-template-columns: auto 1fr; align-items: end; justify-items: start; gap: 12px 8px; margin-bottom: 32px; }
   .sech, .sech.is-jp { font-size: clamp(36px, 9vw, 68px); padding-inline: 12px; box-shadow: 7px 7px 0 var(--acc); }
-  .secsm { grid-column: 2; }
   .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 24px; }
   .about-text { font-size: 17px; }
   .contact-row { flex-direction: column; align-items: flex-start; gap: 4px; }
   .cl { max-width: 100%; }
   .cutin { gap: 12px; }
   .cut-name { font-size: clamp(38px, 12vw, 90px); }
-  .cut-small { font-size: clamp(16px, 4vw, 26px); }
   .intro-sub { padding-inline: 16px; text-align: center; }
 }

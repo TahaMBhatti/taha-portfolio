@@ -1,8 +1,19 @@
 // All bilingual text, by key. Keys match the data-k="…" attributes in index.html.
 export const TXT = {
   en: {
+    badge: "PORTFOLIO // 2026",
+    educationChip: "UNT · CS & JAPANESE · 2028",
+    exchangeChip: "1 YEAR AT RITSUMEIKAN UNIVERSITY",
+    jlptChip: "JLPT · STUDYING FOR N2",
+    teamChip: "ROCKET LEAGUE · TEAM PAKISTAN",
+    resultChip: "TOP 4 IN ASIA · JAPANESE TEAM",
+    languagesHeading: "LANGUAGES",
+    englishSkill: "ENGLISH",
+    japaneseSkill: "JAPANESE · N3 → N2",
+    techHeading: "TECH",
+    emailLabel: "EMAIL",
+    sectionLabel: "SECTION",
     big0: 'WORK', big1: 'ABOUT', big2: 'SKILLS', big3: 'CONTACT',
-    small0: '作品', small1: '自己紹介', small2: 'スキル', small3: '連絡先',
     portfolioTitle: 'PERSONAL PORTFOLIO',
     portfolioDesc: 'A bilingual portfolio built with HTML, CSS, and JavaScript, with an animated language switch between English and Japanese.',
     jwksTitle: 'JWKS SERVER',
@@ -17,8 +28,19 @@ export const TXT = {
     ab2: 'Outside of class, I compete in Rocket League. I currently represent Pakistan, and while in Japan I played on an all-Japanese team. We communicated entirely in Japanese and finished top 4 in Asia.'
   },
   jp: {
+    badge: "ポートフォリオ // 2026",
+    educationChip: "UNT · コンピュータサイエンス・日本語 · 2028年卒予定",
+    exchangeChip: "立命館大学に1年間留学",
+    jlptChip: "日本語能力試験 N2に向けて勉強中",
+    teamChip: "ロケットリーグ · パキスタン代表",
+    resultChip: "日本のチームでアジア上位4位",
+    languagesHeading: "言語",
+    englishSkill: "英語",
+    japaneseSkill: "日本語 · N3 → N2",
+    techHeading: "技術",
+    emailLabel: "メール",
+    sectionLabel: "セクション",
     big0: '作品', big1: '自己紹介', big2: 'スキル', big3: '連絡先',
-    small0: 'WORK', small1: 'ABOUT', small2: 'SKILLS', small3: 'CONTACT',
     portfolioTitle: 'ポートフォリオ',
     portfolioDesc: 'HTML、CSS、JavaScriptで制作したポートフォリオ。アニメーションで英語と日本語を切り替えられます。',
     jwksTitle: 'JWKSサーバー',
@@ -38,7 +60,6 @@ export const TXT = {
 for (const l of ['en', 'jp']) {
   for (let k = 0; k < 4; k++) {
     TXT[l]['sbig' + k] = TXT[l]['big' + k];
-    TXT[l]['ssmall' + k] = TXT[l]['small' + k];
   }
   TXT[l].resume2 = TXT[l].resume;
   TXT[l].resumeOpen2 = TXT[l].resumeOpen;
