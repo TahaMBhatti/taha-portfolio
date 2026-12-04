@@ -474,12 +474,12 @@ section[id^="sec-"] { transform: translateZ(0); }
 @media (max-width: 760px) {
   .hero > .slant { display: none; }
   .hero { min-height: 0; padding-bottom: 70px; }
-  .hero-inner { min-height: calc(100vh - 136px); min-height: calc(100svh - 136px); padding: 18px 7vw 0; gap: 14px; }
+  .hero-inner { min-height: calc(100vh - 136px); min-height: calc(100svh - 136px); padding: 14px 7vw 0; gap: 12px; }
   .hero-top { position: relative; z-index: 1; gap: 8px; }
   .hero-top .badge { font-size: 14px; padding: 5px 9px; }
   .hero-top .lsw { background: var(--navy); }
   .hero-top .lsw-opt { width: 54px; white-space: nowrap; }
-  .hero-main { flex-direction: column; align-items: stretch; justify-content: center; gap: 0; }
+  .hero-main { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
   #slate { flex: none; align-self: stretch; gap: 10px; margin: 0; padding: 20px 7vw 54px; }
   /* Anchor the diagonal to the content so it moves with either translation. */
   #slate::before {
