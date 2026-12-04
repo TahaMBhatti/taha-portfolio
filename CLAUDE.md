@@ -58,6 +58,14 @@ These are the Tweak defaults in the mockup and Taha's final picks. Hard-code the
 
 The p5r theme toggle (`switchTheme`) is out unless Taha asks for it.
 
+## Rule: language switcher transitions
+
+**ANY text that changes language through the language switcher must change in the same consistent, smooth manner.** No text may snap, swap instantly, or use its own different transition. This covers all existing and future bilingual text: menu, headings, body paragraphs, hero tags, buttons, labels and hints.
+
+- Put both languages in `js/data.js` and run the change through the shared ripple switch in `js/lang.js`. Don't set translated text directly elsewhere.
+- Follow fixes 1–4 below so the transition doesn't cause layout jumps or paint bugs.
+- Before calling it done, switch EN → JP → EN while viewing each section and check that every changing piece of text transitions the same way.
+
 ## Hard-won fixes: carry these over or the bugs come back
 
 1. **Slant disappears after a language switch** (Chromium paint bug): `lxIn` animates `filter: blur(8px)→none` on text inside a section with `clip-path`. Fix: `section[id^="sec-"]{transform:translateZ(0)}`. Fallback: drop `filter:blur` from lxIn/lxOut. Side effect: each section is its own layer, so `position:fixed` children inside a section would be positioned against the section.
