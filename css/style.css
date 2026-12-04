@@ -473,7 +473,8 @@ section[id^="sec-"] { transform: translateZ(0); }
 /* ---------- 14. Compact layouts ---------- */
 @media (max-width: 760px) {
   .hero > .slant { display: none; }
-  .hero-inner { padding: 18px 7vw 36px; gap: 20px; }
+  .hero { min-height: 0; padding-bottom: 70px; }
+  .hero-inner { min-height: 0; padding: 18px 7vw 22px; gap: 14px; }
   .hero-top { position: relative; z-index: 1; gap: 8px; }
   .hero-top .badge { font-size: 14px; padding: 5px 9px; }
   .hero-top .lsw { background: var(--navy); }
@@ -498,7 +499,14 @@ section[id^="sec-"] { transform: translateZ(0); }
   .tag2 { font-size: 13px; line-height: 1.35; }
   [data-k="tag1"] { white-space: normal; }
   .boxAnim [data-k="tag1"] { white-space: normal; }
-  .menu { flex: none; gap: 8px; margin-top: 8px; }
+  .menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: none; gap: 3px 6px; margin-top: 6px; }
+  .menu .mi:first-child { grid-column: 1 / -1; }
+  .menu .mi:nth-child(n+2) { width: 100%; min-height: 44px; padding: 3px 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; transform: none; }
+  .menu .mi:nth-child(n+2)::before { inset: 0 -2px; }
+  .menu .mi:nth-child(n+2) .mi-num { font-size: 12px; border: 0; padding: 0; }
+  .menu .mi:nth-child(n+2) .mlab { font-size: clamp(15px, 4vw, 20px); }
+  .menu .mi:nth-child(n+2) .selN { display: inline; }
+  .menu .mi:nth-child(n+2) .selT { display: none; }
   .mi { min-height: 56px; gap: 10px; padding: 0 18px 0 10px; }
   .mi .ar { display: none; }
   .mlab { font-size: clamp(32px, 8vw, 54px); }
@@ -511,6 +519,7 @@ section[id^="sec-"] { transform: translateZ(0); }
   .nbn { display: none; }
 
   .sec { padding: 125px 7vw 90px; }
+  #sec-0 { padding-top: 88px; }
   .sechd { display: grid; grid-template-columns: auto 1fr; align-items: end; justify-items: start; gap: 12px 8px; margin-bottom: 32px; }
   .sech, .sech.is-jp { font-size: clamp(36px, 9vw, 68px); padding-inline: 12px; box-shadow: 7px 7px 0 var(--acc); }
   .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 24px; }
