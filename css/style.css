@@ -544,7 +544,7 @@ section[id^="sec-"] { transform: translateZ(0); }
   .menu-resume:hover { color: var(--navy); }
   .menu-resume:focus-visible { background: var(--acc); }
 
-  .bar-inner { justify-content: space-between; gap: 0 12px; padding: 7px 5vw 13px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 0 100%); }
+  .bar-inner { justify-content: space-between; gap: 10px 12px; padding: 7px 5vw 13px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 0 100%); }
   .bar-items { order: 1; flex: 0 0 100%; display: grid; grid-template-columns: repeat(5, minmax(max-content, 1fr)); gap: 0; }
   .nb { justify-content: center; font-size: clamp(14px, 3.8vw, 17px); padding-inline: 0; }
   .nbn { display: none; }

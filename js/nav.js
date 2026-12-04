@@ -15,8 +15,10 @@ function onScroll() {
     $('#progress').style.transform = 'scaleX(' + Math.min(1, Math.max(0, -r.top / tot)).toFixed(4) + ')';
 
     // The top bar slides down as the first menu item scrolls off the top.
+    // On phones it is fully down after scrolling 20% of the screen height.
     const h = $('#sec-top').getBoundingClientRect(), w = $('.menu .mi').getBoundingClientRect();
-    const dist = Math.max(1, w.bottom - h.top);
+    const phone = matchMedia('(max-width: 760px)').matches;
+    const dist = Math.max(1, phone ? innerHeight * 0.2 : w.bottom - h.top);
     const p = Math.min(1, Math.max(0, -h.top / dist));
     $('#topbar').style.transform = 'translateY(' + (-130 * (1 - p)).toFixed(2) + '%)';
     const on = p >= 0.999;
