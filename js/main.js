@@ -3,7 +3,7 @@
 import { TXT } from './data.js?v=collapse-menu';
 import { state, $$ } from './state.js';
 import { setMenuLabel, setHover } from './menu.js?v=collapse-menu';
-import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=menu-icon';
+import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=bar-boxes';
 import { initScroll, initNavPanel, jumpTo } from './nav.js?v=collapse-menu';
 import { initIntro } from './intro.js?v=name-press';
 

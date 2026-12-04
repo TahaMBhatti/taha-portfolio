@@ -596,8 +596,8 @@ section[id^="sec-"] { transform: translateZ(0); }
   .nav-collapse .bar-inner .lsw-en { font-size: 15px; }
   .nav-collapse .bar-inner .lsw-jp { font-size: 13px; }
 
-  /* EN/JP takes the same slanted shape as the résumé button. */
-  .nav-collapse .bar-inner .lsw { border: 0; background: #fff; transform: none; clip-path: var(--btn-clip); }
+  /* EN/JP is a plain box, like the résumé button. */
+  .nav-collapse .bar-inner .lsw { border: 0; background: #fff; transform: none; }
   .nav-collapse .bar-inner .lsw-knob { background: var(--acc); }
   .nav-collapse .bar-inner .lsw-opt { color: var(--navy); }
   .nav-collapse .bar-inner .lsw:focus-visible { outline: 2px solid var(--navy); outline-offset: -5px; }
@@ -607,7 +607,7 @@ section[id^="sec-"] { transform: translateZ(0); }
     display: inline-grid; flex: none; place-items: center; box-sizing: border-box;
     min-width: 52px; min-height: 44px; padding: 0 8px; border: 0; cursor: pointer;
     font-family: var(--f-en); font-size: 16px; letter-spacing: .04em; white-space: nowrap;
-    text-decoration: none; clip-path: var(--btn-clip);
+    text-decoration: none;
   }
   .cb-btn > * { grid-area: 1 / 1; }
   .cb-btn .cb-jp, .cb-btn .is-jp { font-family: var(--f-jp); font-weight: 900; font-size: 13px; letter-spacing: 0; }
@@ -616,7 +616,7 @@ section[id^="sec-"] { transform: translateZ(0); }
   .nav-collapse .cb-menu { min-width: 44px; width: 44px; padding: 0; background: transparent; color: #fff; clip-path: none; }
   .nav-collapse .cb-menu[aria-expanded="true"] { color: var(--acc); }
   .nav-collapse .cb-menu:focus-visible { outline-color: var(--acc); }
-  /* Inset outline: clip-path would cut off an outside one. */
+  /* Inset outline, so it shows against the white button. */
   .cb-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: -5px; }
 
   .nav-collapse .cb-shade {
@@ -647,10 +647,8 @@ section[id^="sec-"] { transform: translateZ(0); }
   .cb-lab .tile2:nth-child(4n+3) { background: var(--acc); color: var(--navy); }
   .cb-lab .tile2:nth-child(4n) { background: var(--navy); color: #fff; outline: 1px solid #fff; }
 
-  /* Résumé, GitHub, LinkedIn, email */
+  /* GitHub, LinkedIn, email */
   .cb-links { display: flex; flex: none; align-items: center; gap: 12px; margin-top: 8px; }
-  .nav-collapse .cb-panel-resume { display: inline-grid; min-height: 48px; padding: 0 22px; font-size: 18px; margin-right: auto; }
-  .nav-collapse .cb-panel-resume .cb-jp, .nav-collapse .cb-panel-resume .is-jp { font-size: 16px; }
   .cb-icon { display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid #fff; color: #fff; }
   .cb-icon:focus-visible, .cb-copy:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
   .cb-mail { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; }

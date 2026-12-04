@@ -34,7 +34,6 @@ const SETTERS = {
   naviLab: textJ('naviLab'),
   // Collapsible phone bar: same words as elsewhere, in its own elements.
   resumeBar: (l) => { const n = el('resumeBar'); n.textContent = TXT[l].resumeNav; n.classList.toggle('is-jp', isJ(TXT[l].resumeNav) && l === 'jp'); },
-  resumePanel: (l) => { const n = el('resumePanel'); n.textContent = TXT[l].resumeMenu; n.classList.toggle('is-jp', l === 'jp'); },
   copyBtn: (l) => { const n = el('copyBtn'); n.textContent = TXT[l].copy; n.classList.toggle('is-jp', l === 'jp'); },
   copiedBtn: (l) => { const n = el('copiedBtn'); n.textContent = TXT[l].copied; n.classList.toggle('is-jp', l === 'jp'); },
   hint: text('hint'), toplab: text('toplab'),
