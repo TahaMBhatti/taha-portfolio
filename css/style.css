@@ -150,7 +150,6 @@ a:hover { color: #fff; }
   line-height: 1; color: transparent; -webkit-text-stroke: 2px #fff; letter-spacing: .1em;
   transform: rotate(-4deg); height: 1.15em; display: flex; align-items: center;
 }
-html[lang="en"] #kana { display: none; }
 .kana-t { border-bottom: .06em solid transparent; padding-bottom: .04em; line-height: 1; }
 .kana-t.ul-dotted { border-bottom-style: dotted; border-bottom-color: #fff; }
 .kana-t.ul-solid { border-bottom-style: solid; border-bottom-color: var(--acc); }
