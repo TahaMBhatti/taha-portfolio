@@ -21,7 +21,7 @@ How to update: tick a box by changing `[ ]` to `[x]`. When a step is done, add o
 Only fix bugs a real visitor would hit: broken, unreadable, stuck, or layout jumps. Cosmetic nitpicks go to the ideas list.
 
 - [ ] Phone layout (do this first, since recruiters often open links on mobile)
-- [ ] Skippable intro, skipped automatically on repeat visits
+- [x] Skippable intro (click/tap/key): full on first visit, short on a new session, none within a session (`?intro=1` replays the full one)
 - [ ] Respect prefers-reduced-motion
 - [ ] Check at 1366, 1440 and 1920 widths, plus short laptop screens
 - [ ] Confirm `section[id^="sec-"]{transform:translateZ(0)}` made it into the real site

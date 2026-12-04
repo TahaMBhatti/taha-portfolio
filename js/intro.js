@@ -1,5 +1,11 @@
 // Intro (type たは → タハ, then six holes open to reveal the page),
 // the "slamdown" name entrance, and the タハ retype on hover.
+//
+// Three intro modes. The head script in index.html picks one before first paint:
+//   full  - first visit ever, or ?intro=1: the whole typing timeline below.
+//   short - seen before, new tab session (<html class="short-intro">):
+//           タハ + subtitle already settled, hold INTRO_T.shortHold, then reveal.
+//   none  - seen this session, or prefers-reduced-motion (<html class="no-intro">).
 import { $, raf2, reduceMotion } from './state.js';
 
 // Intro timeline, in ms of the intro clock. Tune by hand here.
@@ -8,13 +14,14 @@ export const INTRO_T = {
   keyGap: 110,     // between typed keys: t, た, たh, たは
   convertAt: 850,  // たは → タハ; underline turns solid accent
   subAt: 1150,     // caret + underline off, subtitle fades in
-  exitAt: 1550     // holes start opening (the reveal itself takes 1130 ms)
+  exitAt: 1550,    // holes start opening (the reveal itself takes 1130 ms)
+  shortHold: 350   // short intro: how long the settled タハ shows before the reveal
 };
 const TYPED = ['t', 'た', 'たh', 'たは'];
 
-// localStorage flag: set once the intro has played, so repeat visits skip it.
-// index.html's head script reads the same key and adds .no-intro to <html>.
-const SEEN_KEY = 'taha-intro-seen';
+// Set when any intro starts. index.html's head script reads both to pick the mode.
+const SEEN_KEY = 'taha-intro-seen';        // localStorage: ever seen
+const SESSION_KEY = 'taha-intro-session';  // sessionStorage: seen in this tab session
 
 const layer = () => $('#introLayer');
 
@@ -53,7 +60,8 @@ function endIntro() {
 
 // Fix #5: wait for the real fonts (Noto Sans JP + Anton glyphs) and page
 // load, capped at 3.5 s, and only start while the tab is visible.
-// The navy intro layer is already on screen during this wait (CSS).
+// The navy intro layer is already on screen during this wait (CSS), in both
+// the full and the short version.
 function queueIntro() {
   intro = { alive: true, iv: null, rafR: null };
   const run = intro;
@@ -99,16 +107,22 @@ function renderIntro(it) {
 
 function startIntro(run) {
   try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* private mode */ }
-  // The typing timeline runs on a stall-capped clock: a slow frame adds at
-  // most 40 ms, so letters are never skipped.
-  let prog = 0, last = performance.now(), exited = false;
+  try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) { /* private mode */ }
+  // The short intro starts the clock at subAt, where renderIntro already shows
+  // the settled タハ + subtitle, then holds shortHold before the reveal.
+  const short = document.documentElement.classList.contains('short-intro');
+  const start = short ? INTRO_T.subAt : 0;
+  const exitAt = short ? INTRO_T.subAt + INTRO_T.shortHold : INTRO_T.exitAt;
+  // The timeline runs on a stall-capped clock: a slow frame adds at most
+  // 40 ms, so letters are never skipped.
+  let prog = start, last = performance.now(), exited = false;
   run.revealDone = false;
   startName(true);
-  renderIntro(0);
+  renderIntro(prog);
   run.iv = setInterval(() => {
     const now = performance.now();
     prog += Math.min(now - last, 40); last = now;
-    if (!exited && prog >= INTRO_T.exitAt) { exited = true; startReveal(run); }
+    if (!exited && prog >= exitAt) { exited = true; startReveal(run); }
     if (run.revealDone) { clearInterval(run.iv); endIntro(); return; }
     renderIntro(prog);
   }, 30);
@@ -218,8 +232,9 @@ export function initIntro() {
   kana.addEventListener('mouseenter', kanaRetype);
   kana.addEventListener('click', kanaRetype);
 
-  // No intro for reduced motion, or on a repeat visit (unless ?intro=1).
-  // The head script in index.html already decided this before first paint.
+  // "none" mode: reduced motion, or already seen this session. The head script
+  // in index.html decided this before first paint. Full and short both queue
+  // here, so both wait for the fonts first (タハ is on screen in both).
   if (reduceMotion() || document.documentElement.classList.contains('no-intro')) {
     layer().classList.add('done');
     return;

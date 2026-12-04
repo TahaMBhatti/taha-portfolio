@@ -9,17 +9,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@700;900&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<!-- Runs before first paint. "js": JS is on, so the navy intro cover shows right away (no flash of the page).
-     "no-intro": skip the intro for reduced motion, or on a repeat visit (add ?intro=1 to the URL to replay it). -->
+<!-- Runs before first paint and picks the intro mode, so the navy cover shows from the
+     first frame when an intro will play (no flash of the page). "js" = JS is on.
+     1. Full intro (typing たは → タハ, then the reveal): first visit ever, or ?intro=1.
+     2. Short intro (.short-intro: タハ already typed, short hold, then the reveal):
+        seen before (localStorage 'taha-intro-seen') but not in this tab session.
+     3. No intro (.no-intro): already seen this session (sessionStorage 'taha-intro-session',
+        e.g. a reload), or prefers-reduced-motion.
+     If storage throws (some private modes), the full intro plays. -->
 <script>
 (function () {
-  var d = document.documentElement, play = true;
+  var d = document.documentElement, mode = 'full';
   d.classList.add('js');
   try {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) play = false;
-    else if (!/[?&]intro=1(&|$)/.test(location.search) && localStorage.getItem('taha-intro-seen')) play = false;
-  } catch (e) { /* localStorage can throw in private mode: just play the intro */ }
-  if (!play) d.classList.add('no-intro');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) mode = 'none';
+    else if (!/[?&]intro=1(&|$)/.test(location.search)) {
+      if (sessionStorage.getItem('taha-intro-session')) mode = 'none';
+      else if (localStorage.getItem('taha-intro-seen')) mode = 'short';
+    }
+  } catch (e) { mode = 'full'; }
+  if (mode === 'none') d.classList.add('no-intro');
+  if (mode === 'short') d.classList.add('short-intro');
 })();
 </script>
 <script type="module" src="js/main.js"></script>

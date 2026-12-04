@@ -10,6 +10,7 @@ Switching machines: `git pull` before starting, `git add -A && git commit && git
 GitHub username stays TahaMBhatti (decided 2026-12-03, no rename). Pages URL will be https://tahambhatti.github.io/taha-portfolio/ (or tahambhatti.github.io if the repo is renamed to tahambhatti.github.io).
 
 ## Log (newest first)
+- 2026-12-04: Intro plays by visit: full intro on the first visit ever, a short intro (タハ already typed, `shortHold` ~350 ms, then the reveal + slamdown) on a new session, none within the same session (reload). Keys: localStorage `taha-intro-seen`, sessionStorage `taha-intro-session`; the head script in index.html picks the mode before first paint. `?intro=1` always plays the full one; reduced motion = none; storage errors = full.
 - 2026-12-03: Decided to keep the GitHub username TahaMBhatti; step 2 dropped.
 - 2026-12-03: Final Tweak picks (= the current defaults in Main.dc.html, checked): theme p3r, menuSel tiles, navFx 7-combo, motion smooth, intro on, introFx smooth, nameIn slamdown, nameFloat scripted, ink navy, accent #2EC5FF, progress sharp, langFx ripple. The real site only needs these; the other options can be dropped (they stay in the mockup snapshot in git if wanted later).
 - 2026-12-03: `mockup/` re-snapshotted from the canvas (Main.dc.html 126 KB, hash matches canvas; includes everything below) and committed + pushed from the Windows PC. Note: the PC's local Linux workspace for Claude doesn't start (hardware virtualization off in BIOS), so Claude can write files into the repo but can't run git there.

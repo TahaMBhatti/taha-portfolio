@@ -418,6 +418,10 @@ section[id^="sec-"] { transform: translateZ(0); }
   opacity: 0; transform: translateY(10px); transition: opacity .45s, transform .45s cubic-bezier(.22,1,.36,1);
 }
 .intro-sub.show { opacity: 1; transform: translateY(0); }
+/* Short intro: タハ and the subtitle appear already settled. No dotted
+   underline during the font wait, and no subtitle fade. */
+.short-intro .intro-word { border-bottom-style: none; }
+.short-intro .intro-sub { transition: none; }
 
 /* ---------- 11. Nav banner: 7-combo (depth + floor counter + cut-in) ---------- */
 @keyframes depC { 0% { translate: 0 0; } 35% { translate: 0 90px; } 100% { translate: 0 0; } }

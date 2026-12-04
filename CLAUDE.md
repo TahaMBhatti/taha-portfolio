@@ -85,7 +85,7 @@ The p5r theme toggle (`switchTheme`) is out unless Taha asks for it.
    - Test locally with a static server (e.g. `python -m http.server`, or `npx serve`), in Chrome at 1440×900 first. Check cold first load (cache disabled), nav clicks, and EN→JP→EN switches while each section edge is on screen.
    - Commit in sensible chunks.
 4. Deploy to GitHub Pages early, even unfinished. URL: `https://tahambhatti.github.io/taha-portfolio/` (or rename the repo to `tahambhatti.github.io` for the short URL; ask Taha). Use relative asset paths so the subpath works.
-5. Real-visitor pass: phones/mobile layout, sizing at 1366/1440/1920 and short laptop screens. (Done already: intro retimed to `INTRO_T` in `js/intro.js`, skippable by click/tap/key, skipped on repeat visits via localStorage `taha-intro-seen` (replay with `?intro=1`), none under `prefers-reduced-motion`.)
+5. Real-visitor pass: phones/mobile layout, sizing at 1366/1440/1920 and short laptop screens. (Done already: intro retimed to `INTRO_T` in `js/intro.js`, skippable by click/tap/key; full on first visit, short on a new session, none within a session (localStorage `taha-intro-seen` + sessionStorage `taha-intro-session`, mode picked by the head script in index.html; `?intro=1` replays the full one), none under `prefers-reduced-motion`.)
 6. Fill Work: the portfolio as entry #1, then a second project.
 
 Later ideas (after launch, not now): hover descriptions on the main menu, opt-in sound toggle (off by default), glass-shatter transition, water shader, smaller IME suggestion box, section-title arrival tiles.
