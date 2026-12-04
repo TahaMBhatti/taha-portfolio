@@ -273,6 +273,8 @@ a:hover { color: #fff; }
 .bh0 { background: #fff; color: var(--navy); padding: 3px 7px 0; }
 .bh2 { background: var(--acc); color: var(--navy); padding: 3px 7px 0; }
 .bh3 { border: 2px solid #fff; padding: 1px 5px 0; }
+.bar-home svg { margin-left: 5px; color: var(--acc); transition: transform .25s cubic-bezier(.22,1,.36,1); }
+.bar-home:hover svg, .bar-home:focus-visible svg { transform: translateY(-4px); }
 .bar-items { flex: 1; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
 .nb {
   display: flex; gap: 8px; min-height: 44px; align-items: center; padding: 4px 14px;
@@ -464,7 +466,7 @@ section[id^="sec-"] { transform: translateZ(0); }
   .shim { display: none; }
   .blob, .caret, .bgA, .bgB { animation: none; }
   .lsw-knob, .lsw-opt, .fl, .mi, .mi::before, .mi::after, .mi .ar,
-  .rb, .nb, .pc { transition: none; }
+  .rb, .nb, .pc, .bar-home svg { transition: none; }
   .wm { transform: rotate(-12deg); }
   .js .intro { display: none; }
 }
