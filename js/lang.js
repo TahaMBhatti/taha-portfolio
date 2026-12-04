@@ -28,6 +28,7 @@ const SETTERS = {
     p.querySelector('.p-c').textContent = TXT[l].ab1c;
   },
   resume: textJ('resume'), resume2: textJ('resume2'),
+  resumeOpen: textJ('resumeOpen'), resumeOpen2: textJ('resumeOpen2'),
   hint: text('hint'), toplab: text('toplab'),
   bgw: (l) => renderWatermark(l)
 };

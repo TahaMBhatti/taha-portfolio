@@ -258,6 +258,8 @@ a:hover { color: #fff; }
 .resume:hover { color: var(--navy); }
 .resume > * { grid-area: 1 / 1; }
 .resume2 { min-width: 0; text-align: start; }
+.resume-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.resume-open { background: var(--acc); min-width: 0; }
 .ghost-jp, .rs.is-jp { font-family: var(--f-jp); font-weight: 900; font-size: 1.15em; }
 .hint { font-size: 16px; letter-spacing: .16em; color: #fff; }
 
@@ -493,6 +495,7 @@ section[id^="sec-"] { transform: translateZ(0); }
   .mi .ar { display: none; }
   .mlab { font-size: clamp(32px, 8vw, 54px); }
   .hint { display: none; }
+  .resume-actions .resume { min-width: 0; padding: 12px 14px; font-size: 18px; }
 
   .bar-inner { justify-content: space-between; gap: 0 12px; padding: 7px 5vw 13px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 0 100%); }
   .bar-items { order: 1; flex: 0 0 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
