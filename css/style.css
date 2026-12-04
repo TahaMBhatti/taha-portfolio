@@ -606,8 +606,8 @@ section[id^="sec-"] { transform: translateZ(0); }
   .cb-btn > * { grid-area: 1 / 1; }
   .cb-btn .cb-jp, .cb-btn .is-jp { font-family: var(--f-jp); font-weight: 900; font-size: 13px; letter-spacing: 0; }
   .cb-resume, .cb-resume:hover { background: #fff; color: var(--navy); }
-  .cb-menu { background: var(--acc); color: var(--navy); }
-  .cb-menu[aria-expanded="true"] { background: #fff; }
+  .nav-collapse .cb-menu { min-width: 44px; width: 44px; padding: 0; background: var(--acc); color: var(--navy); }
+  .nav-collapse .cb-menu[aria-expanded="true"] { background: #fff; }
   /* Inset outline: clip-path would cut off an outside one. */
   .cb-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: -5px; }
 

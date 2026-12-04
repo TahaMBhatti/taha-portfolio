@@ -34,7 +34,6 @@ const SETTERS = {
   naviLab: textJ('naviLab'),
   // Collapsible phone bar: same words as elsewhere, in its own elements.
   resumeBar: (l) => { const n = el('resumeBar'); n.textContent = TXT[l].resumeNav; n.classList.toggle('is-jp', isJ(TXT[l].resumeNav) && l === 'jp'); },
-  menuBtn: (l) => { const n = el('menuBtn'); n.textContent = TXT[l].menu; n.classList.toggle('is-jp', isJ(TXT[l].menu)); },
   resumePanel: (l) => { const n = el('resumePanel'); n.textContent = TXT[l].resumeMenu; n.classList.toggle('is-jp', l === 'jp'); },
   copyBtn: (l) => { const n = el('copyBtn'); n.textContent = TXT[l].copy; n.classList.toggle('is-jp', l === 'jp'); },
   copiedBtn: (l) => { const n = el('copiedBtn'); n.textContent = TXT[l].copied; n.classList.toggle('is-jp', l === 'jp'); },
@@ -65,6 +64,8 @@ export const shownLang = (key) => shown[key] || state.lang;
 
 function setSwitches(lang) {
   const japanese = lang === 'jp';
+  // The phone menu button is an icon, so only its spoken name changes.
+  $('#navToggle').setAttribute('aria-label', TXT[lang].menu);
   $$('.lsw').forEach((button) => {
     button.setAttribute('aria-checked', String(japanese));
     button.setAttribute('aria-label', japanese ? '日本語' : 'Japanese');
