@@ -1,9 +1,9 @@
 // Language switch (EN <-> 日本語) with the "ripple" effect:
 // a ring spreads from the toggle, and each piece of text swaps (with a short
 // blur-in) when the ring reaches it.
-import { TXT, isJ } from './data.js?v=menu-resume';
+import { TXT, isJ } from './data.js?v=navi-label';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
-import { setMenuLabel, renderWatermark } from './menu.js?v=menu-resume';
+import { setMenuLabel, renderWatermark } from './menu.js?v=navi-label';
 
 const RIPPLE_MS = 900;  // time for the ring to reach the farthest point
 const FADE_MS = 380;    // lxIn blur-in length
@@ -31,6 +31,7 @@ const SETTERS = {
   resumeOpen: textJ('resumeOpen'), resumeOpen2: textJ('resumeOpen2'), resumeNav: textJ('resumeNav'),
   // By language, not isJ(): the ↗ arrow would count as Japanese.
   resumeMenu: (l) => { const n = el('resumeMenu'); n.textContent = TXT[l].resumeMenu; n.classList.toggle('is-jp', l === 'jp'); },
+  naviLab: textJ('naviLab'),
   hint: text('hint'), toplab: text('toplab'),
   bgw: (l) => renderWatermark(l)
 };
