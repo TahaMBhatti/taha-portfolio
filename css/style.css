@@ -260,6 +260,7 @@ a:hover { color: #fff; }
 .resume2 { min-width: 0; text-align: start; }
 .resume-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
 .resume-open { background: var(--acc); min-width: 0; }
+.hero-foot .resume-open { background: #fff; }
 .ghost-jp, .rs.is-jp { font-family: var(--f-jp); font-weight: 900; font-size: 1.15em; }
 .hint { font-size: 16px; letter-spacing: .16em; color: #fff; }
 
