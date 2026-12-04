@@ -501,6 +501,12 @@ section[id^="sec-"] { transform: translateZ(0); }
   [data-k="tag1"] { white-space: normal; }
   .boxAnim [data-k="tag1"] { white-space: normal; }
   .hero-foot { display: none; }
+  .menu::before {
+    content: "NAVI MENU"; grid-column: 1 / -1;
+    padding: 3px 4px 0; color: var(--acc);
+    font-size: 13px; line-height: 1.2; letter-spacing: .1em;
+  }
+  html[lang="ja"] .menu::before { content: "ナビメニュー"; font-family: var(--f-jp); font-weight: 900; }
   .menu {
     flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 12px; padding-block: 2px;
