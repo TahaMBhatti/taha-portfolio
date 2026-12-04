@@ -562,6 +562,13 @@ section[id^="sec-"] { transform: translateZ(0); }
   .intro-sub { padding-inline: 16px; text-align: center; }
 }
 
+/* Narrow phones: keep the badge and language switch on one row in Japanese too. */
+@media (max-width: 400px) {
+  .hero-top { flex-wrap: nowrap; }
+  .hero-top .badge { font-size: 12px; letter-spacing: .06em; white-space: nowrap; }
+  .hero-top .lsw-opt { width: 50px; }
+}
+
 /* Travel one grid cell per cycle so the pattern loops seamlessly. */
 @media (prefers-reduced-motion: no-preference) {
   .dots { animation: heroDots 14s linear infinite; }
