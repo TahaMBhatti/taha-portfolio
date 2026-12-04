@@ -10,6 +10,9 @@ Switching machines: `git pull` before starting, `git add -A && git commit && git
 GitHub username stays TahaMBhatti (decided 2026-12-03, no rename). Pages URL will be https://tahambhatti.github.io/taha-portfolio/ (or tahambhatti.github.io if the repo is renamed to tahambhatti.github.io).
 
 ## Log (newest first)
+- 2026-12-04: Added the JWKS server as the second bilingual Work entry and linked both résumé buttons to the PDF.
+- 2026-12-04: Added compact phone styles and immediate navigation and language switching for reduced motion. Browser checks are pending. Confirmed GitHub Pages serves the section slant fix.
+- 2026-12-04: Added the bilingual portfolio entry with a GitHub source link and removed placeholder project cards.
 - 2026-12-04: Intro plays by visit: full intro on the first visit ever, a short intro (タハ already typed, `shortHold` ~350 ms, then the reveal + slamdown) on a new session, none within the same session (reload). Keys: localStorage `taha-intro-seen`, sessionStorage `taha-intro-session`; the head script in index.html picks the mode before first paint. `?intro=1` always plays the full one; reduced motion = none; storage errors = full.
 - 2026-12-03: Decided to keep the GitHub username TahaMBhatti; step 2 dropped.
 - 2026-12-03: Final Tweak picks (= the current defaults in Main.dc.html, checked): theme p3r, menuSel tiles, navFx 7-combo, motion smooth, intro on, introFx smooth, nameIn slamdown, nameFloat scripted, ink navy, accent #2EC5FF, progress sharp, langFx ripple. The real site only needs these; the other options can be dropped (they stay in the mockup snapshot in git if wanted later).

@@ -14,22 +14,23 @@ How to update: tick a box by changing `[ ]` to `[x]`. When a step is done, add o
 - [x] 3. Convert the mockup to a plain HTML/CSS/JS site
 - [x] 4. Deploy to GitHub Pages
 - [ ] 5. Real-visitor pass (details below)
-- [ ] 6. Work section (details below)
+- [x] 6. Work section (details below)
 
 ## Step 5 — Real-visitor pass
 
 Only fix bugs a real visitor would hit: broken, unreadable, stuck, or layout jumps. Cosmetic nitpicks go to the ideas list.
 
-- [ ] Phone layout (do this first, since recruiters often open links on mobile)
+- [ ] Phone layout (compact styles implemented, browser verification pending)
 - [x] Skippable intro (click/tap/key): full on first visit, short on a new session, none within a session (`?intro=1` replays the full one)
-- [ ] Respect prefers-reduced-motion
+- [ ] Respect prefers-reduced-motion (implemented, logic checks passed, browser verification pending)
 - [ ] Check at 1366, 1440 and 1920 widths, plus short laptop screens
-- [ ] Confirm `section[id^="sec-"]{transform:translateZ(0)}` made it into the real site
+- [x] Confirm `section[id^="sec-"]{transform:translateZ(0)}` made it into the real site
 
 ## Step 6 — Work section
 
-- [ ] Entry #1: this portfolio
-- [ ] Entry #2: a second project
+- [x] Entry #1: this portfolio
+- [x] Entry #2: JWKS server
+- [x] Connect the résumé buttons to the actual résumé
 
 ## After launch
 

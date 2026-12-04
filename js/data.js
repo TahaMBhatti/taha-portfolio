@@ -3,6 +3,10 @@ export const TXT = {
   en: {
     big0: 'WORK', big1: 'ABOUT', big2: 'SKILLS', big3: 'CONTACT',
     small0: '作品', small1: '自己紹介', small2: 'スキル', small3: '連絡先',
+    portfolioTitle: 'PERSONAL PORTFOLIO',
+    portfolioDesc: 'A bilingual portfolio built with HTML, CSS, and JavaScript, with an animated language switch between English and Japanese.',
+    jwksTitle: 'JWKS SERVER',
+    jwksDesc: 'Course project built with Flask and SQLite. Signs JSON Web Tokens (JWTs) and publishes public keys for signature verification.',
     tag1: 'CS × JAPANESE. BUILDING TOWARD JAPAN.',
     tag2: 'UNT Computer Science & Japanese · Year abroad at Ritsumeikan',
     resume: 'RÉSUMÉ ↓', hint: '▶ HOVER TO SELECT', toplab: 'BACK TO MENU', menu: 'MENU',
@@ -15,6 +19,10 @@ export const TXT = {
   jp: {
     big0: '作品', big1: '自己紹介', big2: 'スキル', big3: '連絡先',
     small0: 'WORK', small1: 'ABOUT', small2: 'SKILLS', small3: 'CONTACT',
+    portfolioTitle: 'ポートフォリオ',
+    portfolioDesc: 'HTML、CSS、JavaScriptで制作したポートフォリオ。アニメーションで英語と日本語を切り替えられます。',
+    jwksTitle: 'JWKSサーバー',
+    jwksDesc: 'FlaskとSQLiteで制作した授業プロジェクト。JSON Web Token（JWT）に署名し、署名検証用の公開鍵を配信します。',
     tag1: '日本でのキャリアを目指して開発中',
     tag2: 'UNT コンピュータサイエンス・日本語専攻／立命館大学に1年留学',
     resume: '履歴書 ↓', hint: '▶ カーソルを合わせて選択', toplab: 'メニューへ戻る', menu: 'メニュー',

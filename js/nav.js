@@ -1,7 +1,7 @@
 // Scrolling: progress bar, top bar slide-in, active section, and the
 // "7-combo" nav banner (depth bump + floor counter + cut-in) on nav clicks.
 import { TXT, isJ } from './data.js';
-import { state, $, $$, raf2 } from './state.js';
+import { state, $, $$, raf2, reduceMotion } from './state.js';
 
 let rafS = null;
 
@@ -51,6 +51,10 @@ export function jumpTo(i) {
   if (state.navBusy || state.anim) return;
   const target = document.getElementById(i < 0 ? 'sec-top' : 'sec-' + i);
   if (!target) return;
+  if (reduceMotion()) {
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    return;
+  }
   state.navBusy = true;
   timers.forEach(clearTimeout); timers = [];
 

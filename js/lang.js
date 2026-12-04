@@ -2,7 +2,7 @@
 // a ring spreads from the toggle, and each piece of text swaps (with a short
 // blur-in) when the ring reaches it.
 import { TXT, isJ } from './data.js';
-import { state, $, $$, raf2 } from './state.js';
+import { state, $, $$, raf2, reduceMotion } from './state.js';
 import { setMenuLabel, renderWatermark } from './menu.js';
 
 const RIPPLE_MS = 900;  // time for the ring to reach the farthest point
@@ -18,6 +18,8 @@ const vis = (key) => (l) => { el(key).querySelector('.vis').textContent = TXT[l]
 
 // How to write each key's text into the page.
 const SETTERS = {
+  jwksTitle: textJ('jwksTitle'), jwksDesc: vis('jwksDesc'),
+  portfolioTitle: textJ('portfolioTitle'), portfolioDesc: vis('portfolioDesc'),
   tag1: vis('tag1'), tag2: vis('tag2'), ab0: vis('ab0'), ab2: vis('ab2'),
   ab1: (l) => {
     const p = el('ab1').querySelector('.vis');
@@ -103,6 +105,15 @@ export function recordBoxes() { $$('[data-box]').forEach((b) => { if (!b._anim) 
 
 export function switchLang(next, ev) {
   if (state.anim || next === state.lang) return;
+  if (reduceMotion()) {
+    KEYS.forEach((key) => SETTERS[key](next));
+    setSwitches(next);
+    setBarLabels(next);
+    state.lang = next;
+    document.documentElement.lang = next === 'jp' ? 'ja' : 'en';
+    recordBoxes();
+    return;
+  }
   const toggle = ev && ev.currentTarget ? ev.currentTarget : $('.lsw');
   const tr = toggle.getBoundingClientRect();
   const cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2;
