@@ -223,14 +223,56 @@ function kanaRetype() {
 
 export function initIntro() {
   const slate = $('#slate'), name = $('#name'), kana = $('#kana');
-  // "scripted" float: letters spread apart while the name is hovered.
-  name.addEventListener('mouseenter', () => slate.setAttribute('data-spread', '1'));
-  name.addEventListener('mouseleave', () => {
+  const minimumPressMs = 280;
+  let pointer = null, pressedAt = 0, returnTimer;
+  function resetName() {
+    clearTimeout(returnTimer);
+    pointer = null;
     slate.removeAttribute('data-spread');
-    slate.style.setProperty('--mx', '0'); slate.style.setProperty('--my', '0');
+    slate.style.setProperty('--mx', '0');
+    slate.style.setProperty('--my', '0');
+  }
+  function trackPress(event) {
+    if (pointer !== event.pointerId) return;
+    const rect = name.getBoundingClientRect();
+    const offset = (position, start, size) => Math.max(-1, Math.min(1, 2 * (position - start) / size - 1));
+    slate.style.setProperty('--mx', offset(event.clientX, rect.left, rect.width));
+    slate.style.setProperty('--my', offset(event.clientY, rect.top, rect.height));
+  }
+  name.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' || !event.isPrimary || reduceMotion()) return;
+    clearTimeout(returnTimer);
+    pointer = event.pointerId;
+    pressedAt = performance.now();
+    name.setPointerCapture(pointer);
+    slate.setAttribute('data-spread', '1');
+    trackPress(event);
   });
-  kana.addEventListener('mouseenter', kanaRetype);
-  kana.addEventListener('click', kanaRetype);
+  name.addEventListener('pointermove', trackPress);
+  name.addEventListener('pointerup', (event) => {
+    if (pointer !== event.pointerId) return;
+    pointer = null;
+    returnTimer = setTimeout(resetName, Math.max(0, minimumPressMs - (performance.now() - pressedAt)));
+  });
+  for (const type of ['pointercancel', 'lostpointercapture']) {
+    name.addEventListener(type, (event) => { if (event.pointerId === pointer) resetName(); });
+  }
+  window.addEventListener('blur', resetName);
+  name.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse' && !reduceMotion()) {
+      clearTimeout(returnTimer);
+      slate.setAttribute('data-spread', '1');
+    }
+  });
+  name.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse' && pointer === null) resetName();
+  });
+  kana.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse' && !reduceMotion()) kanaRetype();
+  });
+  kana.addEventListener('pointerdown', (event) => {
+    if (event.isPrimary && event.button === 0 && !reduceMotion()) kanaRetype();
+  });
 
   // "none" mode: reduced motion, or already seen this session. The head script
   // in index.html decided this before first paint. Full and short both queue

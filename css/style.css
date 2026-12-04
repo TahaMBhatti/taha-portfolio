@@ -488,6 +488,7 @@ section[id^="sec-"] { transform: translateZ(0); }
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), 0 100%);
   }
   #shard { top: 1px; bottom: 36px; height: auto; left: -1vw; right: 0; transform: rotate(-2deg); filter: drop-shadow(5px 5px 0 rgba(var(--drgb), .6)); }
+  #name, #kana { -webkit-user-select: none; user-select: none; }
   #name { gap: 4px; }
   .nL0 { font-size: clamp(48px, 16vw, 102px); padding-inline: .16em; }
   .nL1 { font-size: clamp(44px, 14vw, 88px); }

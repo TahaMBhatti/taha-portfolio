@@ -5,7 +5,7 @@ import { state, $$ } from './state.js';
 import { setMenuLabel, setHover } from './menu.js?v=single-language';
 import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=single-language';
 import { initScroll, jumpTo } from './nav.js?v=single-language';
-import { initIntro } from './intro.js';
+import { initIntro } from './intro.js?v=name-press';
 
 // Build the hover tiles for the menu labels.
 [0, 1, 2, 3].forEach((i) => setMenuLabel(i, TXT[state.lang]['big' + i]));
