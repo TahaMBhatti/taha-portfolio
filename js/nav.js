@@ -1,6 +1,6 @@
 // Scrolling: progress bar, top bar slide-in, active section, and the
 // "7-combo" nav banner (depth bump + floor counter + cut-in) on nav clicks.
-import { TXT, isJ } from './data.js?v=single-language';
+import { TXT, isJ } from './data.js?v=menu-resume';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
 
 let rafS = null;

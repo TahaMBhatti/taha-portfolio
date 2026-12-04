@@ -257,6 +257,7 @@ a:hover { color: #fff; }
 .resume-open { background: var(--acc); min-width: 0; }
 .hero-foot .resume-open { background: #fff; }
 .ghost-jp, .rs.is-jp { font-family: var(--f-jp); font-weight: 900; font-size: 1.15em; }
+.menu-resume { display: none; }
 .hint { font-size: 16px; letter-spacing: .16em; color: #fff; }
 
 /* ---------- 7. Top bar ---------- */
@@ -533,6 +534,15 @@ section[id^="sec-"] { transform: translateZ(0); }
   .menu .mlab { font-size: clamp(18px, 4.8vw, 24px); }
   .menu .mi:first-child .mlab { font-size: clamp(22px, 5.6vw, 28px); }
   .resume-actions .resume { min-width: 0; padding: 12px 14px; font-size: 18px; }
+  .menu-resume {
+    grid-column: 1 / -1; justify-self: start; display: inline-grid; place-items: center;
+    box-sizing: border-box; min-height: 48px; margin-top: 16px; padding: 8px 28px;
+    background: #fff; color: var(--navy); text-decoration: none; clip-path: var(--btn-clip);
+    font-size: 18px; letter-spacing: .06em;
+  }
+  .menu-resume > * { grid-area: 1 / 1; }
+  .menu-resume:hover { color: var(--navy); }
+  .menu-resume:focus-visible { background: var(--acc); }
 
   .bar-inner { justify-content: space-between; gap: 0 12px; padding: 7px 5vw 13px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 0 100%); }
   .bar-items { order: 1; flex: 0 0 100%; display: grid; grid-template-columns: repeat(5, minmax(max-content, 1fr)); gap: 0; }
