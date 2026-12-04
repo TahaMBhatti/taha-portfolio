@@ -474,7 +474,7 @@ section[id^="sec-"] { transform: translateZ(0); }
 @media (max-width: 760px) {
   .hero > .slant { display: none; }
   .hero { min-height: 0; padding-bottom: 30px; }
-  .hero-inner { min-height: calc(100vh - 94px); min-height: calc(100svh - 94px); padding: 14px 7vw 0; gap: 12px; }
+  .hero-inner { min-height: 0; padding: 14px 7vw 0; gap: 12px; }
   .hero-top { position: relative; z-index: 1; gap: 8px; }
   .hero-top .badge { font-size: 14px; padding: 5px 9px; }
   .hero-top .lsw { background: var(--navy); }
@@ -503,14 +503,22 @@ section[id^="sec-"] { transform: translateZ(0); }
   .hero-foot { display: none; }
   .menu {
     flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 12px; padding-block: 4px;
+    gap: 0 12px; padding-block: 2px;
   }
   .menu .mi {
     width: 100%; min-height: 44px; gap: 8px; padding: 0 4px;
     transform: none;
   }
-  .menu .mi::before, .menu .ar, .menu .mi .selT { display: none; }
+  .menu .mi::before, .menu .ar { display: none; }
+  .menu .mi .selT { display: inline-flex; align-items: baseline; }
   .menu .mi .selN { display: inline; }
+  .menu .mlab:has(.tile2) .selN {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .menu .tile2 { padding: .04em .06em; margin-inline: .025em; background: white; color: var(--navy); box-shadow: none; }
+  .menu .tile2:nth-child(4n+2) { background: transparent; color: white; }
+  .menu .tile2:nth-child(4n+3) { background: var(--acc); }
+  .menu .tile2:nth-child(4n) { background: var(--navy); color: white; outline: 1px solid white; }
   .menu .mi:hover, .menu .mi:focus-visible { color: var(--acc); }
   .menu .mi:focus-visible { outline: 2px solid currentColor; }
   .menu .mi-num { font-size: 14px; padding: 0; background: transparent; border: 0; }
@@ -534,4 +542,14 @@ section[id^="sec-"] { transform: translateZ(0); }
   .cutin { gap: 12px; }
   .cut-name { font-size: clamp(38px, 12vw, 90px); }
   .intro-sub { padding-inline: 16px; text-align: center; }
+}
+
+/* Travel one grid cell per cycle so the pattern loops seamlessly. */
+@media (prefers-reduced-motion: no-preference) {
+  .dots { animation: heroDots 14s linear infinite; }
+  @keyframes heroDots { to { background-position: 14px 14px; } }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  #slate::before { animation: mobileHeroDots 12s linear infinite; }
+  @keyframes mobileHeroDots { to { background-position: 12px 12px; } }
 }
