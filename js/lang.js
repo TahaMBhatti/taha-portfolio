@@ -28,7 +28,7 @@ const SETTERS = {
     p.querySelector('.p-c').textContent = TXT[l].ab1c;
   },
   resume: textJ('resume'), resume2: textJ('resume2'),
-  resumeOpen: textJ('resumeOpen'), resumeOpen2: textJ('resumeOpen2'),
+  resumeOpen: textJ('resumeOpen'), resumeOpen2: textJ('resumeOpen2'), resumeNav: textJ('resumeNav'),
   hint: text('hint'), toplab: text('toplab'),
   bgw: (l) => renderWatermark(l)
 };
@@ -54,7 +54,7 @@ function setSwitches(lang) {
 }
 
 function setBarLabels(lang) {
-  $$('.nb').forEach((b, i) => {
+  $('.nb[data-go]').forEach((b, i) => {
     const lab = TXT[lang]['big' + i];
     const l = b.querySelector('.nbl');
     l.textContent = lab;

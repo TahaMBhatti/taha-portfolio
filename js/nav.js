@@ -25,7 +25,7 @@ function onScroll() {
 }
 
 function updateBarActive() {
-  $$('.nb').forEach((b, i) => {
+  $('.nb[data-go]').forEach((b, i) => {
     const act = state.barOn && state.activeSec === i;
     b.classList.toggle('act', act);
     if (act) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');

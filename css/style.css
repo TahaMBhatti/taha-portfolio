@@ -285,6 +285,7 @@ a:hover { color: #fff; }
   transition: background .15s, color .15s, transform .25s cubic-bezier(.22,1,.36,1);
 }
 .nb:hover, .nb:focus-visible { background: #fff; color: var(--navy); outline: none; transform: skewX(-10deg) translateY(-2px); }
+.nb-resume { box-sizing: border-box; text-decoration: none; }
 .nb.act { background: var(--acc); color: var(--navy); }
 .nbn { font-size: 14px; opacity: .7; }
 .nbl { font-family: 'Anton', sans-serif; font-weight: 400; }
@@ -498,7 +499,7 @@ section[id^="sec-"] { transform: translateZ(0); }
   .resume-actions .resume { min-width: 0; padding: 12px 14px; font-size: 18px; }
 
   .bar-inner { justify-content: space-between; gap: 0 12px; padding: 7px 5vw 13px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 0 100%); }
-  .bar-items { order: 1; flex: 0 0 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .bar-items { order: 1; flex: 0 0 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
   .nb { justify-content: center; font-size: clamp(14px, 3.8vw, 17px); padding-inline: 0; }
   .nbn { display: none; }
 
