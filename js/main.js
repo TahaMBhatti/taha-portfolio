@@ -1,14 +1,14 @@
 // Entry point: wires up every module once the page has loaded.
 // (type="module" scripts run after the HTML is parsed, so the DOM is ready.)
-import { TXT } from './data.js?v=navi-label';
+import { TXT } from './data.js?v=collapse-menu';
 import { state, $$ } from './state.js';
-import { setMenuLabel, setHover } from './menu.js?v=navi-label';
-import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=collapse-nav';
-import { initScroll, initNavPanel, jumpTo } from './nav.js?v=collapse-nav';
+import { setMenuLabel, setHover } from './menu.js?v=collapse-menu';
+import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=collapse-menu';
+import { initScroll, initNavPanel, jumpTo } from './nav.js?v=collapse-menu';
 import { initIntro } from './intro.js?v=name-press';
 
 // Build the hover tiles for the menu labels.
-[0, 1, 2, 3].forEach((i) => setMenuLabel(i, TXT[state.lang]['big' + i]));
+[0, 1, 2, 3].forEach((i) => ['big', 'pm'].forEach((key) => setMenuLabel(i, TXT[state.lang]['big' + i], key)));
 
 // Main menu: hover/focus shows the watermark, click jumps to the section.
 $$('.menu .mi').forEach((b) => {

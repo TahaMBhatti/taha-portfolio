@@ -10,6 +10,7 @@ Switching machines: `git pull` before starting, `git add -A && git commit && git
 GitHub username stays TahaMBhatti (decided 2026-12-03, no rename). Pages URL will be https://tahambhatti.github.io/taha-portfolio/ (or tahambhatti.github.io if the repo is renamed to tahambhatti.github.io).
 
 ## Log (newest first)
+- 2026-12-04: Phones (max 760px) use a one-row top bar with a MENU panel (sections, résumé, GitHub, LinkedIn, email copy). The old two-row bar is still there with `?nav=bar`.
 - 2026-12-04: Added the JWKS server as the second bilingual Work entry and linked both résumé buttons to the PDF.
 - 2026-12-04: Added compact phone styles and immediate navigation and language switching for reduced motion. Browser checks are pending. Confirmed GitHub Pages serves the section slant fix.
 - 2026-12-04: Added the bilingual portfolio entry with a GitHub source link and removed placeholder project cards.

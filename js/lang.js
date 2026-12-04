@@ -1,9 +1,9 @@
 // Language switch (EN <-> 日本語) with the "ripple" effect:
 // a ring spreads from the toggle, and each piece of text swaps (with a short
 // blur-in) when the ring reaches it.
-import { TXT, isJ } from './data.js?v=navi-label';
+import { TXT, isJ } from './data.js?v=collapse-menu';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
-import { setMenuLabel, renderWatermark } from './menu.js?v=navi-label';
+import { setMenuLabel, renderWatermark } from './menu.js?v=collapse-menu';
 
 const RIPPLE_MS = 900;  // time for the ring to reach the farthest point
 const FADE_MS = 380;    // lxIn blur-in length
@@ -35,13 +35,16 @@ const SETTERS = {
   // Collapsible phone bar: same words as elsewhere, in its own elements.
   resumeBar: (l) => { const n = el('resumeBar'); n.textContent = TXT[l].resumeNav; n.classList.toggle('is-jp', isJ(TXT[l].resumeNav) && l === 'jp'); },
   menuBtn: (l) => { const n = el('menuBtn'); n.textContent = TXT[l].menu; n.classList.toggle('is-jp', isJ(TXT[l].menu)); },
+  resumePanel: (l) => { const n = el('resumePanel'); n.textContent = TXT[l].resumeMenu; n.classList.toggle('is-jp', l === 'jp'); },
+  copyBtn: (l) => { const n = el('copyBtn'); n.textContent = TXT[l].copy; n.classList.toggle('is-jp', l === 'jp'); },
+  copiedBtn: (l) => { const n = el('copiedBtn'); n.textContent = TXT[l].copied; n.classList.toggle('is-jp', l === 'jp'); },
   hint: text('hint'), toplab: text('toplab'),
   bgw: (l) => renderWatermark(l)
 };
 for (let i = 0; i < 4; i++) {
   SETTERS['big' + i] = (l) => setMenuLabel(i, TXT[l]['big' + i]);
   SETTERS['sbig' + i] = textJ('sbig' + i);
-  SETTERS['pm' + i] = (l) => { const n = el('pm' + i), t = TXT[l]['big' + i]; n.textContent = t; n.classList.toggle('is-jp', isJ(t)); };
+  SETTERS['pm' + i] = (l) => setMenuLabel(i, TXT[l]['big' + i], 'pm');
 }
 for (const key of [
   'badge', 'educationChip', 'exchangeChip', 'jlptChip', 'teamChip', 'resultChip',

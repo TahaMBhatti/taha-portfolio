@@ -1,6 +1,6 @@
 // Scrolling: progress bar, top bar slide-in, active section, and the
 // "7-combo" nav banner (depth bump + floor counter + cut-in) on nav clicks.
-import { TXT, isJ } from './data.js?v=navi-label';
+import { TXT, isJ } from './data.js?v=collapse-menu';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
 
 let rafS = null;
@@ -40,7 +40,7 @@ function updateBarActive() {
   $$('.cb-tile').forEach(mark);
 }
 
-// Collapsible phone bar (?nav=collapse). `hidden` keeps closed tiles unfocusable.
+// Collapsible phone bar. `hidden` keeps closed tiles unfocusable.
 const panelOpen = () => !$('#navPanel').hidden;
 function setNavPanel(open) {
   $('#navPanel').hidden = !open;
@@ -51,9 +51,11 @@ function setNavPanel(open) {
 export function initNavPanel() {
   const toggle = $('#navToggle'), panel = $('#navPanel');
   toggle.addEventListener('click', () => setNavPanel(!panelOpen()));
-  // Any click outside the panel closes it (the shade catches taps on the page).
+  // Clicks outside the panel close it (the shade catches taps on the page). The
+  // EN/JP switch is the exception, so the panel's text can be seen changing.
   document.addEventListener('click', (ev) => {
-    if (panelOpen() && !panel.contains(ev.target) && !toggle.contains(ev.target)) setNavPanel(false);
+    const keep = panel.contains(ev.target) || toggle.contains(ev.target) || ev.target.closest('#topbar .lsw');
+    if (panelOpen() && !keep) setNavPanel(false);
   });
   document.addEventListener('keydown', (ev) => {
     if (ev.key !== 'Escape' || !panelOpen()) return;
@@ -66,7 +68,29 @@ export function initNavPanel() {
     toggle.focus({ preventScroll: true });
     jumpTo(+b.dataset.pm);
   }));
+  initCopy();
   matchMedia('(max-width: 760px)').addEventListener('change', (m) => { if (!m.matches) setNavPanel(false); });
+}
+
+// Copy the email address. navigator.clipboard only exists on https/localhost, so
+// fall back to selecting the address and using the older copy command. If both
+// fail, the address stays selected for a manual copy.
+function initCopy() {
+  const btn = $('#cbCopy'), addr = $('#cbAddr');
+  let timer = null;
+  const done = () => {
+    btn.classList.add('copied');
+    clearTimeout(timer);
+    timer = setTimeout(() => btn.classList.remove('copied'), 2000);
+  };
+  const fallback = () => {
+    getSelection().selectAllChildren(addr);
+    if (document.execCommand('copy')) { getSelection().removeAllRanges(); done(); }
+  };
+  btn.addEventListener('click', () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(addr.textContent).then(done, fallback);
+    else fallback();
+  });
 }
 
 export function initScroll() {

@@ -1,13 +1,14 @@
 // Main menu: hover tiles on each label, and the big watermark in the accent slant.
-import { TXT, isJ } from './data.js?v=navi-label';
+import { TXT, isJ } from './data.js?v=collapse-menu';
 import { state, $ } from './state.js';
 
 const TILE_CLS = ['tw', 'tn', 'tw', 'ta', 'tn'];
 
 // Set a menu label's text and rebuild its hover tiles (each letter on a
 // white / navy / accent block with a fixed, slightly random tilt).
-export function setMenuLabel(i, text) {
-  const lab = $(`[data-k="big${i}"]`);
+// `key` is "big" (first-screen menu) or "pm" (phone bar panel).
+export function setMenuLabel(i, text, key = 'big') {
+  const lab = $(`[data-k="${key}${i}"]`);
   lab.querySelector('.selN').textContent = text;
   const tiles = lab.querySelector('.selT');
   tiles.textContent = '';
