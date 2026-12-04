@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=phone-bar">
+<link rel="stylesheet" href="css/style.css?v=collapse-nav">
 <!-- Runs before first paint and picks the intro mode, so the navy cover shows from the
      first frame when an intro will play (no flash of the page). "js" = JS is on.
      1. Full intro (typing たは → タハ, then the reveal): first visit ever, or ?intro=1.
@@ -21,6 +21,8 @@
 (function () {
   var d = document.documentElement, mode = 'full';
   d.classList.add('js');
+  // Phone top bar trial: ?nav=collapse = one row + MENU panel; default and ?nav=bar = two rows.
+  if (/[?&]nav=collapse(&|$)/.test(location.search)) d.classList.add('nav-collapse');
   try {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) mode = 'none';
     else if (!/[?&]intro=1(&|$)/.test(location.search)) {
@@ -32,7 +34,7 @@
   if (mode === 'short') d.classList.add('short-intro');
 })();
 </script>
-<script type="module" src="js/main.js?v=phone-bar"></script>
+<script type="module" src="js/main.js?v=collapse-nav"></script>
 </head>
 <body>
 <div id="page" class="sm msel-tiles">
@@ -143,11 +145,21 @@
         <button type="button" class="nb" data-go="3"><span class="nbn">04</span><span class="nbl" data-lbl="1">CONTACT</span></button>
         <a class="nb nb-resume" href="assets/Taha-Bhatti-Resume.pdf" target="_blank" rel="noopener"><span class="nbl" data-k="resumeNav">RÉSUMÉ</span></a>
       </div>
+      <!-- cb-* = collapsible phone bar (?nav=collapse); hidden otherwise. -->
+      <a class="cb cb-btn cb-resume" href="assets/Taha-Bhatti-Resume.pdf" target="_blank" rel="noopener"><span class="ghost" aria-hidden="true">RÉSUMÉ</span><span class="ghost cb-jp" aria-hidden="true">履歴書</span><span data-k="resumeBar">RÉSUMÉ</span></a>
       <button type="button" class="lsw" role="switch" aria-checked="false" aria-label="Japanese">
         <span class="lsw-knob" aria-hidden="true"></span>
         <span class="lsw-opt lsw-en">EN</span>
         <span class="lsw-opt lsw-jp">JP</span>
       </button>
+      <button type="button" class="cb cb-btn cb-menu" id="navToggle" aria-expanded="false" aria-controls="navPanel"><span class="ghost" aria-hidden="true">MENU</span><span class="ghost cb-jp" aria-hidden="true">メニュー</span><span data-k="menuBtn">MENU</span></button>
+    </div>
+    <div class="cb cb-shade" id="navShade" aria-hidden="true" hidden></div>
+    <div class="cb cb-panel" id="navPanel" hidden>
+      <button type="button" class="cb-tile" data-pm="0"><span class="cb-num">01</span><span class="cb-lab" data-k="pm0">WORK</span></button>
+      <button type="button" class="cb-tile" data-pm="1"><span class="cb-num">02</span><span class="cb-lab" data-k="pm1">ABOUT</span></button>
+      <button type="button" class="cb-tile" data-pm="2"><span class="cb-num">03</span><span class="cb-lab" data-k="pm2">SKILLS</span></button>
+      <button type="button" class="cb-tile" data-pm="3"><span class="cb-num">04</span><span class="cb-lab" data-k="pm3">CONTACT</span></button>
     </div>
   </div>
 

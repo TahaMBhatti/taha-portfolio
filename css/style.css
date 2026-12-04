@@ -291,6 +291,9 @@ a:hover { color: #fff; }
 .nbl.is-jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; }
 @media (max-width: 760px) { .nb { font-size: 17px; padding: 4px 9px; } }
 
+/* Collapsible phone bar (?nav=collapse): styles are in section 15. */
+.cb { display: none; }
+
 /* ---------- 8. Sections ---------- */
 .sec { position: relative; margin-top: -70px; padding: 150px 6vw 150px; }
 /* Fix #1: each section gets its own layer, otherwise Chromium drops the
@@ -577,4 +580,83 @@ section[id^="sec-"] { transform: translateZ(0); }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
   #slate::before { animation: mobileHeroDots 9s linear infinite; }
   @keyframes mobileHeroDots { to { background-position: 12px 12px; } }
+}
+
+/* ---------- 15. Collapsible phone top bar (?nav=collapse) ---------- */
+@media (max-width: 760px) {
+  .nav-collapse .bar-items { display: none; }
+  /* translateZ: same paint-bug guard as the sections (fix #1). */
+  .nav-collapse .bar-inner {
+    position: relative; z-index: 2; flex-wrap: nowrap; gap: 8px; padding: 6px 4vw 12px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 0 100%); transform: translateZ(0);
+  }
+  .nav-collapse .bar-home { flex: none; margin-right: auto; font-size: 24px; }
+  .nav-collapse .bar-inner .lsw { flex: none; box-sizing: border-box; }
+  .nav-collapse .bar-inner .lsw-opt { width: 44px; white-space: nowrap; }
+  .nav-collapse .bar-inner .lsw-en { font-size: 15px; }
+  .nav-collapse .bar-inner .lsw-jp { font-size: 13px; }
+
+  /* Both labels sit hidden in one grid cell, so the button never resizes (fix #3). */
+  .nav-collapse .cb-btn {
+    display: inline-grid; flex: none; place-items: center; box-sizing: border-box;
+    min-width: 52px; min-height: 44px; padding: 0 8px; border: 0; cursor: pointer;
+    font-family: var(--f-en); font-size: 16px; letter-spacing: .04em; white-space: nowrap;
+    text-decoration: none; clip-path: var(--btn-clip);
+  }
+  .cb-btn > * { grid-area: 1 / 1; }
+  .cb-btn .cb-jp, .cb-btn .is-jp { font-family: var(--f-jp); font-weight: 900; font-size: 13px; letter-spacing: 0; }
+  .cb-resume, .cb-resume:hover { background: #fff; color: var(--navy); }
+  .cb-menu { background: var(--acc); color: var(--navy); }
+  .cb-menu[aria-expanded="true"] { background: #fff; }
+  /* Inset outline: clip-path would cut off an outside one. */
+  .cb-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: -5px; }
+
+  .nav-collapse .cb-shade {
+    display: block; position: absolute; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh;
+    background: rgba(var(--drgb), .7); cursor: pointer; touch-action: none;
+  }
+  .nav-collapse .cb-panel {
+    display: flex; flex-direction: column; gap: 12px; position: absolute; z-index: 1;
+    top: calc(100% - 8px); left: 0; right: 0; box-sizing: border-box;
+    max-height: calc(100vh - 62px); max-height: calc(100dvh - 62px); overflow-y: auto; overscroll-behavior: contain;
+    padding: 24px 8vw 36px; background: var(--grad);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), 0 100%);
+  }
+  .cb-tile {
+    display: flex; flex: none; align-items: center; gap: 16px; width: 100%; height: 60px; padding: 0 18px;
+    background: #fff; color: var(--navy); border: 0; cursor: pointer; text-align: left;
+    box-shadow: 6px 6px 0 rgba(var(--brgb), .8); transform: skewX(-10deg) rotate(-2deg);
+  }
+  .cb-tile.act { background: var(--acc); box-shadow: 6px 6px 0 #fff; }
+  .cb-tile:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+  .cb-num { font-family: var(--f-en); font-size: 15px; line-height: 1; color: #fff; background: var(--navy); padding: 5px 7px 3px; }
+  .cb-lab { font-family: var(--f-en); font-size: 32px; line-height: 44px; letter-spacing: .04em; white-space: nowrap; }
+  .cb-lab.is-jp { font-family: var(--f-jp); font-weight: 900; font-size: 27px; }
+
+  /* The slimmer bar needs less room above Work when jumping to it. */
+  .nav-collapse #sec-0 { scroll-margin-top: 32px; }
+}
+/* Smaller phones: tighten the row so MENU stays on screen down to 320px. */
+@media (max-width: 410px) {
+  .nav-collapse .bar-inner { gap: 5px; padding-inline: 3vw; }
+  .nav-collapse .bar-home { font-size: 20px; gap: 2px; }
+  .nav-collapse .bar-home .bh0, .nav-collapse .bar-home .bh2 { padding-inline: 4px; }
+  .nav-collapse .bar-home .bh3 { padding-inline: 3px; }
+  .nav-collapse .bar-home svg { margin-left: 2px; width: 11px; }
+  .nav-collapse .bar-inner .lsw-opt { width: 38px; }
+  .nav-collapse .bar-inner .lsw-en { font-size: 14px; }
+  .nav-collapse .bar-inner .lsw-jp { font-size: 11.5px; }
+  .nav-collapse .cb-btn { min-width: 48px; padding: 0 5px; font-size: 14px; }
+  .nav-collapse .cb-btn .cb-jp, .nav-collapse .cb-btn .is-jp { font-size: 12px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .cb-panel { animation: cbDrop .22s cubic-bezier(.22,1,.36,1) both; }
+  .cb-tile { animation: cbTile .32s cubic-bezier(.22,1,.36,1) both; }
+  .cb-tile:nth-child(2) { animation-delay: .04s; }
+  .cb-tile:nth-child(3) { animation-delay: .08s; }
+  .cb-tile:nth-child(4) { animation-delay: .12s; }
+  .cb-shade { animation: cbFade .22s ease-out both; }
+  @keyframes cbDrop { from { translate: 0 -16px; opacity: 0; } }
+  @keyframes cbTile { from { translate: -40px 0; opacity: 0; } }
+  @keyframes cbFade { from { opacity: 0; } }
 }

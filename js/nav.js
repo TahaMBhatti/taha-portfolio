@@ -22,16 +22,51 @@ function onScroll() {
     const p = Math.min(1, Math.max(0, -h.top / dist));
     $('#topbar').style.transform = 'translateY(' + (-130 * (1 - p)).toFixed(2) + '%)';
     const on = p >= 0.999;
-    if (on !== state.barOn) { state.barOn = on; updateBarActive(); }
+    if (on !== state.barOn) {
+      state.barOn = on;
+      updateBarActive();
+      if (!on) setNavPanel(false); // the bar is sliding away, so take the panel with it
+    }
   });
 }
 
 function updateBarActive() {
-  $$('.nb[data-go]').forEach((b, i) => {
+  const mark = (b, i) => {
     const act = state.barOn && state.activeSec === i;
     b.classList.toggle('act', act);
     if (act) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  };
+  $$('.nb[data-go]').forEach(mark);
+  $$('.cb-tile').forEach(mark);
+}
+
+// Collapsible phone bar (?nav=collapse). `hidden` keeps closed tiles unfocusable.
+const panelOpen = () => !$('#navPanel').hidden;
+function setNavPanel(open) {
+  $('#navPanel').hidden = !open;
+  $('#navShade').hidden = !open;
+  $('#navToggle').setAttribute('aria-expanded', String(open));
+}
+
+export function initNavPanel() {
+  const toggle = $('#navToggle'), panel = $('#navPanel');
+  toggle.addEventListener('click', () => setNavPanel(!panelOpen()));
+  // Any click outside the panel closes it (the shade catches taps on the page).
+  document.addEventListener('click', (ev) => {
+    if (panelOpen() && !panel.contains(ev.target) && !toggle.contains(ev.target)) setNavPanel(false);
   });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape' || !panelOpen()) return;
+    setNavPanel(false);
+    toggle.focus({ preventScroll: true });
+  });
+  $$('.cb-tile').forEach((b) => b.addEventListener('click', () => {
+    if (state.navBusy || state.anim) return; // jumpTo would ignore it, so stay open
+    setNavPanel(false);
+    toggle.focus({ preventScroll: true });
+    jumpTo(+b.dataset.pm);
+  }));
+  matchMedia('(max-width: 760px)').addEventListener('change', (m) => { if (!m.matches) setNavPanel(false); });
 }
 
 export function initScroll() {

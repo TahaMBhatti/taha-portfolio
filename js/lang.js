@@ -32,12 +32,16 @@ const SETTERS = {
   // By language, not isJ(): the ↗ arrow would count as Japanese.
   resumeMenu: (l) => { const n = el('resumeMenu'); n.textContent = TXT[l].resumeMenu; n.classList.toggle('is-jp', l === 'jp'); },
   naviLab: textJ('naviLab'),
+  // Collapsible phone bar: same words as elsewhere, in its own elements.
+  resumeBar: (l) => { const n = el('resumeBar'); n.textContent = TXT[l].resumeNav; n.classList.toggle('is-jp', isJ(TXT[l].resumeNav) && l === 'jp'); },
+  menuBtn: (l) => { const n = el('menuBtn'); n.textContent = TXT[l].menu; n.classList.toggle('is-jp', isJ(TXT[l].menu)); },
   hint: text('hint'), toplab: text('toplab'),
   bgw: (l) => renderWatermark(l)
 };
 for (let i = 0; i < 4; i++) {
   SETTERS['big' + i] = (l) => setMenuLabel(i, TXT[l]['big' + i]);
   SETTERS['sbig' + i] = textJ('sbig' + i);
+  SETTERS['pm' + i] = (l) => { const n = el('pm' + i), t = TXT[l]['big' + i]; n.textContent = t; n.classList.toggle('is-jp', isJ(t)); };
 }
 for (const key of [
   'badge', 'educationChip', 'exchangeChip', 'jlptChip', 'teamChip', 'resultChip',

@@ -3,8 +3,8 @@
 import { TXT } from './data.js?v=navi-label';
 import { state, $$ } from './state.js';
 import { setMenuLabel, setHover } from './menu.js?v=navi-label';
-import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=navi-label';
-import { initScroll, jumpTo } from './nav.js?v=phone-bar';
+import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=collapse-nav';
+import { initScroll, initNavPanel, jumpTo } from './nav.js?v=collapse-nav';
 import { initIntro } from './intro.js?v=name-press';
 
 // Build the hover tiles for the menu labels.
@@ -28,4 +28,5 @@ $$('.lsw').forEach((b) => b.addEventListener('click', (ev) => switchLang(state.l
 animBoxes();
 addEventListener('resize', recordBoxes);
 initScroll();
+initNavPanel();
 initIntro();
