@@ -293,6 +293,9 @@ a:hover { color: #fff; }
 .resume-open { background: var(--acc); min-width: 0; }
 .hero-foot .resume-open { background: #fff; }
 .ghost-jp, .rs.is-jp { font-family: var(--f-jp); font-weight: 900; font-size: 1.15em; }
+/* The visible "RÉSUMÉ ↓" uses the Japanese font (the arrow), so size its EN copy
+   the same way; otherwise the button changes width with the language. */
+.resume2 .ghost:not(.ghost-jp) { font-family: var(--f-jp); font-weight: 900; font-size: 1.15em; }
 .menu-resume, .menu-label { display: none; }
 /* The hint sits across the diagonal, so it carries its own navy label (like the
    PORTFOLIO badge) and stays readable on both sides. The label's edge is a
@@ -456,6 +459,10 @@ section[id^="sec-"] { transform: translateZ(0); }
 /* Fixed line height: both languages are as tall. メ has more space on its left
    than B, so the Japanese label is nudged to keep the same gap after the arrow. */
 .back-top span { line-height: 31px; }
+/* Hidden EN + JP copies share one cell, so the button is as wide as the longer one. */
+.back-top .back-lab { display: inline-grid; justify-items: center; }
+.back-lab > span { grid-area: 1 / 1; }
+.back-lab > [aria-hidden] { visibility: hidden; }
 .back-top .jp-gap { margin-left: -2px; }
 
 /* ---------- 9. Blinking caret ---------- */
@@ -620,9 +627,6 @@ section[id^="sec-"] { transform: translateZ(0); }
   .menu .mlab { font-size: clamp(18px, 4.8vw, 24px); }
   .menu .mi:first-child .mlab { font-size: clamp(22px, 5.6vw, 28px); }
   .resume-actions .resume { min-width: 0; padding: 12px 14px; font-size: 18px; }
-  /* The visible "RÉSUMÉ ↓" uses the Japanese font (the arrow), so size its EN copy
-     the same way; otherwise the button is wider in EN and the row wraps differently. */
-  .resume2 .ghost:not(.ghost-jp) { font-family: var(--f-jp); font-weight: 900; font-size: 1.15em; }
   /* Smaller, so both Contact buttons share a row at 360px. */
   .resume-actions .resume2 { font-size: 16px; }
   .menu-resume {
