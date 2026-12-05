@@ -4,7 +4,7 @@ import { TXT } from './data.js?v=collapse-menu';
 import { state, $$ } from './state.js';
 import { setMenuLabel, setHover } from './menu.js?v=collapse-menu';
 import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=bar-boxes';
-import { initScroll, initNavPanel, jumpTo } from './nav.js?v=collapse-menu';
+import { initScroll, initNavPanel, jumpTo } from './nav.js?v=menu-retract';
 import { initIntro } from './intro.js?v=name-press';
 
 // Build the hover tiles for the menu labels.

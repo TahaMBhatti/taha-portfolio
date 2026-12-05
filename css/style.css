@@ -572,12 +572,6 @@ section[id^="sec-"] { transform: translateZ(0); }
   .hero-top .lsw-opt { width: 50px; }
 }
 
-/* Phones: the top bar only has 20% of a screen to travel with the scroll, so a quick
-   swipe would snap it away. Ease it so it retracts the same way it comes out. */
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  .bar { transition: transform .3s ease-in-out; }
-}
-
 /* Travel one grid cell per cycle so the pattern loops seamlessly. */
 @media (prefers-reduced-motion: no-preference) {
   .dots { animation: heroDots 10s linear infinite; }
@@ -697,4 +691,17 @@ section[id^="sec-"] { transform: translateZ(0); }
   @keyframes cbDrop { from { translate: 0 -16px; opacity: 0; } }
   @keyframes cbTile { from { translate: -40px 0; opacity: 0; } }
   @keyframes cbFade { from { opacity: 0; } }
+
+  /* Closing plays the opening backwards: mirrored easing, last row leaves first,
+     then the panel and shade. Total .44s, same as opening. */
+  .cb-panel.closing { animation: cbLift .22s cubic-bezier(.64,0,.78,0) .22s both; }
+  .closing .cb-tile { animation: cbTileOut .32s cubic-bezier(.64,0,.78,0) both; }
+  .closing .cb-tile:nth-child(1) { animation-delay: .12s; }
+  .closing .cb-tile:nth-child(2) { animation-delay: .08s; }
+  .closing .cb-tile:nth-child(3) { animation-delay: .04s; }
+  .closing .cb-tile:nth-child(4) { animation-delay: 0s; }
+  .cb-shade.closing { animation: cbFadeOut .22s ease-in .22s both; pointer-events: none; }
+  @keyframes cbLift { to { translate: 0 -16px; opacity: 0; } }
+  @keyframes cbTileOut { to { translate: -40px 0; opacity: 0; } }
+  @keyframes cbFadeOut { to { opacity: 0; } }
 }

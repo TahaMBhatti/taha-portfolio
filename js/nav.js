@@ -40,11 +40,21 @@ function updateBarActive() {
   $$('.cb-tile').forEach(mark);
 }
 
-// Collapsible phone bar. `hidden` keeps closed tiles unfocusable.
-const panelOpen = () => !$('#navPanel').hidden;
-function setNavPanel(open) {
-  $('#navPanel').hidden = !open;
-  $('#navShade').hidden = !open;
+// Collapsible phone bar. `hidden` keeps closed tiles unfocusable; while the
+// closing animation runs, `inert` does that job.
+const CLOSE_MS = 440; // matches the .closing animations in style.css
+let closeTimer = null;
+const panelOpen = () => !$('#navPanel').hidden && !$('#navPanel').classList.contains('closing');
+function setNavPanel(open, instant = false) {
+  const panel = $('#navPanel'), parts = [panel, $('#navShade')];
+  clearTimeout(closeTimer);
+  const animate = !open && !instant && !panel.hidden && !reduceMotion();
+  parts.forEach((n) => {
+    n.classList.toggle('closing', animate);
+    if (!animate) n.hidden = !open;
+  });
+  panel.inert = animate;
+  if (animate) closeTimer = setTimeout(() => setNavPanel(false, true), CLOSE_MS);
   $('#navToggle').setAttribute('aria-expanded', String(open));
 }
 
@@ -69,7 +79,7 @@ export function initNavPanel() {
     jumpTo(+b.dataset.pm);
   }));
   initCopy();
-  matchMedia('(max-width: 760px)').addEventListener('change', (m) => { if (!m.matches) setNavPanel(false); });
+  matchMedia('(max-width: 760px)').addEventListener('change', (m) => { if (!m.matches) setNavPanel(false, true); });
 }
 
 // Copy the email address. navigator.clipboard only exists on https/localhost, so
