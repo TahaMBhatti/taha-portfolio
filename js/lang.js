@@ -16,6 +16,26 @@ const text = (key) => (l) => { el(key).textContent = TXT[l][key]; };
 const textJ = (key) => (l) => { const n = el(key); n.textContent = TXT[l][key]; n.classList.toggle('is-jp', isJ(TXT[l][key])); };
 const vis = (key) => (l) => { el(key).querySelector('.vis').textContent = TXT[l][key]; };
 
+// Chips are sized for both languages (fix #3), so rows wrap the same way in
+// EN and JP and the page doesn't jump when the section heights unfreeze.
+const CHIPS = ['educationChip', 'exchangeChip', 'jlptChip', 'teamChip', 'resultChip', 'englishSkill', 'japaneseSkill'];
+const setChip = (key) => (l) => {
+  const n = el(key).querySelector('.vis');
+  n.textContent = TXT[l][key];
+  n.classList.toggle('is-jp', isJ(TXT[l][key]));
+};
+for (const key of CHIPS) {
+  const span = (l, cls) => {
+    const s = document.createElement('span');
+    s.textContent = TXT[l][key];
+    s.className = cls + (isJ(TXT[l][key]) ? ' is-jp' : '');
+    if (cls === 'ghost') s.setAttribute('aria-hidden', 'true');
+    return s;
+  };
+  el(key).classList.add('stack');
+  el(key).replaceChildren(span(state.lang, 'vis'), span('en', 'ghost'), span('jp', 'ghost'));
+}
+
 // How to write each key's text into the page.
 const SETTERS = {
   jwksTitle: textJ('jwksTitle'), jwksDesc: vis('jwksDesc'),
@@ -45,11 +65,11 @@ for (let i = 0; i < 4; i++) {
   SETTERS['pm' + i] = (l) => setMenuLabel(i, TXT[l]['big' + i], 'pm');
 }
 for (const key of [
-  'badge', 'educationChip', 'exchangeChip', 'jlptChip', 'teamChip', 'resultChip',
-  'languagesHeading', 'englishSkill', 'japaneseSkill', 'techHeading', 'emailLabel', 'sectionLabel'
+  'badge', 'languagesHeading', 'techHeading', 'emailLabel', 'sectionLabel'
 ]) {
   SETTERS[key] = textJ(key);
 }
+for (const key of CHIPS) SETTERS[key] = setChip(key);
 const KEYS = Object.keys(SETTERS);
 
 // Which elements get the blur-in class for a key.
