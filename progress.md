@@ -32,7 +32,7 @@ Only fix bugs a real visitor would hit: broken, unreadable, stuck, or layout jum
 - [x] Entry #2: JWKS server
 - [x] Connect the résumé buttons to the actual résumé
 
-## After launch
+## (Current) After launch
 
 - [ ] Hover descriptions on the main menu
 - [ ] Sound toggle (off by default)
