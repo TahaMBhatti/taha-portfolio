@@ -10,6 +10,7 @@ Switching machines: `git pull` before starting, `git add -A && git commit && git
 GitHub username stays TahaMBhatti (decided 2026-12-03, no rename). Pages URL will be https://tahambhatti.github.io/taha-portfolio/ (or tahambhatti.github.io if the repo is renamed to tahambhatti.github.io).
 
 ## Log (newest first)
+- 2026-12-04: Phone fixes: card titles and the contact links stay on one line at 320px (smaller type below 360px), contact links are at least 48px tall up to 760px, and card titles hold hidden EN + JP copies (plus a fixed line height on contact labels) so switching language no longer moves sections at 320, 390 and 430px. Known: at 360px the Contact résumé buttons still wrap differently per language (about 64px).
 - 2026-12-04: Phones (max 760px) use a one-row top bar with a MENU panel (sections, GitHub, LinkedIn, email copy; résumé stays in the row). The old two-row bar is still there with `?nav=bar`.
 - 2026-12-04: Added the JWKS server as the second bilingual Work entry and linked both résumé buttons to the PDF.
 - 2026-12-04: Added compact phone styles and immediate navigation and language switching for reduced motion. Browser checks are pending. Confirmed GitHub Pages serves the section slant fix.
