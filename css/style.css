@@ -537,6 +537,11 @@ section[id^="sec-"] { transform: translateZ(0); }
   .menu .mlab { font-size: clamp(18px, 4.8vw, 24px); }
   .menu .mi:first-child .mlab { font-size: clamp(22px, 5.6vw, 28px); }
   .resume-actions .resume { min-width: 0; padding: 12px 14px; font-size: 18px; }
+  /* The visible "RÉSUMÉ ↓" uses the Japanese font (the arrow), so size its EN copy
+     the same way; otherwise the button is wider in EN and the row wraps differently. */
+  .resume2 .ghost:not(.ghost-jp) { font-family: var(--f-jp); font-weight: 900; }
+  /* Smaller, so both Contact buttons share a row at 360px. */
+  .resume-actions .resume2 { font-size: 16px; }
   .menu-resume {
     grid-column: 1 / -1; justify-self: start; display: inline-grid; place-items: center;
     box-sizing: border-box; min-height: 48px; margin-top: 16px; padding: 8px 28px;
