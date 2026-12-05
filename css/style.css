@@ -227,7 +227,8 @@ a:hover { color: #fff; }
 .mi-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
 .mlab {
   position: relative; display: block; white-space: nowrap;
-  font-size: clamp(52px, 6.6vw, 100px); line-height: 1.1em; height: 1.1em;
+  --mlab: clamp(52px, 6.6vw, 100px);
+  font-size: var(--mlab); line-height: 1.1em; height: 1.1em;
   font-family: var(--f-en); font-weight: 400;
 }
 .mlab.is-jp { font-family: var(--f-jp); font-weight: 900; }
@@ -261,7 +262,7 @@ a:hover { color: #fff; }
   .mi { gap: 1.25vw; padding: 0 2.36vw 0 1.25vw; }
   .mi .ar { width: 2.083vw; height: 2.083vw; }
   .mi-num { font-size: max(12px, 1.39vw); padding: .2em .4em .1em; }
-  .mlab { font-size: calc(6.6vw - (1440px - 100vw) * .006); }
+  .mlab { --mlab: calc(6.6vw - (1440px - 100vw) * .006); }
   /* Tighter Japanese hover tiles, so 自己紹介 stays on screen. */
   .menu .mlab.is-jp .tile2 { padding-inline: .02em; margin-inline: .01em; }
 }
@@ -284,7 +285,46 @@ a:hover { color: #fff; }
 .hero-foot .resume-open { background: #fff; }
 .ghost-jp, .rs.is-jp { font-family: var(--f-jp); font-weight: 900; font-size: 1.15em; }
 .menu-resume, .menu-label { display: none; }
-.hint { font-size: 16px; letter-spacing: .16em; color: #fff; }
+/* The hint sits across the diagonal, so it carries its own navy label (like the
+   PORTFOLIO badge) and stays readable on both sides. The label's edge is a
+   box-shadow, which takes no layout space, so nothing around it moves. */
+.hint {
+  font-size: 16px; letter-spacing: .16em; color: #fff;
+  background: var(--navy); box-shadow: 0 0 0 6px var(--navy); transform: rotate(-3deg);
+}
+
+/* Short desktop windows: keep the résumé buttons on the first screen. Spacing
+   and sizes follow the window height (vh). min() keeps the normal width-based
+   size as the upper limit, so wide-but-narrow windows aren't affected. */
+@media (min-width: 760.02px) and (max-height: 767.98px) {
+  /* clamp(smallest, grows with height, normal value at 768px tall) */
+  .hero-inner { padding-block: clamp(14px, 14px + (100vh - 600px) * .155, 40px) clamp(10px, 10px + (100vh - 600px) * .18, 40px); gap: clamp(8px, 8px + (100vh - 600px) * .12, 28px); }
+  #slate { gap: min(22px, 1.53vw, 2vh); margin-bottom: clamp(0px, (100vh - 600px) * .55, 12vh); }
+  #shard { top: -4.5vh; bottom: -3vh; height: auto; }
+  .nL0 { font-size: min(clamp(84px, 11vw, 164px), 21.5vh); }
+  .nL1 { font-size: min(clamp(70px, 9vw, 136px), 18vh); }
+  .nL2 { font-size: min(clamp(92px, 12vw, 180px), 23.5vh); }
+  .nL3 { font-size: min(clamp(60px, 8vw, 116px), 15vh); }
+  .kana { font-size: min(96px, 6.5vw, 11.5vh); }
+  .tagbox { padding-block: min(12px, .84vw, 1.4vh); }
+  .tag1 { font-size: min(30px, 2.2vw, 4.2vh); }
+  .menu { gap: min(14px, max(8px, .97vw), 1.6vh); }
+  .menu .mlab { font-size: min(var(--mlab), 12.5vh); }
+  .hero-foot { row-gap: 8px; }
+  .hero-foot .resume { padding-block: 10px; }
+}
+
+/* Large screens (1920x1080 and similar): the PORTFOLIO badge sits bigger and
+   closer to the name card, and the menu is bigger and further right.
+   `translate` only moves the drawing, so the rest of the layout stays put. */
+@media (min-width: 1600px) and (min-height: 900px) {
+  .hero-top .badge { font-size: 24px; padding: 8px 20px; translate: 0 max(0px, 50vh - 460px); }
+  .menu { translate: calc(10vw - 96px) 0; }
+  .menu .mlab { font-size: min(6vw, 116px); }
+  .menu .mi-num { font-size: 23px; }
+  /* Tighter Japanese hover tiles, so 自己紹介 stays on screen. */
+  .menu .mlab.is-jp .tile2 { padding-inline: .02em; margin-inline: .01em; }
+}
 
 /* ---------- 7. Top bar ---------- */
 .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 25; transform: translateY(-130%); will-change: transform; }
