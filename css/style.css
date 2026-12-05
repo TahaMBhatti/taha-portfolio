@@ -198,25 +198,34 @@ a:hover { color: #fff; }
 .menu .mi:nth-child(4) { margin-left: 0; }
 @media (max-width: 760px) { .menu .mi { margin-left: 0 !important; } }
 
+/* The button is the hit area and never moves on hover; only .mi-face inside it
+   does. If the hit area moved, the pointer would fall off it between two
+   options and the selection would flicker. The fixed transform-origin keeps it
+   still when the hover tiles make the label wider. */
 .mi {
-  display: flex; align-items: center; gap: 18px; width: max-content; max-width: 100%;
-  padding: 0 34px 0 18px; color: #fff; background: transparent; border: 0;
+  display: block; width: max-content; max-width: 100%;
+  padding: 0; color: #fff; background: transparent; border: 0;
   font-family: inherit; cursor: pointer; text-decoration: none;
-  transform: skewX(-10deg) rotate(-4deg);
-  position: relative; isolation: isolate;
-  transition: transform .32s cubic-bezier(.22,1,.36,1), background .2s, color .2s, box-shadow .3s;
+  transform: skewX(-10deg) rotate(-4deg); transform-origin: min(14vw, 200px) 50%;
+  transition: color .2s;
 }
-.mi:hover, .mi:focus-visible { color: var(--navy); transform: skewX(-10deg) rotate(-6deg) scale(1.06); outline: none; }
-.mi::before {
+.mi:hover, .mi:focus-visible { color: var(--navy); outline: none; }
+.mi-face {
+  display: flex; align-items: center; gap: 18px; padding: 0 34px 0 18px;
+  position: relative; isolation: isolate; pointer-events: none;
+  transition: transform .32s cubic-bezier(.22,1,.36,1);
+}
+.mi:hover .mi-face, .mi:focus-visible .mi-face { transform: rotate(-2deg) scale(1.06); }
+.mi-face::before {
   content: ''; position: absolute; inset: -10px -26px -8px -18px; z-index: -1;
   opacity: 0; transform: scale(.7, .4);
   transition: opacity .12s, transform .22s cubic-bezier(.3,1.6,.5,1);
   background: #fff;
   clip-path: polygon(0 14%,8% 0,31% 7%,46% 0,70% 5%,100% 0,96% 38%,100% 62%,95% 100%,66% 92%,48% 100%,22% 94%,4% 100%,2% 70%,0 44%);
 }
-.mi:nth-child(2n)::before { clip-path: polygon(4% 0,27% 9%,52% 0,79% 8%,100% 3%,97% 30%,100% 71%,92% 100%,61% 94%,37% 100%,11% 92%,0 100%,3% 52%,0 22%); }
-.mi:nth-child(3n)::before { clip-path: polygon(0 6%,19% 0,42% 10%,58% 1%,84% 9%,100% 0,98% 55%,100% 100%,78% 94%,57% 100%,34% 91%,9% 100%,0 78%,4% 40%); }
-.menu .mi:hover::before, .menu .mi:focus-visible::before {
+.mi:nth-child(2n) .mi-face::before { clip-path: polygon(4% 0,27% 9%,52% 0,79% 8%,100% 3%,97% 30%,100% 71%,92% 100%,61% 94%,37% 100%,11% 92%,0 100%,3% 52%,0 22%); }
+.mi:nth-child(3n) .mi-face::before { clip-path: polygon(0 6%,19% 0,42% 10%,58% 1%,84% 9%,100% 0,98% 55%,100% 100%,78% 94%,57% 100%,34% 91%,9% 100%,0 78%,4% 40%); }
+.menu .mi:hover .mi-face::before, .menu .mi:focus-visible .mi-face::before {
   opacity: 1; transform: none;
   background: var(--acc); clip-path: polygon(5% 14%, 100% 0, 95% 86%, 0 100%);
 }
@@ -259,7 +268,7 @@ a:hover { color: #fff; }
   .menu .mi:nth-child(1) { margin-left: 11.667vw; }
   .menu .mi:nth-child(2) { margin-left: 7.778vw; }
   .menu .mi:nth-child(3) { margin-left: 3.889vw; }
-  .mi { gap: 1.25vw; padding: 0 2.36vw 0 1.25vw; }
+  .mi-face { gap: 1.25vw; padding: 0 2.36vw 0 1.25vw; }
   .mi .ar { width: 2.083vw; height: 2.083vw; }
   .mi-num { font-size: max(12px, 1.39vw); padding: .2em .4em .1em; }
   .mlab { --mlab: calc(6.6vw - (1440px - 100vw) * .006); }
@@ -541,7 +550,7 @@ section[id^="sec-"] { transform: translateZ(0); }
 @media (prefers-reduced-motion: reduce) {
   .shim { display: none; }
   .blob, .caret, .bgA, .bgB { animation: none; }
-  .lsw-knob, .lsw-opt, .fl, .mi, .mi::before, .mi::after, .mi .ar,
+  .lsw-knob, .lsw-opt, .fl, .mi, .mi-face, .mi-face::before, .mi .ar,
   .rb, .nb, .pc, .bar-home svg { transition: none; }
   .wm { transform: rotate(-12deg); }
   .js .intro { display: none; }
@@ -592,10 +601,10 @@ section[id^="sec-"] { transform: translateZ(0); }
     gap: 0 12px; padding-block: 2px;
   }
   .menu .mi {
-    width: 100%; min-height: 44px; gap: 8px; padding: 0 4px;
-    transform: none;
+    width: 100%; min-height: 44px; transform: none;
   }
-  .menu .mi::before, .menu .ar { display: none; }
+  .menu .mi .mi-face { min-height: 44px; gap: 8px; padding: 0 4px; transform: none; }
+  .menu .mi-face::before, .menu .ar { display: none; }
   .menu .mi .selT { display: inline-flex; align-items: baseline; }
   .menu .mi .selN { display: inline; }
   .menu .mlab:has(.tile2) .selN {
