@@ -572,6 +572,12 @@ section[id^="sec-"] { transform: translateZ(0); }
   .hero-top .lsw-opt { width: 50px; }
 }
 
+/* Phones: the top bar only has 20% of a screen to travel with the scroll, so a quick
+   swipe would snap it away. Ease it so it retracts the same way it comes out. */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .bar { transition: transform .3s ease-in-out; }
+}
+
 /* Travel one grid cell per cycle so the pattern loops seamlessly. */
 @media (prefers-reduced-motion: no-preference) {
   .dots { animation: heroDots 10s linear infinite; }
