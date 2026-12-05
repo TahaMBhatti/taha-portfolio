@@ -36,6 +36,7 @@ Only fix bugs a real visitor would hit: broken, unreadable, stuck, or layout jum
 
 - [ ] Hover descriptions on the main menu
 - [ ] Sound toggle (off by default)
+- [ ] Ways to avoid false floor (intuitively make user want to scroll)
 
 ## Ideas (not planned yet)
 
