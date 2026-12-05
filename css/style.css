@@ -460,21 +460,22 @@ section[id^="sec-"] { transform: translateZ(0); }
   background: linear-gradient(160deg, var(--deep1) 0%, var(--navy) 50%, var(--deep2) 100%);
   flex-direction: column; align-items: center; justify-content: center; gap: 20px;
   --r1: 0px; --r2: 0px; --r3: 0px; --r4: 0px; --r5: 0px; --r6: 0px;
-  /* Six circular holes; JS grows --r1..--r6 to reveal the page. */
+  /* Six circular holes; JS grows --r1..--r6 to reveal the page. The 1px soft
+     edge is min(r, 1px), so a closed hole shows no dot of the page. */
   -webkit-mask-image:
-    radial-gradient(circle at 14% 22%, transparent var(--r1), #000 calc(var(--r1) + 1px)),
-    radial-gradient(circle at 86% 16%, transparent var(--r2), #000 calc(var(--r2) + 1px)),
-    radial-gradient(circle at 52% 88%, transparent var(--r3), #000 calc(var(--r3) + 1px)),
-    radial-gradient(circle at 93% 80%, transparent var(--r4), #000 calc(var(--r4) + 1px)),
-    radial-gradient(circle at 7% 86%, transparent var(--r5), #000 calc(var(--r5) + 1px)),
-    radial-gradient(circle at 48% 42%, transparent var(--r6), #000 calc(var(--r6) + 1px));
+    radial-gradient(circle at 14% 22%, transparent var(--r1), #000 calc(var(--r1) + min(var(--r1), 1px))),
+    radial-gradient(circle at 86% 16%, transparent var(--r2), #000 calc(var(--r2) + min(var(--r2), 1px))),
+    radial-gradient(circle at 52% 88%, transparent var(--r3), #000 calc(var(--r3) + min(var(--r3), 1px))),
+    radial-gradient(circle at 93% 80%, transparent var(--r4), #000 calc(var(--r4) + min(var(--r4), 1px))),
+    radial-gradient(circle at 7% 86%, transparent var(--r5), #000 calc(var(--r5) + min(var(--r5), 1px))),
+    radial-gradient(circle at 48% 42%, transparent var(--r6), #000 calc(var(--r6) + min(var(--r6), 1px)));
   mask-image:
-    radial-gradient(circle at 14% 22%, transparent var(--r1), #000 calc(var(--r1) + 1px)),
-    radial-gradient(circle at 86% 16%, transparent var(--r2), #000 calc(var(--r2) + 1px)),
-    radial-gradient(circle at 52% 88%, transparent var(--r3), #000 calc(var(--r3) + 1px)),
-    radial-gradient(circle at 93% 80%, transparent var(--r4), #000 calc(var(--r4) + 1px)),
-    radial-gradient(circle at 7% 86%, transparent var(--r5), #000 calc(var(--r5) + 1px)),
-    radial-gradient(circle at 48% 42%, transparent var(--r6), #000 calc(var(--r6) + 1px));
+    radial-gradient(circle at 14% 22%, transparent var(--r1), #000 calc(var(--r1) + min(var(--r1), 1px))),
+    radial-gradient(circle at 86% 16%, transparent var(--r2), #000 calc(var(--r2) + min(var(--r2), 1px))),
+    radial-gradient(circle at 52% 88%, transparent var(--r3), #000 calc(var(--r3) + min(var(--r3), 1px))),
+    radial-gradient(circle at 93% 80%, transparent var(--r4), #000 calc(var(--r4) + min(var(--r4), 1px))),
+    radial-gradient(circle at 7% 86%, transparent var(--r5), #000 calc(var(--r5) + min(var(--r5), 1px))),
+    radial-gradient(circle at 48% 42%, transparent var(--r6), #000 calc(var(--r6) + min(var(--r6), 1px)));
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
