@@ -251,14 +251,17 @@ a:hover { color: #fff; }
   .tagbox { padding: min(12px, .84vw) min(24px, 1.67vw); }
   .tag1 { font-size: min(30px, 2.2vw); }
   .tag2 { font-size: min(15px, max(13px, 1.12vw)); }
-  .menu { gap: max(8px, .97vw); }
+  /* (1440px - 100vw) is how far below 1440 the window is. The menu moves right
+     by a little of that, so it stays centred beside the card instead of
+     crowding it, and the labels shrink slightly to make the room. */
+  .menu { gap: max(8px, .97vw); translate: calc((1440px - 100vw) * .05) 0; }
   .menu .mi:nth-child(1) { margin-left: 11.667vw; }
   .menu .mi:nth-child(2) { margin-left: 7.778vw; }
   .menu .mi:nth-child(3) { margin-left: 3.889vw; }
   .mi { gap: 1.25vw; padding: 0 2.36vw 0 1.25vw; }
   .mi .ar { width: 2.083vw; height: 2.083vw; }
   .mi-num { font-size: max(12px, 1.39vw); padding: .2em .4em .1em; }
-  .mlab { font-size: 6.6vw; }
+  .mlab { font-size: calc(6.6vw - (1440px - 100vw) * .006); }
   /* Tighter Japanese hover tiles, so 自己紹介 stays on screen. */
   .menu .mlab.is-jp .tile2 { padding-inline: .02em; margin-inline: .01em; }
 }

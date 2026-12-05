@@ -6,7 +6,7 @@ import { setMenuLabel, setHover } from './menu.js?v=collapse-menu';
 import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=svg-arrow';
 import { initScroll, initNavPanel, jumpTo } from './nav.js?v=menu-retract';
 import { initIntro } from './intro.js?v=name-press';
-import { initLayoutFade } from './layout-fade.js?v=hero-resize-2';
+import { initLayoutFade } from './layout-fade.js?v=hero-resize-3';
 
 // Build the hover tiles for the menu labels.
 [0, 1, 2, 3].forEach((i) => ['big', 'pm'].forEach((key) => setMenuLabel(i, TXT[state.lang]['big' + i], key)));
