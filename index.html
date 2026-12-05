@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=intro-dot-2">
+<link rel="stylesheet" href="css/style.css?v=menu-hitbox">
 <!-- Runs before first paint and picks the intro mode, so the navy cover shows from the
      first frame when an intro will play (no flash of the page). "js" = JS is on.
      1. Full intro (typing たは → タハ, then the reveal): first visit ever, or ?intro=1.
@@ -89,33 +89,33 @@
 
         <nav class="menu" aria-label="Main menu">
           <!-- Menu items are identical in shape; JS fills the hover tiles (.selT). -->
-          <button type="button" class="mi" data-i="0">
+          <button type="button" class="mi" data-i="0"><span class="mi-face">
             <svg class="ar" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"></path></svg>
             <span class="mi-num">01</span>
             <span class="mi-text">
               <span class="mlab" data-lbl="1" data-k="big0"><span class="selN">WORK</span><span class="selT" aria-hidden="true"></span></span>
-            </span>
+            </span></span>
           </button>
-          <button type="button" class="mi" data-i="1">
+          <button type="button" class="mi" data-i="1"><span class="mi-face">
             <svg class="ar" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"></path></svg>
             <span class="mi-num">02</span>
             <span class="mi-text">
               <span class="mlab" data-lbl="1" data-k="big1"><span class="selN">ABOUT</span><span class="selT" aria-hidden="true"></span></span>
-            </span>
+            </span></span>
           </button>
-          <button type="button" class="mi" data-i="2">
+          <button type="button" class="mi" data-i="2"><span class="mi-face">
             <svg class="ar" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"></path></svg>
             <span class="mi-num">03</span>
             <span class="mi-text">
               <span class="mlab" data-lbl="1" data-k="big2"><span class="selN">SKILLS</span><span class="selT" aria-hidden="true"></span></span>
-            </span>
+            </span></span>
           </button>
-          <button type="button" class="mi" data-i="3">
+          <button type="button" class="mi" data-i="3"><span class="mi-face">
             <svg class="ar" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"></path></svg>
             <span class="mi-num">04</span>
             <span class="mi-text">
               <span class="mlab" data-lbl="1" data-k="big3"><span class="selN">CONTACT</span><span class="selT" aria-hidden="true"></span></span>
-            </span>
+            </span></span>
           </button>
           <!-- Phones only; wider screens use the résumé buttons in .hero-foot. -->
           <a class="rb menu-resume" href="assets/Taha-Bhatti-Resume.pdf" target="_blank" rel="noopener"><span class="ghost" aria-hidden="true">RÉSUMÉ ↗</span><span class="ghost ghost-jp" aria-hidden="true">履歴書 ↗</span><span class="rs" data-k="resumeMenu">RÉSUMÉ ↗</span></a>
