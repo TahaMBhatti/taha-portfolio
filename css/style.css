@@ -376,7 +376,12 @@ section[id^="sec-"] { transform: translateZ(0); }
 .back-top {
   font-family: 'Anton', sans-serif; font-size: 20px; letter-spacing: .1em; padding: 12px 26px; min-height: 44px;
   background: transparent; color: #fff; border: 2px solid #fff; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
 }
+/* Fixed line height: both languages are as tall. メ has more space on its left
+   than B, so the Japanese label is nudged to keep the same gap after the arrow. */
+.back-top span { line-height: 31px; }
+.back-top .jp-gap { margin-left: -2px; }
 
 /* ---------- 9. Blinking caret ---------- */
 .caret { display: inline-block; width: .08em; height: .8em; margin-left: .06em; background: currentColor; vertical-align: -.05em; animation: blink .55s steps(1) infinite; }

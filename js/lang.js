@@ -56,7 +56,9 @@ const SETTERS = {
   resumeBar: (l) => { const n = el('resumeBar'); n.textContent = TXT[l].resumeNav; n.classList.toggle('is-jp', isJ(TXT[l].resumeNav) && l === 'jp'); },
   copyBtn: (l) => { const n = el('copyBtn'); n.textContent = TXT[l].copy; n.classList.toggle('is-jp', l === 'jp'); },
   copiedBtn: (l) => { const n = el('copiedBtn'); n.textContent = TXT[l].copied; n.classList.toggle('is-jp', l === 'jp'); },
-  hint: text('hint'), toplab: text('toplab'),
+  hint: text('hint'),
+  // jp-gap only adjusts the space after the arrow; the font stays the same.
+  toplab: (l) => { text('toplab')(l); el('toplab').classList.toggle('jp-gap', l === 'jp'); },
   bgw: (l) => renderWatermark(l)
 };
 for (let i = 0; i < 4; i++) {

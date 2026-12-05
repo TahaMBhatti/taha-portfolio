@@ -10,6 +10,7 @@ Switching machines: `git pull` before starting, `git add -A && git commit && git
 GitHub username stays TahaMBhatti (decided 2026-12-03, no rename). Pages URL will be https://tahambhatti.github.io/taha-portfolio/ (or tahambhatti.github.io if the repo is renamed to tahambhatti.github.io).
 
 ## Log (newest first)
+- 2026-12-04: The BACK TO MENU ▲ is now an SVG, so it does not depend on a fallback font, with the same gap to the first character in EN and JP (lang.js adds .jp-gap).
 - 2026-12-04: Closed the open Contact button gap: the hidden EN copy now matches the visible RÉSUMÉ ↓ size, and below 360px the buttons have less side padding. Checked at 320, 342, 348, 354 and 360px.
 - 2026-12-04: Fixed the 360px Contact shift: smaller download button text on phones, so both buttons share a row in EN and JP. Checked at 360px only. Open: the button is still wider in EN (136px) than JP (123px), so about 341-355px may still wrap differently (estimated, not tested).
 - 2026-12-04: Phone fixes: card titles and the contact links stay on one line at 320px (smaller type below 360px), contact links are at least 48px tall up to 760px, and card titles hold hidden EN + JP copies (plus a fixed line height on contact labels) so switching language no longer moves sections at 320, 390 and 430px. Known: at 360px the Contact résumé buttons still wrap differently per language (about 64px).
