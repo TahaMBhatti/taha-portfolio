@@ -539,7 +539,7 @@ section[id^="sec-"] { transform: translateZ(0); }
   .resume-actions .resume { min-width: 0; padding: 12px 14px; font-size: 18px; }
   /* The visible "RÉSUMÉ ↓" uses the Japanese font (the arrow), so size its EN copy
      the same way; otherwise the button is wider in EN and the row wraps differently. */
-  .resume2 .ghost:not(.ghost-jp) { font-family: var(--f-jp); font-weight: 900; }
+  .resume2 .ghost:not(.ghost-jp) { font-family: var(--f-jp); font-weight: 900; font-size: 1.15em; }
   /* Smaller, so both Contact buttons share a row at 360px. */
   .resume-actions .resume2 { font-size: 16px; }
   .menu-resume {
@@ -584,6 +584,11 @@ section[id^="sec-"] { transform: translateZ(0); }
 @media (max-width: 359px) {
   .card-title { font-size: 8.5vw; }
   .contact .cl { font-size: 6.4vw; letter-spacing: .02em; }
+}
+
+/* Less side padding so both Contact buttons still share a row at 342-354px. */
+@media (max-width: 359px) {
+  .contact-btns .resume-actions .resume { padding-inline: 8px; }
 }
 
 /* Travel one grid cell per cycle so the pattern loops seamlessly. */
