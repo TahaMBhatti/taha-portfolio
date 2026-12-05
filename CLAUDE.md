@@ -66,6 +66,13 @@ The p5r theme toggle (`switchTheme`) is out unless Taha asks for it.
 - Follow fixes 1–4 below so the transition doesn't cause layout jumps or paint bugs.
 - Before calling it done, switch EN → JP → EN while viewing each section and check that every changing piece of text transitions the same way.
 
+## Rule: sections stay in place when switching languages
+
+**Switching between EN and 日本語 must never move any section.** Section tops, heights, slanted edges and the scroll position stay where they are, both during the switch and after it finishes, in either direction. No jumping, hopping, resizing or page growing/shrinking.
+
+- Anything bilingual that differs in length or wraps must reserve room for the longer language (fix 3 below). Keep fixes 2 and 4 in place too.
+- Before calling it done, scroll to each section and section edge, switch EN → JP → EN, and check that nothing shifts.
+
 ## Hard-won fixes: carry these over or the bugs come back
 
 1. **Slant disappears after a language switch** (Chromium paint bug): `lxIn` animates `filter: blur(8px)→none` on text inside a section with `clip-path`. Fix: `section[id^="sec-"]{transform:translateZ(0)}`. Fallback: drop `filter:blur` from lxIn/lxOut. Side effect: each section is its own layer, so `position:fixed` children inside a section would be positioned against the section.
