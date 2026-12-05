@@ -43,3 +43,5 @@ Only fix bugs a real visitor would hit: broken, unreadable, stuck, or layout jum
 - Water shader
 - Smaller IME suggestion box
 - Section titles arriving as tiles
+- At 1440×900 in Japanese, the 自己紹介 hover tiles run about 13px off screen
+- Between about 802 and 846px wide, the hover hint may wrap in one language only (estimated, not tested)
