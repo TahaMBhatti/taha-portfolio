@@ -22,7 +22,7 @@ Only fix bugs a real visitor would hit: broken, unreadable, stuck, or layout jum
 
 - [x] Phone layout verified in browser at 320, 390 and 430px, including bilingual sticky navigation
 - [x] Skippable intro (click/tap/key): full on first visit, short on a new session, none within a session (`?intro=1` replays the full one)
-- [ ] Respect prefers-reduced-motion (implemented, logic checks passed, browser verification pending)
+- [x] Respect prefers-reduced-motion
 - [x] Checked browser layout at 1366, 1440 and 1920px, including 1366 × 600
 - [x] Confirm `section[id^="sec-"]{transform:translateZ(0)}` made it into the real site
 
