@@ -1,9 +1,9 @@
 // Language switch (EN <-> 日本語) with the "ripple" effect:
 // a ring spreads from the toggle, and each piece of text swaps (with a short
 // blur-in) when the ring reaches it.
-import { TXT, isJ } from './data.js?v=polish';
+import { TXT, isJ } from './data.js?v=pro';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
-import { setMenuLabel, renderWatermark, renderDesc } from './menu.js?v=polish';
+import { setMenuLabel, renderWatermark, renderDesc } from './menu.js?v=pro';
 
 const RIPPLE_MS = 900;  // time for the ring to reach the farthest point
 const FADE_MS = 380;    // lxIn blur-in length

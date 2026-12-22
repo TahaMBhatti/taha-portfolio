@@ -20,10 +20,10 @@ export const TXT = {
     resume: 'RÉSUMÉ ↓', resumeOpen: 'OPEN RESUME', resumeNav: 'RÉSUMÉ', resumeMenu: 'RÉSUMÉ ↗', naviLab: 'NAVI MENU', copy: 'COPY', copied: 'COPIED ✓', hint: '▶ HOVER TO SELECT', toplab: 'BACK TO MENU', menu: 'MENU',
     abJapanHead: "GOAL: JAPAN",
     abSchoolHead: "EDUCATION",
-    abRlHead: "ROCKET LEAGUE",
+    abRlHead: "PRO ESPORTS",
     abJapan: ["Become a software engineer in Japan, <strong>working in English and Japanese</strong>", "Japanese: about JLPT N3, studying for N2"],
     abSchool: ["University of North Texas: Computer Science and Japanese (expected 2028)", "Ritsumeikan University, Osaka: one academic year abroad"],
-    abRl: ["Pro player. Rocket League is an esport: soccer with rocket cars", "<a href=\"https://liquipedia.net/rocketleague/Rocket_League_Championship_Series/2026/Paris_Major/Asia-Pacific/Open_4\" target=\"_blank\" rel=\"noopener noreferrer\">Top 2 in Asia</a> (RLCS Open 4)", "<a href=\"https://liquipedia.net/rocketleague/Daybreak_Frontline\" target=\"_blank\" rel=\"noopener noreferrer\">Top 4 in Asia</a> (RLCS Open 1), <strong>all communication in Japanese</strong>. Then signed by <a href=\"https://liquipedia.net/rocketleague/Overlooked\" target=\"_blank\" rel=\"noopener noreferrer\">Overlooked Entertainment</a>", "Pakistan national team, <a href=\"https://liquipedia.net/rocketleague/Esports_Nations_Cup/2026\" target=\"_blank\" rel=\"noopener noreferrer\">2027 Esports Nations Cup</a>"]
+    abRl: ["Professional Rocket League player (the game is soccer with rocket cars)", "<a href=\"https://liquipedia.net/rocketleague/Rocket_League_Championship_Series/2026/Paris_Major/Asia-Pacific/Open_4\" target=\"_blank\" rel=\"noopener noreferrer\">Top 2 in Asia</a> (RLCS Open 4)", "<a href=\"https://liquipedia.net/rocketleague/Daybreak_Frontline\" target=\"_blank\" rel=\"noopener noreferrer\">Top 4 in Asia</a> (RLCS Open 1), <strong>all communication in Japanese</strong>. Then signed by <a href=\"https://liquipedia.net/rocketleague/Overlooked\" target=\"_blank\" rel=\"noopener noreferrer\">Overlooked Entertainment</a>", "Pakistan national team, <a href=\"https://liquipedia.net/rocketleague/Esports_Nations_Cup/2026\" target=\"_blank\" rel=\"noopener noreferrer\">2027 Esports Nations Cup</a>"]
   },
   jp: {
     badge: "ポートフォリオ // 2026",
@@ -45,10 +45,10 @@ export const TXT = {
     resume: '履歴書 ↓', resumeOpen: '履歴書を開く', resumeNav: '履歴書', resumeMenu: '履歴書 ↗', naviLab: 'ナビメニュー', copy: 'コピー', copied: 'コピー済 ✓', hint: '▶ カーソルを合わせて選択', toplab: 'メニューへ戻る', menu: 'メニュー',
     abJapanHead: "目標は日本",
     abSchoolHead: "学歴",
-    abRlHead: "ロケットリーグ",
+    abRlHead: "プロeスポーツ",
     abJapan: ["日本で<strong>日本語と英語を使う</strong>ソフトウェアエンジニアになる", "日本語：N3程度、N2に向けて勉強中"],
     abSchool: ["ノーステキサス大学：コンピュータサイエンス・日本語専攻（2028年卒業予定）", "立命館大学（大阪）：1年間留学"],
-    abRl: ["プロ選手。ロケットリーグは車でサッカーをするeスポーツ", "RLCS Open 4で<a href=\"https://liquipedia.net/rocketleague/Rocket_League_Championship_Series/2026/Paris_Major/Asia-Pacific/Open_4\" target=\"_blank\" rel=\"noopener noreferrer\">アジアトップ2</a>", "RLCS Open 1で<a href=\"https://liquipedia.net/rocketleague/Daybreak_Frontline\" target=\"_blank\" rel=\"noopener noreferrer\">アジアトップ4</a>。<strong>会話はすべて日本語</strong>。後に<a href=\"https://liquipedia.net/rocketleague/Overlooked\" target=\"_blank\" rel=\"noopener noreferrer\">Overlooked Entertainment</a>と契約", "<a href=\"https://liquipedia.net/rocketleague/Esports_Nations_Cup/2026\" target=\"_blank\" rel=\"noopener noreferrer\">2027年Esports Nations Cup</a>のパキスタン代表"]
+    abRl: ["ロケットリーグ（車でサッカーをするゲーム）のプロ選手", "RLCS Open 4で<a href=\"https://liquipedia.net/rocketleague/Rocket_League_Championship_Series/2026/Paris_Major/Asia-Pacific/Open_4\" target=\"_blank\" rel=\"noopener noreferrer\">アジアトップ2</a>", "RLCS Open 1で<a href=\"https://liquipedia.net/rocketleague/Daybreak_Frontline\" target=\"_blank\" rel=\"noopener noreferrer\">アジアトップ4</a>。<strong>会話はすべて日本語</strong>。後に<a href=\"https://liquipedia.net/rocketleague/Overlooked\" target=\"_blank\" rel=\"noopener noreferrer\">Overlooked Entertainment</a>と契約", "<a href=\"https://liquipedia.net/rocketleague/Esports_Nations_Cup/2026\" target=\"_blank\" rel=\"noopener noreferrer\">2027年Esports Nations Cup</a>のパキスタン代表"]
   }
 };
 
