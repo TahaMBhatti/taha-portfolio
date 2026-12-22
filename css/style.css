@@ -103,7 +103,7 @@ a:hover { color: #fff; }
 .hero-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
 .badge { background: var(--navy); color: #fff; padding: 6px 16px; font-size: 18px; letter-spacing: .12em; transform: rotate(-3deg); display: inline-block; }
 /* Sized for both languages, so the sound and language buttons never move. */
-.badge.stack { display: inline-grid; justify-items: center; white-space: nowrap; }
+.badge.stack { display: inline-grid; justify-items: center; white-space: nowrap; line-height: 1.5; }
 @media (min-width: 761px) { .badge.stack .ghost { display: none; } }
 .top-ctrls { display: flex; align-items: center; gap: 16px; }
 
