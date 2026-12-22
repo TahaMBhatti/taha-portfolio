@@ -2,7 +2,7 @@
 
 Where the site is and what happens next. Past decisions and bug fixes are in [DECISIONS.md](DECISIONS.md).
 
-**Live site:** https://tahambhatti.github.io/taha-portfolio/
+**Live site:** https://tahabhatti.dev/
 **Now working on:** Step 5 — real-visitor pass
 
 How to update: tick a box by changing `[ ]` to `[x]`. When a step is done, add one dated line to DECISIONS.md.
@@ -34,9 +34,9 @@ Only fix bugs a real visitor would hit: broken, unreadable, stuck, or layout jum
 
 ## (Current) After launch
 
-- [ ] Hover descriptions on the main menu
-- [ ] Sound toggle (off by default)
-- [ ] Ways to avoid false floor (intuitively make user want to scroll)
+- [x] Hover descriptions on the main menu
+- [x] Sound toggle (off by default)
+- [x] Ways to avoid false floor (intuitively make user want to scroll)
 
 ## Ideas (not planned yet)
 

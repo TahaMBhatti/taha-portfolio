@@ -208,12 +208,12 @@ a:hover { color: #fff; }
   font-family: inherit; cursor: pointer; text-decoration: none;
   transform: skewX(-10deg) rotate(-4deg); transform-origin: min(14vw, 200px) 50%;
 }
-.mi:hover, .mi:focus-visible { color: var(--navy); outline: none; }
+.mi.sel, .mi:focus-visible { color: var(--navy); outline: none; }
 .mi-face {
   display: flex; align-items: center; gap: 18px; padding: 0 34px 0 18px;
   position: relative; isolation: isolate; pointer-events: none;
 }
-.mi:hover .mi-face, .mi:focus-visible .mi-face { transform: rotate(-2deg) scale(1.06); }
+.mi.sel .mi-face, .mi:focus-visible .mi-face { transform: rotate(-2deg) scale(1.06); }
 .mi-face::before {
   content: ''; position: absolute; inset: -10px -26px -8px -18px; z-index: -1;
   opacity: 0; transform: scale(.7, .4);
@@ -222,19 +222,19 @@ a:hover { color: #fff; }
 }
 .mi:nth-child(2n) .mi-face::before { clip-path: polygon(4% 0,27% 9%,52% 0,79% 8%,100% 3%,97% 30%,100% 71%,92% 100%,61% 94%,37% 100%,11% 92%,0 100%,3% 52%,0 22%); }
 .mi:nth-child(3n) .mi-face::before { clip-path: polygon(0 6%,19% 0,42% 10%,58% 1%,84% 9%,100% 0,98% 55%,100% 100%,78% 94%,57% 100%,34% 91%,9% 100%,0 78%,4% 40%); }
-.menu .mi:hover .mi-face::before, .menu .mi:focus-visible .mi-face::before {
+.menu .mi.sel .mi-face::before, .menu .mi:focus-visible .mi-face::before {
   opacity: 1; transform: none;
   background: var(--acc); clip-path: polygon(5% 14%, 100% 0, 95% 86%, 0 100%);
 }
 .mi .ar { opacity: 0; transform: translateX(-16px); }
-.mi:hover .ar, .mi:focus-visible .ar { opacity: 1; transform: none; }
+.mi.sel .ar, .mi:focus-visible .ar { opacity: 1; transform: none; }
 /* Transitions sit on the selected state only: an option animates in, but clears
    instantly when left, so two options never look selected at once. */
 @media (prefers-reduced-motion: no-preference) {
-  .mi:hover, .mi:focus-visible { transition: color .2s; }
-  .mi:hover .mi-face, .mi:focus-visible .mi-face { transition: transform .32s cubic-bezier(.22,1,.36,1); }
-  .mi:hover .mi-face::before, .mi:focus-visible .mi-face::before { transition: opacity .12s, transform .22s cubic-bezier(.3,1.6,.5,1); }
-  .mi:hover .ar, .mi:focus-visible .ar { transition: .16s; }
+  .mi.sel, .mi:focus-visible { transition: color .2s; }
+  .mi.sel .mi-face, .mi:focus-visible .mi-face { transition: transform .32s cubic-bezier(.22,1,.36,1); }
+  .mi.sel .mi-face::before, .mi:focus-visible .mi-face::before { transition: opacity .12s, transform .22s cubic-bezier(.3,1.6,.5,1); }
+  .mi.sel .ar, .mi:focus-visible .ar { transition: .16s; }
 }
 
 .mi-num { font-size: 20px; line-height: 1; color: var(--acc); background: var(--navy); border: 2px solid var(--acc); padding: 4px 8px 2px; letter-spacing: .04em; }
@@ -248,8 +248,8 @@ a:hover { color: #fff; }
 .mlab.is-jp { font-family: var(--f-jp); font-weight: 900; }
 /* On hover the label turns into shuffled white/navy/accent tiles */
 .selT { display: none; }
-.mi:hover .selT, .mi:focus-visible .selT { display: inline-flex; align-items: center; }
-.mi:hover .selN, .mi:focus-visible .selN { display: none; }
+.mi.sel .selT, .mi:focus-visible .selT { display: inline-flex; align-items: center; }
+.mi.sel .selN, .mi:focus-visible .selN { display: none; }
 .tile2 { display: inline-block; padding: .02em .07em 0; margin: 0 .02em; line-height: 1; }
 .tw { background: #fff; color: var(--navy); }
 .tn { background: var(--navy); color: #fff; box-shadow: 0 0 0 2px #fff; }
@@ -473,6 +473,40 @@ section[id^="sec-"] { transform: translateZ(0); }
 .back-lab > [aria-hidden] { visibility: hidden; }
 .back-top .jp-gap { margin-left: -2px; }
 
+/* Menu description: one line under the menu for the selected item. It is
+   absolutely placed, so it never moves anything. Phones show .mi-sub instead. */
+.menu { position: relative; }
+.mi-sub { display: none; }
+.menu-desc {
+  position: absolute; top: calc(100% + 14px); left: 56px; pointer-events: none;
+  font-family: var(--f-jp); font-weight: 700; font-size: 16px; white-space: nowrap;
+  background: var(--navy); border-left: 5px solid var(--acc); padding: 4px 14px; transform: rotate(-3deg);
+}
+
+/* Scroll cue: tells visitors there is more below the full-screen menu. */
+.scroll-cue {
+  position: absolute; z-index: 1; right: 4vw; bottom: 90px; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: 15px; letter-spacing: .2em; color: #fff; transition: opacity .25s;
+}
+.scroll-cue svg { color: var(--acc); }
+.scrolled .scroll-cue { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue { animation: cueIn .5s 2.4s both; }
+  .scroll-cue svg { animation: cueBob 1.2s ease-in-out infinite; }
+  @keyframes cueIn { from { translate: 0 -16px; visibility: hidden; } to { translate: 0 0; visibility: visible; } }
+  @keyframes cueBob { 50% { translate: 0 7px; } }
+}
+
+/* Sound toggle (off by default) */
+.snd {
+  display: inline-flex; align-items: center; justify-content: center; width: 48px; min-height: 44px; padding: 0;
+  background: var(--navy); color: #fff; border: 3px solid #fff; cursor: pointer; transform: skewX(-10deg);
+}
+.snd[aria-pressed="true"] { background: var(--acc); color: var(--navy); }
+.snd:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+.snd[aria-pressed="true"] .snd-off, .snd[aria-pressed="false"] .snd-on { display: none; }
+
 /* ---------- 9. Blinking caret ---------- */
 .caret { display: inline-block; width: .08em; height: .8em; margin-left: .06em; background: currentColor; vertical-align: -.05em; animation: blink .55s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -543,7 +577,7 @@ section[id^="sec-"] { transform: translateZ(0); }
   position: absolute; left: -10%; right: -10%; top: 38%; height: 150px;
   background: var(--navy); border-top: 6px solid var(--acc); border-bottom: 6px solid #fff;
   display: flex; align-items: center; justify-content: center; gap: 28px; rotate: -5deg;
-  animation: cutIn .62s both;
+  animation: cutIn .85s both;
 }
 @keyframes cutIn { 0% { translate: -120% 0; animation-timing-function: cubic-bezier(.2,.9,.3,1); } 28% { translate: 0 0; } 68% { translate: 0 0; animation-timing-function: cubic-bezier(.7,0,.8,.2); } 100% { translate: 120% 0; } }
 .cut-name { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 110px; line-height: 1; color: #fff; }
@@ -629,7 +663,7 @@ section[id^="sec-"] { transform: translateZ(0); }
   .menu .tile2:nth-child(4n+2) { background: transparent; color: white; }
   .menu .tile2:nth-child(4n+3) { background: var(--acc); }
   .menu .tile2:nth-child(4n) { background: var(--navy); color: white; outline: 1px solid white; }
-  .menu .mi:hover, .menu .mi:focus-visible { color: var(--acc); }
+  .menu .mi:hover, .menu .mi.sel, .menu .mi:focus-visible { color: var(--acc); }
   .menu .mi:focus-visible { outline: 2px solid currentColor; }
   .menu .mi-num { font-size: 14px; padding: 0; background: transparent; border: 0; }
   .menu .mlab { font-size: clamp(18px, 4.8vw, 24px); }
@@ -666,6 +700,12 @@ section[id^="sec-"] { transform: translateZ(0); }
   .cutin { gap: 12px; }
   .cut-name { font-size: clamp(38px, 12vw, 90px); }
   .intro-sub { padding-inline: 16px; text-align: center; }
+}
+
+@media (max-width: 760px) {
+  .menu-desc, .scroll-cue, .snd-bar { display: none; }
+  .mi-sub { display: grid; font-family: var(--f-jp); font-weight: 700; font-size: 11px; color: var(--soft2); text-align: left; }
+  .hero-top .snd { width: 44px; }
 }
 
 /* Narrow phones: keep the badge and language switch on one row in Japanese too. */

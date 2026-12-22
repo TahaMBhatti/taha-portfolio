@@ -1,9 +1,9 @@
 // Language switch (EN <-> 日本語) with the "ripple" effect:
 // a ring spreads from the toggle, and each piece of text swaps (with a short
 // blur-in) when the ring reaches it.
-import { TXT, isJ } from './data.js?v=bullets-photos';
+import { TXT, isJ } from './data.js?v=launch-polish';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
-import { setMenuLabel, renderWatermark } from './menu.js?v=collapse-menu';
+import { setMenuLabel, renderWatermark, renderDesc } from './menu.js?v=launch-polish';
 
 const RIPPLE_MS = 900;  // time for the ring to reach the farthest point
 const FADE_MS = 380;    // lxIn blur-in length
@@ -52,7 +52,8 @@ const SETTERS = {
   resumeBar: (l) => { const n = el('resumeBar'); n.textContent = TXT[l].resumeNav; n.classList.toggle('is-jp', isJ(TXT[l].resumeNav) && l === 'jp'); },
   copyBtn: (l) => { const n = el('copyBtn'); n.textContent = TXT[l].copy; n.classList.toggle('is-jp', l === 'jp'); },
   copiedBtn: (l) => { const n = el('copiedBtn'); n.textContent = TXT[l].copied; n.classList.toggle('is-jp', l === 'jp'); },
-  hint: text('hint'),
+  hint: text('hint'), menuDesc: renderDesc, scrollCue: vis('scrollCue'),
+  sub0: vis('sub0'), sub1: vis('sub1'), sub2: vis('sub2'), sub3: vis('sub3'),
   // jp-gap only adjusts the space after the arrow; the font stays the same.
   toplab: (l) => { text('toplab')(l); el('toplab').classList.toggle('jp-gap', l === 'jp'); },
   bgw: (l) => renderWatermark(l)
@@ -91,6 +92,7 @@ function setSwitches(lang) {
   const japanese = lang === 'jp';
   // The phone menu button is an icon, so only its spoken name changes.
   $('#navToggle').setAttribute('aria-label', TXT[lang].menu);
+  $$('.snd').forEach((b) => b.setAttribute('aria-label', TXT[lang].sound));
   $$('.lsw').forEach((button) => {
     button.setAttribute('aria-checked', String(japanese));
     button.setAttribute('aria-label', japanese ? '日本語' : 'Japanese');
