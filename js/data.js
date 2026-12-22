@@ -2,6 +2,8 @@
 export const TXT = {
   en: {
     badge: "PORTFOLIO // 2026",
+    sub0: 'Things I’ve built', sub1: 'Japan, CS and esports', sub2: 'Languages and tech', sub3: 'Email, GitHub, LinkedIn',
+    scrollCue: 'SCROLL', sound: 'Sound effects',
     languagesHeading: "LANGUAGES",
     englishSkill: "ENGLISH",
     japaneseSkill: "JAPANESE · N3 → N2",
@@ -20,6 +22,8 @@ export const TXT = {
   },
   jp: {
     badge: "ポートフォリオ // 2026",
+    sub0: '作ったもの', sub1: '経歴と日本のこと', sub2: '言語と技術', sub3: '連絡はこちら',
+    scrollCue: 'スクロール', sound: '効果音',
     languagesHeading: "言語",
     englishSkill: "英語",
     japaneseSkill: "日本語 · N3 → N2",

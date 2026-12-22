@@ -1,5 +1,5 @@
 // Main menu: hover tiles on each label, and the big watermark in the accent slant.
-import { TXT, isJ } from './data.js?v=bullets-photos';
+import { TXT, isJ } from './data.js?v=launch-polish';
 import { state, $ } from './state.js';
 
 const TILE_CLS = ['tw', 'tn', 'tw', 'ta', 'tn'];
@@ -34,12 +34,19 @@ export function renderWatermark(lang) {
   big2.classList.toggle('is-jp', isJ(b));
 }
 
+// The hovered item stays selected (game-menu style), so one is always lit.
+export function renderDesc(lang) {
+  $('[data-k="menuDesc"] .vis').textContent = TXT[lang]['sub' + (state.hov ?? 0)];
+}
+
 export function setHover(i, wmLang) {
   if (state.hov === i) return;
+  document.querySelectorAll('.menu .mi').forEach((b) => b.classList.toggle('sel', +b.dataset.i === i));
   state.hov = i;
   state.hovN++;
   $('#wmWrap').hidden = false;
   // Swapping bgA <-> bgB restarts the slide-in animation.
   $('#wm').className = 'wm ' + (state.hovN % 2 ? 'bgA' : 'bgB');
   renderWatermark(wmLang());
+  renderDesc(wmLang());
 }

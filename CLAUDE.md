@@ -80,7 +80,7 @@ The p5r theme toggle (`switchTheme`) is out unless Taha asks for it.
 3. **Bilingual text that can wrap**: use a one-cell CSS grid with the visible text plus hidden EN + JP copies (`visibility:hidden; aria-hidden`), so the box is always as tall as the taller language. Same for the RÉSUMÉ button (sized for both labels).
 4. **Freeze section heights during a language switch** (`freezeSecs`/`unfreezeSecs`, plus `overflow-anchor:none`) so nothing jumps mid-switch.
 5. **Intro waits for the real fonts** (Noto Sans JP + Anton glyphs + page load, max 3.5 s), not `document.fonts.ready`. The typing/exit timeline uses a stall-capped clock so a slow first frame can't skip letters.
-6. The nav banner fires on the click itself, alongside the scroll (cut-in .62 s, floor counter .5 s, menu unlocks after ~0.64 s).
+6. The nav banner fires on the click itself, alongside the scroll (cut-in .85 s, floor counter .5 s, menu unlocks after ~0.87 s).
 
 ## Content
 

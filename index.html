@@ -4,11 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taha Bhatti — Portfolio</title>
+<link rel="canonical" href="https://tahabhatti.dev/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#08163A">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tahabhatti.dev/">
+<meta property="og:title" content="Taha Bhatti — Portfolio">
+<meta property="og:description" content="Computer Science &amp; Japanese student at UNT, building toward a software career in Japan.">
+<meta property="og:image" content="https://tahabhatti.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taha Bhatti’s portfolio main menu">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Taha Bhatti — Computer Science &amp; Japanese student at UNT, building toward a software career in Japan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=flow">
+<link rel="stylesheet" href="css/style.css?v=launch-polish">
 <!-- Runs before first paint and picks the intro mode, so the navy cover shows from the
      first frame when an intro will play (no flash of the page). "js" = JS is on.
      1. Full intro (typing たは → タハ, then the reveal): first visit ever, or ?intro=1.
@@ -34,7 +47,7 @@
   if (mode === 'short') d.classList.add('short-intro');
 })();
 </script>
-<script type="module" src="js/main.js?v=bullets-photos"></script>
+<script type="module" src="js/main.js?v=launch-polish"></script>
 </head>
 <body>
 <div id="page" class="sm msel-tiles">
@@ -56,10 +69,13 @@
       </div>
     </div>
 
+    <div class="scroll-cue" aria-hidden="true"><span class="stack" data-k="scrollCue"><span class="vis">SCROLL</span><span class="ghost">SCROLL</span><span class="ghost">スクロール</span></span><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="4"><path d="M2 4l9 9 9-9M2 15l9 9 9-9"/></svg></div>
+
     <div class="hero-inner">
       <div class="hero-top">
         <span class="badge" data-k="badge">PORTFOLIO // 2026</span>
         <div class="top-ctrls">
+          <button type="button" class="snd" aria-pressed="false" aria-label="Sound effects"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke="none"/><path class="snd-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="snd-off" d="M16 9l6 6M22 9l-6 6"/></svg></button>
           <button type="button" class="lsw" role="switch" aria-checked="false" aria-label="Japanese">
             <span class="lsw-knob" aria-hidden="true"></span>
             <span class="lsw-opt lsw-en">EN</span>
@@ -73,7 +89,7 @@
           <div id="shard" class="fl" aria-hidden="true">
             <div class="shard-edge"></div>
             <div class="shard-fill"></div>
-            <img class="card-photo" src="assets/photos/card-cutout.webp?v=flow" alt="Taha at a nemophila flower field in Japan">
+            <img class="card-photo" src="assets/photos/card-cutout.webp?v=launch-polish" alt="Taha at a nemophila flower field in Japan">
           </div>
           <h1 id="name" aria-label="Taha">
             <span class="fl fl-l0 nL nL0">T</span>
@@ -94,30 +110,31 @@
             <svg class="ar" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"></path></svg>
             <span class="mi-num">01</span>
             <span class="mi-text">
-              <span class="mlab" data-lbl="1" data-k="big0"><span class="selN">WORK</span><span class="selT" aria-hidden="true"></span></span>
+              <span class="mlab" data-lbl="1" data-k="big0"><span class="selN">WORK</span><span class="selT" aria-hidden="true"></span></span><span class="stack mi-sub" data-k="sub0"><span class="vis">Things I’ve built</span><span class="ghost" aria-hidden="true">Things I’ve built</span><span class="ghost" aria-hidden="true">作ったもの</span></span>
             </span></span>
           </button>
           <button type="button" class="mi" data-i="1"><span class="mi-face">
             <svg class="ar" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"></path></svg>
             <span class="mi-num">02</span>
             <span class="mi-text">
-              <span class="mlab" data-lbl="1" data-k="big1"><span class="selN">ABOUT</span><span class="selT" aria-hidden="true"></span></span>
+              <span class="mlab" data-lbl="1" data-k="big1"><span class="selN">ABOUT</span><span class="selT" aria-hidden="true"></span></span><span class="stack mi-sub" data-k="sub1"><span class="vis">Japan, CS and esports</span><span class="ghost" aria-hidden="true">Japan, CS and esports</span><span class="ghost" aria-hidden="true">経歴と日本のこと</span></span>
             </span></span>
           </button>
           <button type="button" class="mi" data-i="2"><span class="mi-face">
             <svg class="ar" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"></path></svg>
             <span class="mi-num">03</span>
             <span class="mi-text">
-              <span class="mlab" data-lbl="1" data-k="big2"><span class="selN">SKILLS</span><span class="selT" aria-hidden="true"></span></span>
+              <span class="mlab" data-lbl="1" data-k="big2"><span class="selN">SKILLS</span><span class="selT" aria-hidden="true"></span></span><span class="stack mi-sub" data-k="sub2"><span class="vis">Languages and tech</span><span class="ghost" aria-hidden="true">Languages and tech</span><span class="ghost" aria-hidden="true">言語と技術</span></span>
             </span></span>
           </button>
           <button type="button" class="mi" data-i="3"><span class="mi-face">
             <svg class="ar" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"></path></svg>
             <span class="mi-num">04</span>
             <span class="mi-text">
-              <span class="mlab" data-lbl="1" data-k="big3"><span class="selN">CONTACT</span><span class="selT" aria-hidden="true"></span></span>
+              <span class="mlab" data-lbl="1" data-k="big3"><span class="selN">CONTACT</span><span class="selT" aria-hidden="true"></span></span><span class="stack mi-sub" data-k="sub3"><span class="vis">Email, GitHub, LinkedIn</span><span class="ghost" aria-hidden="true">Email, GitHub, LinkedIn</span><span class="ghost" aria-hidden="true">連絡はこちら</span></span>
             </span></span>
           </button>
+          <div class="stack menu-desc" data-k="menuDesc" aria-hidden="true"><span class="vis">Things I’ve built</span><span class="ghost" aria-hidden="true">Things I’ve built</span><span class="ghost" aria-hidden="true">Japan, CS and esports</span><span class="ghost" aria-hidden="true">Languages and tech</span><span class="ghost" aria-hidden="true">Email, GitHub, LinkedIn</span><span class="ghost" aria-hidden="true">作ったもの</span><span class="ghost" aria-hidden="true">経歴と日本のこと</span><span class="ghost" aria-hidden="true">言語と技術</span><span class="ghost" aria-hidden="true">連絡はこちら</span></div>
           <!-- Phones only; wider screens use the résumé buttons in .hero-foot. -->
           <a class="rb menu-resume" href="assets/Taha-Bhatti-Resume.pdf" target="_blank" rel="noopener"><span class="ghost" aria-hidden="true">RÉSUMÉ ↗</span><span class="ghost ghost-jp" aria-hidden="true">履歴書 ↗</span><span class="rs" data-k="resumeMenu">RÉSUMÉ ↗</span></a>
           <!-- Phones only. Last in the markup so .mi:nth-child() still counts from WORK; CSS order shows it first. -->
@@ -149,6 +166,7 @@
       </div>
       <!-- cb-* = collapsible phone bar; hidden on wider screens and with ?nav=bar. -->
       <a class="cb cb-btn cb-resume" href="assets/Taha-Bhatti-Resume.pdf" target="_blank" rel="noopener"><span class="ghost" aria-hidden="true">RÉSUMÉ</span><span class="ghost cb-jp" aria-hidden="true">履歴書</span><span data-k="resumeBar">RÉSUMÉ</span></a>
+      <button type="button" class="snd snd-bar" aria-pressed="false" aria-label="Sound effects"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke="none"/><path class="snd-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="snd-off" d="M16 9l6 6M22 9l-6 6"/></svg></button>
       <button type="button" class="lsw" role="switch" aria-checked="false" aria-label="Japanese">
         <span class="lsw-knob" aria-hidden="true"></span>
         <span class="lsw-opt lsw-en">EN</span>

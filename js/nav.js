@@ -1,6 +1,6 @@
 // Scrolling: progress bar, top bar slide-in, active section, and the
 // "7-combo" nav banner (depth bump + floor counter + cut-in) on nav clicks.
-import { TXT, isJ } from './data.js?v=bullets-photos';
+import { TXT, isJ } from './data.js?v=launch-polish';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
 
 let rafS = null;
@@ -154,8 +154,8 @@ export function jumpTo(i) {
     n.textContent = name; n.classList.toggle('is-jp', isJ(name));
     cut.hidden = false; // un-hiding restarts the CSS animation
   });
-  later(480, () => { floor.style.opacity = '0'; });
-  later(640, () => {
+  later(650, () => { floor.style.opacity = '0'; });
+  later(870, () => {
     state.navBusy = false;
     floor.hidden = true; cut.hidden = true;
     page.classList.remove('dep');
