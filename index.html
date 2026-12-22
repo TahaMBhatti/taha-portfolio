@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Noto+Sans+JP:wght@700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=lsw-en-left">
+<link rel="stylesheet" href="css/style.css?v=flow">
 <!-- Runs before first paint and picks the intro mode, so the navy cover shows from the
      first frame when an intro will play (no flash of the page). "js" = JS is on.
      1. Full intro (typing たは → タハ, then the reveal): first visit ever, or ?intro=1.
@@ -34,7 +34,7 @@
   if (mode === 'short') d.classList.add('short-intro');
 })();
 </script>
-<script type="module" src="js/main.js?v=lsw-en-left"></script>
+<script type="module" src="js/main.js?v=bullets-photos"></script>
 </head>
 <body>
 <div id="page" class="sm msel-tiles">
@@ -73,6 +73,7 @@
           <div id="shard" class="fl" aria-hidden="true">
             <div class="shard-edge"></div>
             <div class="shard-fill"></div>
+            <img class="card-photo" src="assets/photos/card-cutout.webp?v=flow" alt="Taha at a nemophila flower field in Japan">
           </div>
           <h1 id="name" aria-label="Taha">
             <span class="fl fl-l0 nL nL0">T</span>
@@ -181,20 +182,20 @@
       <article class="pc card">
         <span class="card-num">01</span>
         <h3 class="card-title stack"><a class="cl" href="https://github.com/TahaMBhatti/taha-portfolio" data-k="portfolioTitle">PERSONAL PORTFOLIO</a><span class="ghost" aria-hidden="true">PERSONAL PORTFOLIO</span><span class="ghost is-jp" aria-hidden="true">ポートフォリオ</span></h3>
-        <div class="stack card-desc" data-k="portfolioDesc">
-          <span class="vis">A bilingual portfolio built with HTML, CSS, and JavaScript, with an animated language switch between English and Japanese.</span>
-          <span class="ghost" aria-hidden="true">A bilingual portfolio built with HTML, CSS, and JavaScript, with an animated language switch between English and Japanese.</span>
-          <span class="ghost" aria-hidden="true">HTML、CSS、JavaScriptで制作したポートフォリオ。アニメーションで英語と日本語を切り替えられます。</span>
+        <div class="stack bul card-desc" data-k="portfolioDesc">
+          <ul class="vis"><li>Bilingual: English ⇄ 日本語</li><li>Animated language switch</li><li>Hand-built, no framework</li></ul>
+          <ul class="ghost" aria-hidden="true"><li>Bilingual: English ⇄ 日本語</li><li>Animated language switch</li><li>Hand-built, no framework</li></ul>
+          <ul class="ghost" aria-hidden="true"><li>英語 ⇄ 日本語のバイリンガル</li><li>アニメーション付き言語切り替え</li><li>フレームワークなしで自作</li></ul>
         </div>
         <div class="card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
       </article>
       <article class="pc card">
         <span class="card-num">02</span>
         <h3 class="card-title stack"><a class="cl" href="https://github.com/TahaMBhatti/jwks-server" data-k="jwksTitle">JWKS SERVER</a><span class="ghost" aria-hidden="true">JWKS SERVER</span><span class="ghost is-jp" aria-hidden="true">JWKSサーバー</span></h3>
-        <div class="stack card-desc" data-k="jwksDesc">
-          <span class="vis">Course project built with Flask and SQLite. Signs JSON Web Tokens (JWTs) and publishes public keys for signature verification.</span>
-          <span class="ghost" aria-hidden="true">Course project built with Flask and SQLite. Signs JSON Web Tokens (JWTs) and publishes public keys for signature verification.</span>
-          <span class="ghost" aria-hidden="true">FlaskとSQLiteで制作した授業プロジェクト。JSON Web Token（JWT）に署名し、署名検証用の公開鍵を配信します。</span>
+        <div class="stack bul card-desc" data-k="jwksDesc">
+          <ul class="vis"><li>Course project</li><li>Signs JSON Web Tokens (JWTs)</li><li>Publishes public keys for verification</li></ul>
+          <ul class="ghost" aria-hidden="true"><li>Course project</li><li>Signs JSON Web Tokens (JWTs)</li><li>Publishes public keys for verification</li></ul>
+          <ul class="ghost" aria-hidden="true"><li>授業プロジェクト</li><li>JSON Web Token（JWT）に署名</li><li>検証用の公開鍵を配信</li></ul>
         </div>
         <div class="card-tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>pytest</span></div>
       </article>
@@ -209,28 +210,17 @@
     </div>
     <div class="about">
       <div class="about-text">
-        <div class="stack ab" data-k="ab0">
-          <p class="vis">Third-year Computer Science &amp; Japanese student at the University of North Texas (Class of 2028). I spent a year studying abroad at Ritsumeikan University in Osaka.</p>
-          <p class="ghost" aria-hidden="true">Third-year Computer Science &amp; Japanese student at the University of North Texas (Class of 2028). I spent a year studying abroad at Ritsumeikan University in Osaka.</p>
-          <p class="ghost" aria-hidden="true">ノーステキサス大学（UNT）でコンピュータサイエンスと日本語を専攻する3年生（28卒）です。立命館大学（大阪いばらきキャンパス）に1年間留学していました。</p>
-        </div>
-        <div class="stack ab" data-k="ab1">
-          <p class="vis"><span class="p-a">My goal is to work in Japan as a software engineer who can </span><strong class="p-b">work fully in both English and Japanese</strong><span class="p-c">, bridging Japanese teams and the global side of the business.</span></p>
-          <p class="ghost" aria-hidden="true">My goal is to work in Japan as a software engineer who can <strong>work fully in both English and Japanese</strong>, bridging Japanese teams and the global side of the business.</p>
-          <p class="ghost" aria-hidden="true">目標は、日本で<strong>日本語と英語の両方を使える</strong>ソフトウェアエンジニアとして働き、チームと海外をつなぐ架け橋になることです。</p>
-        </div>
-        <div class="stack ab" data-k="ab2">
-          <p class="vis">Outside of class, I compete in Rocket League. I currently represent Pakistan, and while in Japan I played on an all-Japanese team. We communicated entirely in Japanese and finished top 4 in Asia.</p>
-          <p class="ghost" aria-hidden="true">Outside of class, I compete in Rocket League. I currently represent Pakistan, and while in Japan I played on an all-Japanese team. We communicated entirely in Japanese and finished top 4 in Asia.</p>
-          <p class="ghost" aria-hidden="true">大学以外では、ロケットリーグの選手としても活動しています。現在はパキスタン代表で、日本にいた時は日本人チームに所属し、日本語でコミュニケーションを取りながらアジアのトップ4に入りました。</p>
+        <div class="stack bul" data-k="aboutList">
+          <ul class="vis"><li>UNT · Computer Science &amp; Japanese · 2028</li><li>1 year at Ritsumeikan University, Osaka</li><li>Goal: software engineer in Japan, <strong>working in English and Japanese</strong></li><li>JLPT: studying for N2</li><li>Rocket League: representing Pakistan</li><li>Top 4 in Asia on an all-Japanese team, all in Japanese</li></ul>
+          <ul class="ghost" aria-hidden="true"><li>UNT · Computer Science &amp; Japanese · 2028</li><li>1 year at Ritsumeikan University, Osaka</li><li>Goal: software engineer in Japan, <strong>working in English and Japanese</strong></li><li>JLPT: studying for N2</li><li>Rocket League: representing Pakistan</li><li>Top 4 in Asia on an all-Japanese team, all in Japanese</li></ul>
+          <ul class="ghost" aria-hidden="true"><li>UNT · コンピュータサイエンス・日本語専攻 · 28卒</li><li>立命館大学（大阪）に1年間留学</li><li>目標：日本で<strong>日本語と英語を使う</strong>ソフトウェアエンジニア</li><li>日本語能力試験 N2に向けて勉強中</li><li>ロケットリーグのパキスタン代表</li><li>日本人チームでアジアトップ4（会話は全て日本語）</li></ul>
         </div>
       </div>
-      <div class="about-chips">
-        <span class="chip chip-white" data-k="educationChip">UNT · CS &amp; JAPANESE · 2028</span>
-        <span class="chip chip-acc" data-k="exchangeChip">1 YEAR AT RITSUMEIKAN UNIVERSITY</span>
-        <span class="chip chip-line" data-k="jlptChip">JLPT · STUDYING FOR N2</span>
-        <span class="chip chip-line-acc" data-k="teamChip">ROCKET LEAGUE · TEAM PAKISTAN</span>
-        <span class="chip chip-line-acc" data-k="resultChip">TOP 4 IN ASIA · JAPANESE TEAM</span>
+      <div class="photos">
+        <img src="assets/photos/flowers.jpg" alt="Taha in a field of blue flowers in Japan" width="800" height="1000" loading="lazy">
+        <img src="assets/photos/nara-deer.jpg" alt="Taha walking past a deer in Nara" width="800" height="1000" loading="lazy">
+        <img src="assets/photos/nemophila-salute.jpg" alt="Taha shading his eyes in a nemophila field" width="800" height="1000" loading="lazy">
+        <img src="assets/photos/nara-selfie.jpg" alt="Taha taking a selfie with deer in Nara" width="800" height="1000" loading="lazy">
       </div>
     </div>
   </section>

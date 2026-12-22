@@ -1,9 +1,9 @@
 // Entry point: wires up every module once the page has loaded.
 // (type="module" scripts run after the HTML is parsed, so the DOM is ready.)
-import { TXT } from './data.js?v=collapse-menu';
+import { TXT } from './data.js?v=bullets-photos';
 import { state, $$ } from './state.js';
 import { setMenuLabel, setHover } from './menu.js?v=collapse-menu';
-import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=lsw-ja-resume';
+import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=bullets-photos';
 import { initScroll, initNavPanel, jumpTo } from './nav.js?v=menu-retract';
 import { initIntro } from './intro.js?v=name-press';
 import { initLayoutFade } from './layout-fade.js?v=hero-resize-3';

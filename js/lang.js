@@ -1,7 +1,7 @@
 // Language switch (EN <-> 日本語) with the "ripple" effect:
 // a ring spreads from the toggle, and each piece of text swaps (with a short
 // blur-in) when the ring reaches it.
-import { TXT, isJ } from './data.js?v=collapse-menu';
+import { TXT, isJ } from './data.js?v=bullets-photos';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
 import { setMenuLabel, renderWatermark } from './menu.js?v=collapse-menu';
 
@@ -15,10 +15,12 @@ const el = (key) => $(`[data-k="${key}"]`);
 const text = (key) => (l) => { el(key).textContent = TXT[l][key]; };
 const textJ = (key) => (l) => { const n = el(key); n.textContent = TXT[l][key]; n.classList.toggle('is-jp', isJ(TXT[l][key])); };
 const vis = (key) => (l) => { el(key).querySelector('.vis').textContent = TXT[l][key]; };
+// Bullet lists. The strings are our own (data.js), so <strong> is allowed.
+const list = (key) => (l) => { el(key).querySelector('.vis').innerHTML = TXT[l][key].map((s) => `<li>${s}</li>`).join(''); };
 
 // Chips are sized for both languages (fix #3), so rows wrap the same way in
 // EN and JP and the page doesn't jump when the section heights unfreeze.
-const CHIPS = ['educationChip', 'exchangeChip', 'jlptChip', 'teamChip', 'resultChip', 'englishSkill', 'japaneseSkill'];
+const CHIPS = ['englishSkill', 'japaneseSkill'];
 const setChip = (key) => (l) => {
   const n = el(key).querySelector('.vis');
   n.textContent = TXT[l][key];
@@ -38,15 +40,9 @@ for (const key of CHIPS) {
 
 // How to write each key's text into the page.
 const SETTERS = {
-  jwksTitle: textJ('jwksTitle'), jwksDesc: vis('jwksDesc'),
-  portfolioTitle: textJ('portfolioTitle'), portfolioDesc: vis('portfolioDesc'),
-  tag1: vis('tag1'), tag2: vis('tag2'), ab0: vis('ab0'), ab2: vis('ab2'),
-  ab1: (l) => {
-    const p = el('ab1').querySelector('.vis');
-    p.querySelector('.p-a').textContent = TXT[l].ab1a;
-    p.querySelector('.p-b').textContent = TXT[l].ab1b;
-    p.querySelector('.p-c').textContent = TXT[l].ab1c;
-  },
+  jwksTitle: textJ('jwksTitle'), jwksDesc: list('jwksDesc'),
+  portfolioTitle: textJ('portfolioTitle'), portfolioDesc: list('portfolioDesc'),
+  tag1: vis('tag1'), tag2: vis('tag2'), aboutList: list('aboutList'),
   resume: textJ('resume'), resume2: textJ('resume2'),
   resumeOpen: textJ('resumeOpen'), resumeOpen2: textJ('resumeOpen2'), resumeNav: textJ('resumeNav'),
   // By language, not isJ(): the ↗ arrow would count as Japanese.
