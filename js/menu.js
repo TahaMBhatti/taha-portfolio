@@ -1,5 +1,5 @@
 // Main menu: hover tiles on each label, and the big watermark in the accent slant.
-import { TXT, isJ } from './data.js?v=team-link';
+import { TXT, isJ } from './data.js?v=phone-shift';
 import { state, $ } from './state.js';
 
 const TILE_CLS = ['tw', 'tn', 'tw', 'ta', 'tn'];

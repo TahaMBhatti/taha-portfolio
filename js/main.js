@@ -1,13 +1,13 @@
 // Entry point: wires up every module once the page has loaded.
 // (type="module" scripts run after the HTML is parsed, so the DOM is ready.)
-import { TXT } from './data.js?v=team-link';
+import { TXT } from './data.js?v=phone-shift';
 import { state, $$ } from './state.js';
-import { setMenuLabel, setHover } from './menu.js?v=team-link';
-import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=team-link';
-import { initScroll, initNavPanel, jumpTo } from './nav.js?v=team-link';
+import { setMenuLabel, setHover } from './menu.js?v=phone-shift';
+import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=phone-shift';
+import { initScroll, initNavPanel, jumpTo } from './nav.js?v=phone-shift';
 import { initSound } from './sound.js';
-import { initIntro } from './intro.js?v=team-link';
-import { initLayoutFade } from './layout-fade.js?v=team-link';
+import { initIntro } from './intro.js?v=phone-shift';
+import { initLayoutFade } from './layout-fade.js?v=phone-shift';
 
 // Build the hover tiles for the menu labels.
 [0, 1, 2, 3].forEach((i) => ['big', 'pm'].forEach((key) => setMenuLabel(i, TXT[state.lang]['big' + i], key)));

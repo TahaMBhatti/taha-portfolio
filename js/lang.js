@@ -1,9 +1,9 @@
 // Language switch (EN <-> 日本語) with the "ripple" effect:
 // a ring spreads from the toggle, and each piece of text swaps (with a short
 // blur-in) when the ring reaches it.
-import { TXT, isJ } from './data.js?v=team-link';
+import { TXT, isJ } from './data.js?v=phone-shift';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
-import { setMenuLabel, renderWatermark, renderDesc } from './menu.js?v=team-link';
+import { setMenuLabel, renderWatermark, renderDesc } from './menu.js?v=phone-shift';
 
 const RIPPLE_MS = 900;  // time for the ring to reach the farthest point
 const FADE_MS = 380;    // lxIn blur-in length
@@ -20,7 +20,7 @@ const list = (key) => (l) => { el(key).querySelector('.vis').innerHTML = TXT[l][
 
 // Chips are sized for both languages (fix #3), so rows wrap the same way in
 // EN and JP and the page doesn't jump when the section heights unfreeze.
-const CHIPS = ['englishSkill', 'japaneseSkill'];
+const CHIPS = ['englishSkill', 'japaneseSkill', 'badge'];
 const setChip = (key) => (l) => {
   const n = el(key).querySelector('.vis');
   n.textContent = TXT[l][key];
@@ -64,7 +64,7 @@ for (let i = 0; i < 4; i++) {
   SETTERS['pm' + i] = (l) => setMenuLabel(i, TXT[l]['big' + i], 'pm');
 }
 for (const key of [
-  'badge', 'languagesHeading', 'techHeading', 'emailLabel', 'sectionLabel'
+  'languagesHeading', 'techHeading', 'emailLabel', 'sectionLabel'
 ]) {
   SETTERS[key] = textJ(key);
 }
@@ -151,6 +151,9 @@ export function recordBoxes() { $$('[data-box]').forEach((b) => { if (!b._anim) 
 
 export function switchLang(next, ev) {
   if (state.anim || next === state.lang) return;
+  // Fresh widths: ones recorded before the web fonts loaded would make a box
+  // jump to the wrong size on the first switch.
+  recordBoxes();
   if (reduceMotion()) {
     KEYS.forEach((key) => SETTERS[key](next));
     setSwitches(next);
