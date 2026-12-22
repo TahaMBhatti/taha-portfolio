@@ -660,7 +660,7 @@ section[id^="sec-"] { transform: translateZ(0); }
   .hero-foot { display: none; }
   .menu-label {
     display: block; order: -1; grid-column: 1 / -1;
-    padding: 3px 4px 0; color: var(--acc);
+    padding: 3px 4px 0; margin-bottom: 10px; color: var(--acc);
     font-size: 13px; line-height: 1.2; letter-spacing: .1em;
   }
   .menu-label.is-jp { font-family: var(--f-jp); font-weight: 900; }
