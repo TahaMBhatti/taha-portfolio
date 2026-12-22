@@ -1,122 +1,331 @@
-%PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%PDF-1.3
+%âãÏÓ
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R
+/PageMode /UseNone
+/Pages 2 0 R
+/Type /Catalog
 >>
 endobj
 2 0 obj
 <<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+/Count 1
+/Kids [ 3 0 R ]
+/Type /Pages
 >>
 endobj
 3 0 obj
 <<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R ]
+/Contents 10 0 R
+/MediaBox [ 0 0 612 792 ]
+/Parent 2 0 R
+/Resources <<
+/Font 11 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
 >>
 endobj
 4 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (mailto:tahabhatti1000@gmail.com)
->> /Border [ 0 0 0 ] /Rect [ 54 700 175.87 712 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (mailto\072tahabhatti1000\100gmail\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 54 700 175.87 712 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 5 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://tahambhatti.github.io/taha-portfolio/)
->> /Border [ 0 0 0 ] /Rect [ 189.59 700 226.27 712 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057tahabhatti\056dev\057)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 189.59 700 252.41 712 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 6 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/TahaMBhatti)
->> /Border [ 0 0 0 ] /Rect [ 239.99 700 271.11 712 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057TahaMBhatti)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 266.13 700 297.25 712 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 7 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://www.linkedin.com/in/tahambhatti)
->> /Border [ 0 0 0 ] /Rect [ 284.83 700 322.63 712 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057www\056linkedin\056com\057in\057tahambhatti)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 310.97 700 348.77 712 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 8 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/TahaMBhatti/jwks-server)
->> /Border [ 0 0 0 ] /Rect [ 54 533 239.6148 546.4 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057github\056com\057TahaMBhatti\057jwks\055server)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 54 533 239.61 546.4 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 9 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://tahambhatti.github.io/taha-portfolio/)
->> /Border [ 0 0 0 ] /Rect [ 54 431 210.465 444.4 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057tahabhatti\056dev\057)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 54 431 210.47 444.4 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 10 0 obj
 <<
-/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R ] /Contents 14 0 R /MediaBox [ 0 0 612 792 ] /Parent 13 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/Length 5713
 >>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+BT /F2 34 Tf 40.8 TL ET
+.070588 .152941 .270588 rg
+BT 1 0 0 1 54 725 Tm (Taha Bhatti) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 54 702 Tm (tahabhatti1000@gmail.com) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+.27451 .337255 .419608 rg
+BT 1 0 0 1 175.87 702 Tm (  |  ) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 189.59 702 Tm (tahabhatti.dev) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+.27451 .337255 .419608 rg
+BT 1 0 0 1 252.41 702 Tm (  |  ) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 266.13 702 Tm (GitHub) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+.27451 .337255 .419608 rg
+BT 1 0 0 1 297.25 702 Tm (  |  ) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 310.97 702 Tm (LinkedIn) Tj T* ET
+BT /F2 10.2 Tf 12.24 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 54 670 Tm (EDUCATION) Tj T* ET
+.717647 .780392 .843137 RG
+.7 w
+n 54 664 m 558 664 l S
+BT /F2 11.4 Tf 13.68 TL ET
+.070588 .152941 .270588 rg
+BT 1 0 0 1 54 645 Tm (University of North Texas) Tj T* ET
+BT /F1 10.2 Tf 12.24 TL ET
+.27451 .337255 .419608 rg
+BT 1 0 0 1 192.0996 645 Tm (  |  Expected 2028) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 54 629 Tm (Computer Science and Japanese) Tj T* ET
+BT /F2 11.4 Tf 13.68 TL ET
+.070588 .152941 .270588 rg
+BT 1 0 0 1 54 606 Tm (Ritsumeikan University) Tj T* ET
+BT /F1 10.2 Tf 12.24 TL ET
+.27451 .337255 .419608 rg
+BT 1 0 0 1 180.0726 606 Tm (  |  Osaka, Japan) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 54 590 Tm (Completed one academic year of study abroad.) Tj T* ET
+BT /F2 10.2 Tf 12.24 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 54 560 Tm (TECHNICAL PROJECTS) Tj T* ET
+.717647 .780392 .843137 RG
+.7 w
+n 54 554 m 558 554 l S
+BT /F2 11.4 Tf 13.68 TL ET
+.070588 .152941 .270588 rg
+BT 1 0 0 1 54 535 Tm (JSON Web Key Set \(JWKS\) Server) Tj T* ET
+BT /F1 10.2 Tf 12.24 TL ET
+.27451 .337255 .419608 rg
+BT 1 0 0 1 239.6148 535 Tm (  |  Python, Flask, SQLite, pytest) Tj T* ET
+BT /F1 10.4 Tf 12.48 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 55 519 Tm (\177) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 67 519 Tm (Built a Flask server that signs JWTs with RS256 and publishes public keys for clients to verify) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 67 505 Tm (signatures.) Tj T* ET
+BT /F1 10.4 Tf 12.48 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 55 488 Tm (\177) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 67 488 Tm (Implemented AES-GCM encryption for stored private keys, Argon2id password hashing, authentication) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 67 474 Tm (logging, and rate limiting.) Tj T* ET
+BT /F1 10.4 Tf 12.48 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 55 457 Tm (\177) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 67 457 Tm (Used pytest to verify signatures, expired-token handling, and rate-limit recovery.) Tj T* ET
+BT /F2 11.4 Tf 13.68 TL ET
+.070588 .152941 .270588 rg
+BT 1 0 0 1 54 433 Tm (Bilingual Developer Portfolio) Tj T* ET
+BT /F1 10.2 Tf 12.24 TL ET
+.27451 .337255 .419608 rg
+BT 1 0 0 1 210.465 433 Tm (  |  HTML, CSS, JavaScript, GitHub Pages) Tj T* ET
+BT /F1 10.4 Tf 12.48 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 55 417 Tm (\177) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 67 417 Tm (Built and deployed an English/Japanese portfolio with an animated language switch, section navigation,) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 67 403 Tm (and a skippable intro that adapts to repeat visits.) Tj T* ET
+BT /F2 10.2 Tf 12.24 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 54 373 Tm (ESPORTS EXPERIENCE) Tj T* ET
+.717647 .780392 .843137 RG
+.7 w
+n 54 367 m 558 367 l S
+BT /F2 11.4 Tf 13.68 TL ET
+.070588 .152941 .270588 rg
+BT 1 0 0 1 54 348 Tm (Professional Rocket League Player) Tj T* ET
+BT /F1 10.4 Tf 12.48 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 55 332 Tm (\177) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 67 332 Tm (Team Pakistan: Listed on the Rocket League roster for the 2027 Esports Nations Cup.) Tj T* ET
+BT /F1 10.4 Tf 12.48 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 55 315 Tm (\177) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 67 315 Tm (Northstar Gaming: Finished 2nd at RLCS APAC Open 4 and tied for 3rd at Opens 5 and 6.) Tj T* ET
+BT /F1 10.4 Tf 12.48 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 55 298 Tm (\177) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 67 298 Tm (Overlooked Entertainment: Tied for 3rd at RLCS APAC Open 1 with the same roster before it signed) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 67 284 Tm (with Overlooked. Conducted all team strategy discussions and communication in Japanese and served) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 67 270 Tm (as the liaison between the U.S. organization and its Japanese players and coach.) Tj T* ET
+BT /F2 10.2 Tf 12.24 TL ET
+.094118 .321569 .490196 rg
+BT 1 0 0 1 54 240 Tm (SKILLS) Tj T* ET
+.717647 .780392 .843137 RG
+.7 w
+n 54 234 m 558 234 l S
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 54 215 Tm (Programming: Python, C++ \(coursework\), JavaScript) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 54 198 Tm (Web and tools: HTML, CSS, Flask, SQLite, pytest, Git, GitHub Pages) Tj T* ET
+BT /F1 10.6 Tf 12.72 TL ET
+.094118 .145098 .219608 rg
+BT 1 0 0 1 54 181 Tm (Languages: English and Japanese) Tj T* ET
+ 
+
+endstream
 endobj
 11 0 obj
 <<
-/PageMode /UseNone /Pages 13 0 R /Type /Catalog
+/F1 12 0 R
+/F2 13 0 R
 >>
 endobj
 12 0 obj
 <<
-/Author (Taha Bhatti) /CreationDate (D:20261204031919-06'00') /Creator (anonymous) /Keywords () /ModDate (D:20261204031919-06'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (unspecified) /Title (Taha Bhatti | Resume) /Trapped /False
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 13 0 obj
 <<
-/Count 1 /Kids [ 10 0 R ] /Type /Pages
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 14 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1791
+/Author (Taha Bhatti)
+/CreationDate (D\07220261204031919\05506\04700\047)
+/Creator (anonymous)
+/Keywords ()
+/ModDate (D\07220261204031919\05506\04700\047)
+/Producer (ReportLab PDF Library \055 \050opensource\051)
+/Subject (unspecified)
+/Title (Taha Bhatti \174 Resume)
+/Trapped /False
 >>
-stream
-Gau0D9lo&I&A@7.m'17=L&aI";]S;HlmS/LdZY`"JLHmP71pRA[%gBGHl&G$ViK3F&N-/b."^5[m-]4F.fq@&&c4dC!T'^Cjui`3+h\!;4$KGR(oK%RI0uQamea.#Dsoc*j9BT4%LM@G-fEA>H]sq#aOY[q6UV#I9DBfE.gBon9Pa/2dQ\oRF`/>W]%/Ih)b6(pNI-lmi=HuYk`TA!^pm%>EK.sSei%MRpU@eGU2VkjrkBg!q#NtRGo11ENmNd_F;H20S2f4a"8Eh.V`g,dkQJf:l'ZA[SLfH\-ZD[FI-r82;fCk.*s97hqEqmY.I)^KKUaCSfQUeCDgEV-2.'Zj:T[R&mW;!m%eZIKQ!r`WoAb$RU\"+uHMs+W-R)FO8)Qe?lO>:&Z0r8XK)#R&_8D2R)@1a>+UDP(<C!i#M`;K.`,ie.,;JgP,i2M[Si9:*%ELW@`g0gpb.fWQ.*2_Bn3`9T;G7lRBBRcFEVuZqRH@/8/r^Bf$b+ueDsBsm^`DD^4ljoTNXi1dOY#g!o*1@On1*J6W[1oTRT3V_",/ogUMaanc@o;9ai0]Kn<i#qdi#b7'FjdXD*"SPXkBB%>gM(3L@.6p"ZI`k'rE`r94!Ja2OlY%H'E35)dnRnZDH#+MLr&?+WZV->[NN:-SV#cYK!=oGqPV=?jA'#eJF_WYNtPUA9n]Wq#WbN%4#2rm4VP55:3imnOnM:csn"3dLD$TmsWqKQu2If<WdSR0XVreo(tgg5(IsS\^C_rqciN<r4Ja,&<IB5[j6k-Cq27RRss+L63HP^"3Ta;1`l(X6s_=PqOB$[&4g!rKEe-hGMOkYTiPE@<uJ+87_tX3+=iNWZiVf[m>/BlW&u8=\#Y1=NTmn1l5L]_R;sC=mmJV^RD(L#0/67YoCHtmqI9('O?8q+XbEim*gN$#Y1ATBB:@TQ%cG"AAOQdZAkG5-AdKub<hd_A^fnE<K-FgF7,MuS^5]adH/<ha*b\5PKd_Yp>J1grLe_!(Xm$d9nnUPgfWFYq<s.AfC4SfuXlZ!QR-JEhr+l&1mI$\,RDcQnLC!\m_Xfpo"/mnk>?8O$Ia8C),<l-+\Ge&6R>Q^7hQJ6;&*^"6!(KOhcFnRjA<!P\!':&b1R@XM1?OD@PLGeGCO/X!=N2Yj$b=)C5UA.fE^OS[G2`\j?'7;G_adfT8nLn(0N4+(K>OI$2*g$B/9WOe062ue6/TMj?!0kR%+JJ12-Ub77&:jU&N3k!]&VY%f,S_a$PZ(f1?=Qi_2Glq`lW$X:D4TF0cSFla4I*VF-V?4qs'Dt\`ug:G^`/hZUWekV6C_kS[ltq-l+/"jXl6j_)C25$:!FYSjuT,\NA7hB-j9i/X0kt),0PKC.53gJ$R$_.O3-]@:C!l"GgHe9M[1K[N2AUeCK%([mu%6-"1TCN_l*n"tj#7e9D2d7:kNc%QXe6)Wm5\!p?o]&PQu9DVno/$[fac_e\U+Ak>9rf>>8N5_g^c&NeH?4ELpeB@@Km$VRUiW/RZ7KCm8\T;7*]HtKrVZ#\_N$]_D5T6.r20Dc5@mR2a$r><-K,?ZU&4/T<X!,Xc%Blh#N)d!H4[2-X%egZeofiD=BK@IB&2!q:XYJ%uirH3Z?S$>:6U!WOclNb]si8$AL"1$&=Gke=tbX@*-q\WXV$"p^RQEC!1Aa4JJ-6FlgP@oqmeD#t!k%[]17o$I6$Wn\6]O>B,e_U!WHM%V8[nO5iii$G?[kGL^(d63sA;_<]2d.hqZ;>1@X.+ajS/"(LTQZ>$/101K@p;6M6#CbcpO5Ya(]OJ)cZ4m~>endstream
 endobj
 xref
 0 15
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000486 00000 n 
-0000000669 00000 n 
-0000000837 00000 n 
-0000001014 00000 n 
-0000001194 00000 n 
-0000001376 00000 n 
-0000001620 00000 n 
-0000001690 00000 n 
-0000001966 00000 n 
-0000002027 00000 n 
+0000000015 00000 n 
+0000000083 00000 n 
+0000000142 00000 n 
+0000000381 00000 n 
+0000000555 00000 n 
+0000000731 00000 n 
+0000000914 00000 n 
+0000001112 00000 n 
+0000001311 00000 n 
+0000001485 00000 n 
+0000007251 00000 n 
+0000007295 00000 n 
+0000007403 00000 n 
+0000007516 00000 n 
 trailer
 <<
-/ID 
-[<edaf97b5f01a66f83dd8ca41967e721f><edaf97b5f01a66f83dd8ca41967e721f>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 12 0 R
-/Root 11 0 R
 /Size 15
+/Root 1 0 R
+/Info 14 0 R
+/ID [ <edaf97b5f01a66f83dd8ca41967e721f> <edaf97b5f01a66f83dd8ca41967e721f> ]
 >>
 startxref
-3910
+7823
 %%EOF
