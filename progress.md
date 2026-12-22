@@ -13,7 +13,7 @@ How to update: tick a box by changing `[ ]` to `[x]`. When a step is done, add o
 - [x] 2. ~~Rename GitHub username~~ (dropped, keeping TahaMBhatti)
 - [x] 3. Convert the mockup to a plain HTML/CSS/JS site
 - [x] 4. Deploy to GitHub Pages
-- [ ] 5. Real-visitor pass (details below)
+- [x] 5. Real-visitor pass (details below)
 - [x] 6. Work section (details below)
 
 ## Step 5 — Real-visitor pass
@@ -32,10 +32,11 @@ Only fix bugs a real visitor would hit: broken, unreadable, stuck, or layout jum
 - [x] Entry #2: JWKS server
 - [x] Connect the résumé buttons to the actual résumé
 
-## After launch
+## (Current) After launch
 
 - [ ] Hover descriptions on the main menu
 - [ ] Sound toggle (off by default)
+- [ ] Ways to avoid false floor (intuitively make user want to scroll)
 
 ## Ideas (not planned yet)
 

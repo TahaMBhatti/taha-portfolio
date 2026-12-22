@@ -83,7 +83,15 @@ let geo = null, shown = {}, iv = null, frozen = null;
 // Language each key is currently showing (the watermark asks for this on hover).
 export const shownLang = (key) => shown[key] || state.lang;
 
+// Every résumé link opens the PDF in the language being shown. The links swap
+// on the click itself, so one pressed mid-ripple already gets the new file.
+function setResumeLinks(lang) {
+  const file = `assets/Taha-Bhatti-Resume${lang === 'jp' ? '-JA' : ''}.pdf`;
+  $$('a[href^="assets/Taha-Bhatti-Resume"]').forEach((a) => a.setAttribute('href', file));
+}
+
 function setSwitches(lang) {
+  setResumeLinks(lang);
   const japanese = lang === 'jp';
   // The phone menu button is an icon, so only its spoken name changes.
   $('#navToggle').setAttribute('aria-label', TXT[lang].menu);
