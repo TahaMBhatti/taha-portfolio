@@ -18,7 +18,7 @@ export const TXT = {
     tag1: 'CS × JAPANESE. BUILDING TOWARD JAPAN.',
     tag2: 'UNT Computer Science & Japanese · Year abroad at Ritsumeikan',
     resume: 'RÉSUMÉ ↓', resumeOpen: 'OPEN RESUME', resumeNav: 'RÉSUMÉ', resumeMenu: 'RÉSUMÉ ↗', naviLab: 'NAVI MENU', copy: 'COPY', copied: 'COPIED ✓', hint: '▶ HOVER TO SELECT', toplab: 'BACK TO MENU', menu: 'MENU',
-    aboutList: ["UNT · Computer Science & Japanese · 2028", "1 year at Ritsumeikan University, Osaka", "Goal: software engineer in Japan, <strong>working in English and Japanese</strong>", "JLPT: studying for N2", "Rocket League: representing Pakistan", "Top 4 in Asia on an all-Japanese team, all in Japanese"]
+    aboutList: ["UNT · Computer Science & Japanese · 2028", "1 year at Ritsumeikan University, Osaka", "Goal: software engineer in Japan, <strong>working in English and Japanese</strong>", "JLPT: studying for N2", "Rocket League: representing Pakistan", "Top 4 in Asia (RLCS Open 1), all in Japanese; roster later signed by <a href=\"https://liquipedia.net/rocketleague/Overlooked\" target=\"_blank\" rel=\"noopener noreferrer\">Overlooked Entertainment</a>"]
   },
   jp: {
     badge: "ポートフォリオ // 2026",
@@ -38,7 +38,7 @@ export const TXT = {
     tag1: '日本でのキャリアを目指して開発中',
     tag2: 'UNT コンピュータサイエンス・日本語専攻／立命館大学に1年留学',
     resume: '履歴書 ↓', resumeOpen: '履歴書を開く', resumeNav: '履歴書', resumeMenu: '履歴書 ↗', naviLab: 'ナビメニュー', copy: 'コピー', copied: 'コピー済 ✓', hint: '▶ カーソルを合わせて選択', toplab: 'メニューへ戻る', menu: 'メニュー',
-    aboutList: ["UNT · コンピュータサイエンス・日本語専攻 · 28卒", "立命館大学（大阪）に1年間留学", "目標：日本で<strong>日本語と英語を使う</strong>ソフトウェアエンジニア", "日本語能力試験 N2に向けて勉強中", "ロケットリーグのパキスタン代表", "日本人チームでアジアトップ4（会話は全て日本語）"]
+    aboutList: ["UNT · コンピュータサイエンス・日本語専攻 · 28卒", "立命館大学（大阪）に1年間留学", "目標：日本で<strong>日本語と英語を使う</strong>ソフトウェアエンジニア", "日本語能力試験 N2に向けて勉強中", "ロケットリーグのパキスタン代表", "RLCS Open 1でアジアトップ4（会話は全て日本語）。後に<a href=\"https://liquipedia.net/rocketleague/Overlooked\" target=\"_blank\" rel=\"noopener noreferrer\">Overlooked Entertainment</a>と契約"]
   }
 };
 
