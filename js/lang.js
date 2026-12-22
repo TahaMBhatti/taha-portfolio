@@ -1,9 +1,9 @@
 // Language switch (EN <-> 日本語) with the "ripple" effect:
 // a ring spreads from the toggle, and each piece of text swaps (with a short
 // blur-in) when the ring reaches it.
-import { TXT, isJ } from './data.js?v=royal';
+import { TXT, isJ } from './data.js?v=rl2';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
-import { setMenuLabel, renderWatermark, renderDesc } from './menu.js?v=royal';
+import { setMenuLabel, renderWatermark, renderDesc } from './menu.js?v=rl2';
 
 const RIPPLE_MS = 900;  // time for the ring to reach the farthest point
 const FADE_MS = 380;    // lxIn blur-in length
@@ -20,7 +20,7 @@ const list = (key) => (l) => { el(key).querySelector('.vis').innerHTML = TXT[l][
 
 // Chips are sized for both languages (fix #3), so rows wrap the same way in
 // EN and JP and the page doesn't jump when the section heights unfreeze.
-const CHIPS = ['englishSkill', 'japaneseSkill', 'badge'];
+const CHIPS = ['englishSkill', 'japaneseSkill', 'badge', 'abJapanHead', 'abSchoolHead', 'abRlHead'];
 const setChip = (key) => (l) => {
   const n = el(key).querySelector('.vis');
   n.textContent = TXT[l][key];
@@ -42,7 +42,7 @@ for (const key of CHIPS) {
 const SETTERS = {
   jwksTitle: textJ('jwksTitle'), jwksDesc: list('jwksDesc'),
   portfolioTitle: textJ('portfolioTitle'), portfolioDesc: list('portfolioDesc'),
-  tag1: vis('tag1'), tag2: vis('tag2'), aboutList: list('aboutList'),
+  tag1: vis('tag1'), tag2: vis('tag2'), abJapan: list('abJapan'), abSchool: list('abSchool'), abRl: list('abRl'),
   resume: textJ('resume'), resume2: textJ('resume2'),
   resumeOpen: textJ('resumeOpen'), resumeOpen2: textJ('resumeOpen2'), resumeNav: textJ('resumeNav'),
   // By language, not isJ(): the ↗ arrow would count as Japanese.
