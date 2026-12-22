@@ -1,13 +1,12 @@
 // Entry point: wires up every module once the page has loaded.
 // (type="module" scripts run after the HTML is parsed, so the DOM is ready.)
-import { TXT } from './data.js?v=phone-shift';
+import { TXT } from './data.js?v=royal';
 import { state, $$ } from './state.js';
-import { setMenuLabel, setHover } from './menu.js?v=phone-shift';
-import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=phone-shift';
-import { initScroll, initNavPanel, jumpTo } from './nav.js?v=phone-shift';
-import { initSound } from './sound.js';
-import { initIntro } from './intro.js?v=phone-shift';
-import { initLayoutFade } from './layout-fade.js?v=phone-shift';
+import { setMenuLabel, setHover } from './menu.js?v=royal';
+import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=royal';
+import { initScroll, initNavPanel, jumpTo } from './nav.js?v=royal';
+import { initIntro } from './intro.js?v=royal';
+import { initLayoutFade } from './layout-fade.js?v=royal';
 
 // Build the hover tiles for the menu labels.
 [0, 1, 2, 3].forEach((i) => ['big', 'pm'].forEach((key) => setMenuLabel(i, TXT[state.lang]['big' + i], key)));
@@ -33,7 +32,6 @@ initScroll();
 initNavPanel();
 initLayoutFade();
 initIntro();
-initSound();
 // Start with WORK selected on wider screens, so the menu reads as a menu.
 if (matchMedia('(min-width: 760.02px)').matches) setHover(0, () => shownLang('bgw'));
 addEventListener('scroll', () => document.documentElement.classList.toggle('scrolled', scrollY > 40), { passive: true });
