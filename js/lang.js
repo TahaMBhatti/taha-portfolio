@@ -98,8 +98,6 @@ function setSwitches(lang) {
   $$('.lsw').forEach((button) => {
     button.setAttribute('aria-checked', String(japanese));
     button.setAttribute('aria-label', japanese ? '日本語' : 'Japanese');
-    button.querySelector('.lsw-en').textContent = japanese ? '英語' : 'EN';
-    button.querySelector('.lsw-jp').textContent = japanese ? '日本語' : 'JP';
   });
 }
 
