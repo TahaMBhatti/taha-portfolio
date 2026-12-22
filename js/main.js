@@ -1,12 +1,12 @@
 // Entry point: wires up every module once the page has loaded.
 // (type="module" scripts run after the HTML is parsed, so the DOM is ready.)
-import { TXT } from './data.js?v=rl2';
+import { TXT } from './data.js?v=navi';
 import { state, $$ } from './state.js';
-import { setMenuLabel, setHover } from './menu.js?v=rl2';
-import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=rl2';
-import { initScroll, initNavPanel, jumpTo } from './nav.js?v=rl2';
-import { initIntro } from './intro.js?v=rl2';
-import { initLayoutFade } from './layout-fade.js?v=rl2';
+import { setMenuLabel, setHover } from './menu.js?v=navi';
+import { switchLang, shownLang, animBoxes, recordBoxes } from './lang.js?v=navi';
+import { initScroll, initNavPanel, jumpTo } from './nav.js?v=navi';
+import { initIntro } from './intro.js?v=navi';
+import { initLayoutFade } from './layout-fade.js?v=navi';
 
 // Build the hover tiles for the menu labels.
 [0, 1, 2, 3].forEach((i) => ['big', 'pm'].forEach((key) => setMenuLabel(i, TXT[state.lang]['big' + i], key)));
