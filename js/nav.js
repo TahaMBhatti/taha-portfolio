@@ -1,6 +1,6 @@
 // Scrolling: progress bar, top bar slide-in, active section, and the
 // "7-combo" nav banner (depth bump + floor counter + cut-in) on nav clicks.
-import { TXT, isJ } from './data.js?v=pro';
+import { TXT, isJ } from './data.js?v=mail';
 import { state, $, $$, raf2, reduceMotion } from './state.js';
 
 let rafS = null;
@@ -78,15 +78,16 @@ export function initNavPanel() {
     toggle.focus({ preventScroll: true });
     jumpTo(+b.dataset.pm);
   }));
-  initCopy();
+  initCopy('#cbCopy', '#cbAddr');   // menu panel
+  initCopy('#ctCopy', '#ctAddr');   // Contact section
   matchMedia('(max-width: 760px)').addEventListener('change', (m) => { if (!m.matches) setNavPanel(false, true); });
 }
 
 // Copy the email address. navigator.clipboard only exists on https/localhost, so
 // fall back to selecting the address and using the older copy command. If both
 // fail, the address stays selected for a manual copy.
-function initCopy() {
-  const btn = $('#cbCopy'), addr = $('#cbAddr');
+function initCopy(btnSel, addrSel) {
+  const btn = $(btnSel), addr = $(addrSel);
   let timer = null;
   const done = () => {
     btn.classList.add('copied');
