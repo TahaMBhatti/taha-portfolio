@@ -468,6 +468,19 @@ section[id^="sec-"] { transform: translateZ(0); }
 .contact { display: flex; flex-direction: column; gap: 18px; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: .04em; }
 .contact-row { display: flex; gap: 24px; flex-wrap: wrap; align-items: baseline; }
 .contact-lab { width: 150px; color: var(--acc); }
+/* The email is a size up, with its Copy button right beside it. */
+.mail-line { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.cl-mail { font-size: 1.2em; }
+/* Copy buttons (menu panel and Contact): sized for both languages. */
+.cb-copy {
+  display: inline-grid; flex: none; place-items: center; min-height: 44px; padding: 0 10px; cursor: pointer;
+  background: var(--acc); color: var(--navy); border: 0; font-family: var(--f-en); font-size: 15px; white-space: nowrap;
+}
+.cb-copy > * { grid-area: 1 / 1; }
+.cb-copy .cb-jp, .cb-copy .is-jp { font-family: var(--f-jp); font-weight: 900; font-size: 12px; }
+.cb-copy .cb-done, .cb-copy.copied .cb-idle { visibility: hidden; }
+.cb-copy.copied .cb-done { visibility: visible; }
+.cb-copy:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
 .cl {
   color: #fff; text-decoration: underline; text-decoration-color: transparent;
   text-underline-offset: .18em; text-decoration-thickness: .08em; overflow-wrap: anywhere;
@@ -716,6 +729,9 @@ section[id^="sec-"] { transform: translateZ(0); }
   .contact-lab { line-height: 1.5; }
   .contact .cl { display: flex; align-items: center; min-height: 48px; }
   .cl { max-width: 100%; }
+  /* Phones: two tidy lines (break before the @) so the email can be large. */
+  .contact .cl.cl-mail { display: block; width: min-content; font-size: clamp(24px, 7.2vw, 32px); line-height: 1.3; overflow-wrap: normal; }
+  .mail-line { gap: 10px; max-width: 100%; }
   .cutin { gap: 12px; }
   .cut-name { font-size: clamp(38px, 12vw, 90px); }
   .intro-sub { padding-inline: 16px; text-align: center; }
@@ -823,20 +839,12 @@ section[id^="sec-"] { transform: translateZ(0); }
   /* GitHub, LinkedIn, email */
   .cb-links { display: flex; flex: none; align-items: center; gap: 12px; margin-top: 8px; }
   .cb-icon { display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid #fff; color: #fff; }
-  .cb-icon:focus-visible, .cb-copy:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
-  .cb-mail { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; }
+  .cb-icon:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+  .cb-mail { display: flex; flex: none; align-items: center; justify-content: flex-start; gap: 8px; }
   .cb-addr {
-    min-width: 0; overflow-wrap: anywhere; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 13px;
+    min-width: 0; overflow-wrap: anywhere; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; font-size: clamp(14px, 4.3vw, 17px);
     color: #fff; -webkit-user-select: all; user-select: all;
   }
-  .cb-copy {
-    display: inline-grid; flex: none; place-items: center; min-height: 44px; padding: 0 10px; cursor: pointer;
-    background: var(--acc); color: var(--navy); border: 0; font-family: var(--f-en); font-size: 15px; white-space: nowrap;
-  }
-  .cb-copy > * { grid-area: 1 / 1; }
-  .cb-copy .cb-jp, .cb-copy .is-jp { font-family: var(--f-jp); font-weight: 900; font-size: 12px; }
-  .cb-copy .cb-done, .cb-copy.copied .cb-idle { visibility: hidden; }
-  .cb-copy.copied .cb-done { visibility: visible; }
 
   /* The slimmer bar needs less room above Work when jumping to it. */
   .nav-collapse #sec-0 { scroll-margin-top: 32px; }
