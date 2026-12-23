@@ -486,6 +486,8 @@ section[id^="sec-"] { transform: translateZ(0); }
   text-underline-offset: .18em; text-decoration-thickness: .08em; overflow-wrap: anywhere;
   transition: text-decoration-color .15s, color .15s;
 }
+/* Contact links are always underlined: phones have no hover to reveal them. */
+.contact .cl { text-decoration-color: currentColor; }
 .cl:hover, .cl:focus-visible { color: var(--acc); text-decoration-color: var(--acc); outline: none; }
 .contact-btns { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; margin-top: 56px; }
 .back-top {
